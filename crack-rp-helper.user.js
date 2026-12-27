@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         크랙 RP 도우미
 // @namespace    https://github.com/w7k4x9/crack-rp-helper
-// @version      3.1.4
+// @version      3.1.5
 // @icon         data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='5.5' x2='0' y2='122.5' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%232C9BFF'/%3E%3Cstop offset='1' stop-color='%23047CFF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M122.5 64.0 L122.4 68.9 L122.0 73.2 L121.5 77.2 L120.7 81.1 L119.7 84.8 L118.4 88.4 L117.0 91.9 L115.3 95.2 L113.5 98.3 L111.4 101.3 L109.1 104.1 L106.7 106.7 L104.1 109.1 L101.3 111.4 L98.3 113.5 L95.2 115.3 L91.9 117.0 L88.4 118.4 L84.8 119.7 L81.1 120.7 L77.2 121.5 L73.2 122.0 L68.9 122.4 L64.0 122.5 L59.1 122.4 L54.8 122.0 L50.8 121.5 L46.9 120.7 L43.2 119.7 L39.6 118.4 L36.1 117.0 L32.8 115.3 L29.7 113.5 L26.7 111.4 L23.9 109.1 L21.3 106.7 L18.9 104.1 L16.6 101.3 L14.5 98.3 L12.7 95.2 L11.0 91.9 L9.6 88.4 L8.3 84.8 L7.3 81.1 L6.5 77.2 L6.0 73.2 L5.6 68.9 L5.5 64.0 L5.6 59.1 L6.0 54.8 L6.5 50.8 L7.3 46.9 L8.3 43.2 L9.6 39.6 L11.0 36.1 L12.7 32.8 L14.5 29.7 L16.6 26.7 L18.9 23.9 L21.3 21.3 L23.9 18.9 L26.7 16.6 L29.7 14.5 L32.8 12.7 L36.1 11.0 L39.6 9.6 L43.2 8.3 L46.9 7.3 L50.8 6.5 L54.8 6.0 L59.1 5.6 L64.0 5.5 L68.9 5.6 L73.2 6.0 L77.2 6.5 L81.1 7.3 L84.8 8.3 L88.4 9.6 L91.9 11.0 L95.2 12.7 L98.3 14.5 L101.3 16.6 L104.1 18.9 L106.7 21.3 L109.1 23.9 L111.4 26.7 L113.5 29.7 L115.3 32.8 L117.0 36.1 L118.4 39.6 L119.7 43.2 L120.7 46.9 L121.5 50.8 L122.0 54.8 L122.4 59.1Z' fill='url%28%23g%29'/%3E%3Cpath d='M64 32c-19.9 0-36 13-36 29.3 0 9.2 5.1 17.4 13.1 22.8L38 96.5l14.9-7.6c3.5.9 7.2 1.3 11.1 1.3 19.9 0 36-13 36-29S83.9 32 64 32z' fill='%23fff'/%3E%3Cpath d='M64 46v16l10.5 6.5' fill='none' stroke='%231688FF' stroke-width='7.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E
 // @downloadURL  https://raw.githubusercontent.com/dear-my-mrs/crack-rp-helper/main/crack-rp-helper.user.js
 // @updateURL    https://raw.githubusercontent.com/dear-my-mrs/crack-rp-helper/main/crack-rp-helper.user.js
@@ -744,7 +744,7 @@
  let MacUI=null;
 
   
-  const SCRIPT_VERSION = (()=>{try{const v=typeof GM_info==='object'&&GM_info&&GM_info.script&&GM_info.script.version;if(v)return String(v);}catch(_){}return '3.1.4';})();
+  const SCRIPT_VERSION = (()=>{try{const v=typeof GM_info==='object'&&GM_info&&GM_info.script&&GM_info.script.version;if(v)return String(v);}catch(_){}return '3.1.5';})();
   const EDITION = 'standalone';
   const RUNTIME_HOST = typeof unsafeWindow !== 'undefined' ? unsafeWindow : window;
   
@@ -879,6 +879,7 @@
   const AI_GEMINI_MODELS = Object.freeze([
     'gemini-4-carbon',
     'gemini-4-neon',
+    'gemini-helium',
     'gemini-4-hydrogen',
     'gemini-3.8-flash',
     'gemini-3.6-flash',
@@ -897,17 +898,19 @@
   ]);
   
   const AI_ANTHROPIC_MODELS = Object.freeze([
-    { id:'claude-sonnet-5-5', label:'Sonnet 5.5' },
-    { id:'claude-haiku-5-5', label:'Haiku 5.5' },
-    { id:'claude-opus-5-5', label:'Opus 5.5' },
+    { id:'claude-sonnet-5-6', label:'Sonnet 5.6' },
+    { id:'claude-opus-5-6', label:'Opus 5.6' },
     { id:'claude-fable-5-2', label:'Fable 5.2' },
+    { id:'claude-sonnet-5-5', label:'Sonnet 5.5' },
+    { id:'claude-opus-5-5', label:'Opus 5.5' },
+    { id:'claude-haiku-5-5', label:'Haiku 5.5' },
   ]);
   
   const AI_OPENAI_MODELS = Object.freeze([
+    { id:'gpt-6.3-astra', label:'GPT-6.3 Astra' },
     { id:'gpt-6.2-sol', label:'GPT-6.2 Sol' },
     { id:'gpt-6.1-terra', label:'GPT-6.1 Terra' },
     { id:'gpt-6-luna', label:'GPT-6 Luna' },
-    { id:'gpt-6.3-astra', label:'GPT-6.3 Astra' },
   ]);
 
   
@@ -2115,6 +2118,7 @@
     ]);
     const GEMINI_MODEL_REMAP = new Map([
       ['gemini-4-argon', 'gemini-4-carbon'],
+      ['gemini-4-helium', 'gemini-helium'],
       ['gemini-3.7-flash', 'gemini-3.8-flash'],
       ['gemini-3.5-flash', 'gemini-3.6-flash'],
       ['gemini-3-pro-preview', 'gemini-3.1-pro-preview'],
@@ -3157,7 +3161,7 @@ const RLOG=(()=>{
         else if(m==='gemini-3.1-pro-preview'||m==='gemini-3.1-pro')r=t.input>200000?[4,18,.4]:[2,12,.2];
         else if(m==='gemini-4-carbon')r=[4,20,.2];
         else if(m==='gemini-4-neon')r=[3,15,.15];
-        else if(m==='gemini-4-hydrogen')r=[1.5,7.5,.075];
+        else if(m==='gemini-4-hydrogen'||m==='gemini-helium'||m==='gemini-4-helium')r=[1.5,7.5,.075];
         else if(m==='gemini-4-argon')r=at<Date.UTC(2026,11,1)?[2,10,.1]:[4,20,.2]; 
         else if(m==='gemini-embedding-001'&&p==='ai-studio')r=[.15,0,.15]; 
         if(r&&(p==='firebase'||p==='vertex')&&meta.location&&meta.location!=='global'){
@@ -3174,8 +3178,8 @@ const RLOG=(()=>{
         if(r&&t.input>272000)r=[r[0]*2,r[1]*1.5,r[2]*2];
       }else if(p==='anthropic'){
         if(m==='claude-haiku-5-5')r=t.input>100000?[.5,2.5,.05]:[.1,.5,.01];
-        else if(m==='claude-sonnet-5-5')r=[2,10,.1];
-        else if(m==='claude-opus-5-5')r=[4,20,.2];
+        else if(m==='claude-sonnet-5-6'||m==='claude-sonnet-5-5')r=[2,10,.1];
+        else if(m==='claude-opus-5-6'||m==='claude-opus-5-5')r=[4,20,.2];
         else if(m==='claude-fable-5-2')r=[8,40,.2];
       }else if(p==='deepseek'){
         if(['deepseek-flash','deepseek-v4-flash','deepseek-v4-flash-vision-exp'].includes(m))r=[.3,1.2,.006];
@@ -3416,7 +3420,7 @@ const RLOG=(()=>{
         gen.responseMimeType = String(opts.responseMimeType);
       }
       if (!AI_GEMINI_KEEP_DEFAULT_SAMPLING_MODELS.has(modelId)) gen.temperature = cfg.temperature;
-      if (/^gemini-(?:3\.|4-)/.test(modelId)) gen.thinkingConfig = { thinkingLevel: cfg.geminiThinkingLevel };
+      if (/^gemini-(?:3\.|4-|helium)/i.test(modelId)) gen.thinkingConfig = { thinkingLevel: cfg.geminiThinkingLevel };
       return gen;
     };
 
@@ -13906,7 +13910,7 @@ function crRequiredFitFloor(room,required){try{const plan=crRequiredFitPlan(room
 
 
 
-const RECALL_B_MODELS=new Map([['gemini-3.8-flash','gemini-3.8-flash'],['gemini-4-carbon','gemini-3.8-flash'],['gemini-4-neon','gemini-3.8-flash'],['gemini-4-hydrogen','gemini-3.8-flash']]),RECALL_B_PROVIDERS=new Set(['ai-studio','firebase','vertex']);
+const RECALL_B_MODELS=new Map([['gemini-3.8-flash','gemini-3.8-flash'],['gemini-4-carbon','gemini-3.8-flash'],['gemini-4-neon','gemini-3.8-flash'],['gemini-helium','gemini-3.8-flash'],['gemini-4-hydrogen','gemini-3.8-flash']]),RECALL_B_PROVIDERS=new Set(['ai-studio','firebase','vertex']);
 const RECALL_B_MAX_CHARS=120000,RECALL_B_MAX_OUTPUT_TOKENS=8192,RECALL_B_KIND_ORDER=new Map([['lore',0],['log',1],['relationship',2]]);
 const RECALL_B_ANSWER_LINE='- JSON {"scores":[{"id":0,"relevance":90,"related":true}]}만 반환한다.';
 const RECALL_B_GUIDE_TAIL='- candidates의 각 후보는 [id, kind, title, text, local_match] 순서의 배열이다. current_state_excerpt는 현재 상황 앞부분이다.\n- JSON {"scores":[[0,90,true]]}만 반환한다. 각 항목은 [id, relevance, related] 순서다.';
@@ -28454,7 +28458,9 @@ function mRelationships() {
       rows.push(W_R('API 서비스','',sel('apiProvider',k.apiProv,k.apiProvOptions,'API 서비스'),'','ans-prov'));
       rows.push(W_R('API 키',esc(k.apiProvName)+' · 이 브라우저에만 보관돼요',`<span class="sw-state ${keyOk?'ok':''}"><i></i>${keyTxt}</span>`+W_BTN(keyOk?'키 바꾸기…':'키 입력…','bridgeProvOpen',k.apiProv),'','ans-key'));
       if(keyOk)rows.push(W_R('모델','',(k.apiProv==='openrouter'?W_BTN('모델 찾기…','bridgeOrSearch'):'')+sel('apiModel',k.apiModel,k.apiModelOptions,'모델'),'','ans-model'));
-      if(keyOk&&k.apiProv==='gemini'&&/^gemini-(?:4|3\.8|3\.6|3\.1)/i.test(String(k.apiModel||'')))rows.push(W_R('추론 수준','답을 쓰기 전에 얼마나 깊이 생각할지 정해요 · 높을수록 느리고 요금이 늘어요',sel('thinkLevel',String((b.params||{}).thinkLevel||'low'),[['low','낮게 (빠름)'],['medium','보통'],['high','높게 (느림)']],'추론 수준'),'','ans-think'));
+      const curApiMod=String(k.apiModel||'');
+      const canThinkApi=keyOk&&((k.apiProv==='gemini'&&/^gemini-(?:4|helium|3\.8|3\.6|3\.1)/i.test(curApiMod))||(k.apiProv==='openai'&&/^(?:gpt-[56](?:[.-]|$)|o[134](?:-|$))/i.test(curApiMod))||(k.apiProv==='claude'&&/^claude-(?:(?:opus|sonnet|haiku)-5|fable-5)/i.test(curApiMod))||(k.apiProv==='openrouter'&&/^(?:openai\/(?:gpt-[56](?:[.-]|$)|o[134](?:-|$))|anthropic\/claude-(?:(?:opus|sonnet|haiku)-5|fable-5)|google\/gemini-(?:4|helium|3\.8|3\.6|3\.1))/i.test(curApiMod)));
+      if(canThinkApi)rows.push(W_R('추론 수준','답을 쓰기 전에 얼마나 깊이 생각할지 정해요 · 높을수록 느리고 요금이 늘어요',sel('thinkLevel',String((b.params||{}).thinkLevel||'low'),[['low','낮게 (빠름)'],['medium','보통'],['high','높게 (느림)']],'추론 수준'),'','ans-think'));
     }
     if(b.isExternal&&!k.waitingKey)rows.push(W_R('연결 확인',b.busy?esc(b.busyLabel):'지금 고른 AI가 잘 답하는지 확인해요',b.busy?btn('중단','bridgeAbort',{cls:'danger mini'}):W_BTN(b.testing?'확인 중…':'연결 확인','bridgeTest',null,b.testing),'','ans-test'));
     return W_SECH('답변 받을 AI '+help(tip))+`<div class="sw-grp" data-key="answer-ai">${rows.join('')}</div>`+W_FOOT('다시 쓰는 방식 · 분량은 왼쪽 ‘답변 보정’ 화면에서 정해요.');
@@ -32185,9 +32191,12 @@ const CrStudioBridge = (() => {
       presets: [
         ['gemini-4-carbon', 'Gemini 4 Carbon'],
         ['gemini-4-neon', 'Gemini 4 Neon'],
+        ['gemini-helium', 'Gemini Helium'],
         ['gemini-4-hydrogen', 'Gemini 4 Hydrogen'],
         ['gemini-3.8-flash', 'Gemini 3.8 Flash'],
+        ['gemini-3.6-flash', 'Gemini 3.6 Flash'],
         ['gemini-3.5-flash-lite', 'Gemini 3.5 Flash-Lite'],
+        ['gemini-3.1-pro-preview', 'Gemini 3.1 Pro'],
         ['gemini-2.5-pro', 'Gemini 2.5 Pro'],
         ['gemini-2.5-flash', 'Gemini 2.5 Flash'],
       ],
@@ -32195,8 +32204,11 @@ const CrStudioBridge = (() => {
     claude: {
       name: 'Anthropic Claude',
       placeholder: 'sk-ant-... (비워 두면 설정 탭의 키 사용)',
-      sampleModel: 'claude-sonnet-5-5',
+      sampleModel: 'claude-sonnet-5-6',
       presets: [
+        ['claude-sonnet-5-6', 'Claude Sonnet 5.6'],
+        ['claude-opus-5-6', 'Claude Opus 5.6'],
+        ['claude-fable-5-2', 'Claude Fable 5.2'],
         ['claude-sonnet-5-5', 'Claude Sonnet 5.5'],
         ['claude-opus-5-5', 'Claude Opus 5.5'],
         ['claude-haiku-5-5', 'Claude Haiku 5.5'],
@@ -32208,8 +32220,17 @@ const CrStudioBridge = (() => {
       name: 'OpenRouter',
       baseUrl: 'https://openrouter.ai/api/v1',
       placeholder: 'sk-or-v1-...',
-      sampleModel: 'anthropic/claude-sonnet-4.5',
+      sampleModel: 'openai/gpt-6.3-astra',
       presets: [
+        ['openai/gpt-6.3-astra', 'OpenRouter · GPT-6.3 Astra'],
+        ['openai/gpt-6.2-sol', 'OpenRouter · GPT-6.2 Sol'],
+        ['anthropic/claude-sonnet-5.6', 'OpenRouter · Claude Sonnet 5.6'],
+        ['anthropic/claude-opus-5.6', 'OpenRouter · Claude Opus 5.6'],
+        ['google/gemini-4-carbon', 'OpenRouter · Gemini 4 Carbon'],
+        ['google/gemini-helium', 'OpenRouter · Gemini Helium'],
+        ['deepseek/deepseek-v4-pro', 'OpenRouter · DeepSeek V4 Pro'],
+        ['deepseek/deepseek-v4.1-flash', 'OpenRouter · DeepSeek V4.1 Flash'],
+        ['x-ai/grok-4.7', 'OpenRouter · Grok 4.7'],
         ['anthropic/claude-sonnet-4.5', 'OpenRouter · Claude Sonnet 4.5'],
         ['google/gemini-2.5-pro', 'OpenRouter · Gemini 2.5 Pro'],
         ['deepseek/deepseek-chat-v3-0324', 'OpenRouter · DeepSeek V3'],
@@ -32224,7 +32245,7 @@ const CrStudioBridge = (() => {
       sampleModel: 'deepseek-v4-pro',
       presets: [
         ['deepseek-v4-pro', 'DeepSeek V4 Pro'],
-        ['deepseek-flash', 'DeepSeek Flash'],
+        ['deepseek-flash', 'DeepSeek Flash (V4.1)'],
         ['deepseek-chat', 'DeepSeek Chat (V3)'],
         ['deepseek-reasoner', 'DeepSeek Reasoner (R1)'],
       ],
@@ -32233,8 +32254,12 @@ const CrStudioBridge = (() => {
       name: 'OpenAI',
       baseUrl: 'https://api.openai.com/v1',
       placeholder: 'sk-proj-... (비워 두면 설정 탭의 키 사용)',
-      sampleModel: 'gpt-5',
+      sampleModel: 'gpt-6.3-astra',
       presets: [
+        ['gpt-6.3-astra', 'GPT-6.3 Astra'],
+        ['gpt-6.2-sol', 'GPT-6.2 Sol'],
+        ['gpt-6.1-terra', 'GPT-6.1 Terra'],
+        ['gpt-6-luna', 'GPT-6 Luna'],
         ['gpt-5', 'GPT-5'],
         ['gpt-4.1', 'GPT-4.1'],
         ['gpt-4o', 'GPT-4o'],
@@ -32736,8 +32761,9 @@ const CrStudioBridge = (() => {
 
   function mapCrackModelNameToFamily(rawName) {
     const t = String(rawName || '').trim();
-    if (/하이퍼챗|슈퍼챗|opus|sonnet|claude/i.test(t)) return 'claude';
-    if (/울트라챗|프로챗|파워챗|일반챗|라이트챗|gemini|argon|carbon/i.test(t)) return 'gemini';
+    if (/하이퍼챗|슈퍼챗|opus|sonnet|haiku|fable|claude/i.test(t)) return 'claude';
+    if (/울트라챗|프로챗|파워챗|일반챗|라이트챗|gemini|argon|carbon|neon|helium|hydrogen/i.test(t)) return 'gemini';
+    if (/gpt|astra|아스트라|sol|terra|luna/i.test(t)) return 'gpt';
     return 'claude';
   }
 
@@ -32785,10 +32811,10 @@ const CrStudioBridge = (() => {
     if (spec.kind === 'web' && spec.family) return spec.family;
     const id = String(spec.model || '').toLowerCase();
     const prov = String(spec.provKey || spec.kind || '').toLowerCase();
-    if (prov === 'gemini' || /gemini|carbon|neon|hydrogen|argon|learnlm/.test(id)) return 'gemini';
-    if (prov === 'claude' || /claude|opus|sonnet|haiku/.test(id)) return 'claude';
+    if (prov === 'gemini' || /gemini|carbon|neon|helium|hydrogen|argon|learnlm/.test(id)) return 'gemini';
+    if (prov === 'claude' || /claude|opus|sonnet|haiku|fable/.test(id)) return 'claude';
     if (prov === 'deepseek' || /deepseek/.test(id)) return 'deepseek';
-    if (prov === 'openai' || /(^|\/)(gpt-|o1|o3|o4|chatgpt)/.test(id)) return 'gpt';
+    if (prov === 'openai' || /(^|\/)(gpt-|o1|o3|o4|chatgpt|astra)/.test(id)) return 'gpt';
     return 'generic';
   }
 
@@ -34283,33 +34309,47 @@ const CrStudioBridge = (() => {
     const turns = normalizeAlternatingTurns(payload.messages);
 
     if (spec.kind === 'claude') {
-      const msgs = turns.map(m => ({ role: m.role, content: m.content }));
+      const isClaude5 = /^claude-(?:(?:opus|sonnet|haiku)-5|fable-5)/i.test(spec.model);
+      const pick = String(CFG.params?.thinkLevel || 'low');
+      const effort = maxTokensOverride ? 'low' : ['low', 'medium', 'high'].includes(pick) ? pick : 'low';
+      const thinkRoom = effort === 'high' ? 24576 : effort === 'medium' ? 8192 : 0;
+      const effectiveMaxTokens = isClaude5
+        ? (maxTokensOverride ? Math.max(maxTokensOverride, 1024) : Math.max(maxTokens, 8192) + thinkRoom)
+        : maxTokens;
+      const baseMsgs = turns.map(m => ({ role: m.role, content: m.content }));
       if (payload.bottomForce) {
-        const last = msgs[msgs.length - 1];
+        const last = baseMsgs[baseMsgs.length - 1];
         if (last && last.role === 'user') last.content += `\n\n---\n[필수 서술 지침]\n${payload.bottomForce}`;
-        else msgs.push({ role: 'user', content: `[필수 서술 지침]\n${payload.bottomForce}` });
+        else baseMsgs.push({ role: 'user', content: `[필수 서술 지침]\n${payload.bottomForce}` });
       }
-      if (payload.prefill) msgs.push({ role: 'assistant', content: payload.prefill });
 
-      const sendClaude = async withTemp => {
-        const bodyObj = { model: spec.model, max_tokens: maxTokens, stream: useStream, system: payload.systemTop, messages: msgs };
+      const sendClaude = async ({ withTemp, withEffort, withPrefill }) => {
+        const msgs = withPrefill ? [...baseMsgs, { role: 'assistant', content: payload.prefill }] : baseMsgs;
+        const bodyObj = { model: spec.model, max_tokens: effectiveMaxTokens, stream: useStream, system: payload.systemTop, messages: msgs };
         if (withTemp) bodyObj.temperature = Number(CFG.params?.temperature) ?? 0.85;
+        if (withEffort) bodyObj.output_config = { effort };
         const text = await gmLlmRequest({
           url: 'https://api.anthropic.com/v1/messages',
-          headers: { 'x-api-key': spec.apiKey, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
+          headers: { 'x-api-key': spec.apiKey, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true', 'content-type': 'application/json' },
           bodyObj,
           parseSse: useStream ? parseAnthropicSse : null,
           parseJson: j => (j?.content || []).filter(c => c.type === 'text').map(c => c.text).join(''),
           onProgress,
         });
-        return payload.prefill ? payload.prefill + text : text;
+        return withPrefill ? payload.prefill + text : text;
       };
-      try {
-        return await sendClaude(!!CFG.params?.sendTemperature);
-      } catch (e) {
-        if (CFG.params?.sendTemperature && e.status === 400 && /temperature/i.test(e.message)) return await sendClaude(false);
-        throw e;
+      let opt = { withTemp: !!(CFG.params?.sendTemperature && !isClaude5), withEffort: isClaude5, withPrefill: !!(payload.prefill && !isClaude5) };
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          return await sendClaude(opt);
+        } catch (e) {
+          if (e.status === 400 && opt.withEffort && /output_config|effort/i.test(e.message)) { opt = { ...opt, withEffort: false }; continue; }
+          if (e.status === 400 && opt.withTemp && /temperature/i.test(e.message)) { opt = { ...opt, withTemp: false }; continue; }
+          if (e.status === 400 && opt.withPrefill && /prefill|assistant|trailing/i.test(e.message)) { opt = { ...opt, withPrefill: false }; continue; }
+          throw e;
+        }
       }
+      return await sendClaude(opt);
     }
 
     if (spec.kind === 'gemini') {
@@ -34333,8 +34373,9 @@ const CrStudioBridge = (() => {
         const pick = String(CFG.params?.thinkLevel || 'low');
         const thinkLevel = maxTokensOverride ? 'low' : ['low', 'medium', 'high'].includes(pick) ? pick : 'low';
         const thinkRoom = thinkLevel === 'high' ? 24576 : thinkLevel === 'medium' ? 8192 : 0;
-        const effectiveMaxTokens = (useThink || /^gemini-(?:4|3\.8|3\.6|3\.1)/i.test(spec.model)) && !maxTokensOverride
-          ? Math.max(maxTokens, 8192) + (useThink ? thinkRoom : 0)
+        const isGemThinkModel = /^gemini-(?:4|helium|3\.8|3\.6|3\.1)/i.test(spec.model);
+        const effectiveMaxTokens = (useThink || isGemThinkModel)
+          ? (maxTokensOverride ? Math.max(maxTokensOverride, 1024) : Math.max(maxTokens, 8192) + (useThink ? thinkRoom : 0))
           : maxTokens;
         const generationConfig = { maxOutputTokens: effectiveMaxTokens };
         if (tempOverride != null) generationConfig.temperature = tempOverride;
@@ -34350,7 +34391,7 @@ const CrStudioBridge = (() => {
         });
       };
 
-      let curThink = /^gemini-(?:4|3\.8|3\.6|3\.1)/i.test(spec.model);
+      let curThink = /^gemini-(?:4|helium|3\.8|3\.6|3\.1)/i.test(spec.model);
       let out = '';
       try {
         out = await sendGemini(curThink);
@@ -34368,21 +34409,34 @@ const CrStudioBridge = (() => {
 
     const cleanBase = String(spec.baseUrl || 'https://api.openai.com/v1').replace(/\/+$/, '');
     const endpoint = /\/chat\/completions$/i.test(cleanBase) ? cleanBase : `${cleanBase}/chat/completions`;
+    const isOaReasoning = /^(?:openai\/)?(?:gpt-[56](?:[.-]|$)|o[134](?:-|$))/i.test(spec.model);
+    const oaPick = String(CFG.params?.thinkLevel || 'low');
+    const oaEffort = maxTokensOverride ? 'low' : ['low', 'medium', 'high'].includes(oaPick) ? oaPick : 'low';
+    const oaThinkRoom = oaEffort === 'high' ? 24576 : oaEffort === 'medium' ? 8192 : 0;
+    const effectiveOaMaxTokens = isOaReasoning
+      ? (maxTokensOverride ? Math.max(maxTokensOverride, 1024) : Math.max(maxTokens, 8192) + oaThinkRoom)
+      : maxTokens;
     const oaMsgs = [{ role: 'system', content: payload.systemTop }, ...turns];
     if (payload.bottomForce) oaMsgs.push({ role: 'system', content: `[필수 서술 지침]\n${payload.bottomForce}` });
-    if (payload.prefill) oaMsgs.push({ role: 'assistant', content: payload.prefill });
+    const useOaPrefill = !!(payload.prefill && !isOaReasoning);
+    if (useOaPrefill) oaMsgs.push({ role: 'assistant', content: payload.prefill });
     const headers = { Authorization: `Bearer ${spec.apiKey}`, 'Content-Type': 'application/json' };
     if (/openrouter\.ai/i.test(endpoint)) {
       headers['HTTP-Referer'] = 'https://crack.wrtn.ai/';
       headers['X-Title'] = 'Crack RP Studio';
     }
     const dsNonReasoner = spec.provKey === 'deepseek' && !/reasoner|r1/i.test(spec.model);
-    let tokenKey = 'max_tokens';
+    let tokenKey = (spec.provKey === 'openai' && isOaReasoning) ? 'max_completion_tokens' : 'max_tokens';
+    let useOaEffort = isOaReasoning;
+    let allowOaTemp = !isOaReasoning;
     const sendOa = async (withDsThinkOff, tempOverride = null) => {
-      const bodyObj = { model: spec.model, [tokenKey]: maxTokens, stream: useStream, messages: oaMsgs };
-      if (tempOverride != null) bodyObj.temperature = tempOverride;
-      else if (CFG.params?.sendTemperature) bodyObj.temperature = Number(CFG.params.temperature) ?? 0.85;
-      else if (dsNonReasoner && CFG.tuning?.mode !== 'off') bodyObj.temperature = 0.8;
+      const bodyObj = { model: spec.model, [tokenKey]: effectiveOaMaxTokens, stream: useStream, messages: oaMsgs };
+      if (useOaEffort) bodyObj.reasoning_effort = oaEffort;
+      if (allowOaTemp) {
+        if (tempOverride != null) bodyObj.temperature = tempOverride;
+        else if (CFG.params?.sendTemperature) bodyObj.temperature = Number(CFG.params.temperature) ?? 0.85;
+        else if (dsNonReasoner && CFG.tuning?.mode !== 'off') bodyObj.temperature = 0.8;
+      }
       if (withDsThinkOff) bodyObj.thinking = { type: 'disabled' };
       return gmLlmRequest({
         url: endpoint,
@@ -34395,17 +34449,23 @@ const CrStudioBridge = (() => {
     };
 
     let out = '';
-    try {
-      out = await sendOa(dsNonReasoner);
-    } catch (e) {
-      if (dsNonReasoner && e.status === 400 && /thinking/i.test(e.message)) out = await sendOa(false);
-      else if (e.status === 400 && /max_completion_tokens/i.test(e.message)) { tokenKey = 'max_completion_tokens'; out = await sendOa(dsNonReasoner); }
-      else throw e;
+    let curDsThinkOff = dsNonReasoner;
+    for (let attempt = 0; attempt < 4; attempt++) {
+      try {
+        out = await sendOa(curDsThinkOff);
+        break;
+      } catch (e) {
+        if (curDsThinkOff && e.status === 400 && /thinking/i.test(e.message)) { curDsThinkOff = false; continue; }
+        if (tokenKey === 'max_tokens' && e.status === 400 && /max_completion_tokens|max_tokens/i.test(e.message)) { tokenKey = 'max_completion_tokens'; continue; }
+        if (useOaEffort && e.status === 400 && /reasoning_effort|reasoning/i.test(e.message)) { useOaEffort = false; continue; }
+        if (allowOaTemp && e.status === 400 && /temperature/i.test(e.message)) { allowOaTemp = false; continue; }
+        throw e;
+      }
     }
     if (!String(out || '').trim() && CFG.tuning?.retryOnFilter !== false && !maxTokensOverride) {
-      out = await sendOa(false, 0.9);
+      out = await sendOa(false, allowOaTemp ? 0.9 : null);
     }
-    return payload.prefill ? payload.prefill + out : out;
+    return useOaPrefill ? payload.prefill + out : out;
   }
 
   
@@ -35534,7 +35594,7 @@ const CrStudioBridge = (() => {
           prefill: '',
           messages: [{ role: 'user', content: 'OK라고 답해 주세요.' }],
         },
-        { maxTokensOverride: 64 }
+        { maxTokensOverride: 1024 }
       );
       const live = MacUI.ui.dlg(dlgId);
       if (live) {
