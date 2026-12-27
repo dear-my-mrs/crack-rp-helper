@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         크랙 RP 도우미
 // @namespace    https://github.com/w7k4x9/crack-rp-helper
-// @version      3.1.2
+// @version      3.1.3
 // @icon         data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='5.5' x2='0' y2='122.5' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%232C9BFF'/%3E%3Cstop offset='1' stop-color='%23047CFF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M122.5 64.0 L122.4 68.9 L122.0 73.2 L121.5 77.2 L120.7 81.1 L119.7 84.8 L118.4 88.4 L117.0 91.9 L115.3 95.2 L113.5 98.3 L111.4 101.3 L109.1 104.1 L106.7 106.7 L104.1 109.1 L101.3 111.4 L98.3 113.5 L95.2 115.3 L91.9 117.0 L88.4 118.4 L84.8 119.7 L81.1 120.7 L77.2 121.5 L73.2 122.0 L68.9 122.4 L64.0 122.5 L59.1 122.4 L54.8 122.0 L50.8 121.5 L46.9 120.7 L43.2 119.7 L39.6 118.4 L36.1 117.0 L32.8 115.3 L29.7 113.5 L26.7 111.4 L23.9 109.1 L21.3 106.7 L18.9 104.1 L16.6 101.3 L14.5 98.3 L12.7 95.2 L11.0 91.9 L9.6 88.4 L8.3 84.8 L7.3 81.1 L6.5 77.2 L6.0 73.2 L5.6 68.9 L5.5 64.0 L5.6 59.1 L6.0 54.8 L6.5 50.8 L7.3 46.9 L8.3 43.2 L9.6 39.6 L11.0 36.1 L12.7 32.8 L14.5 29.7 L16.6 26.7 L18.9 23.9 L21.3 21.3 L23.9 18.9 L26.7 16.6 L29.7 14.5 L32.8 12.7 L36.1 11.0 L39.6 9.6 L43.2 8.3 L46.9 7.3 L50.8 6.5 L54.8 6.0 L59.1 5.6 L64.0 5.5 L68.9 5.6 L73.2 6.0 L77.2 6.5 L81.1 7.3 L84.8 8.3 L88.4 9.6 L91.9 11.0 L95.2 12.7 L98.3 14.5 L101.3 16.6 L104.1 18.9 L106.7 21.3 L109.1 23.9 L111.4 26.7 L113.5 29.7 L115.3 32.8 L117.0 36.1 L118.4 39.6 L119.7 43.2 L120.7 46.9 L121.5 50.8 L122.0 54.8 L122.4 59.1Z' fill='url%28%23g%29'/%3E%3Cpath d='M64 32c-19.9 0-36 13-36 29.3 0 9.2 5.1 17.4 13.1 22.8L38 96.5l14.9-7.6c3.5.9 7.2 1.3 11.1 1.3 19.9 0 36-13 36-29S83.9 32 64 32z' fill='%23fff'/%3E%3Cpath d='M64 46v16l10.5 6.5' fill='none' stroke='%231688FF' stroke-width='7.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E
 // @downloadURL  https://raw.githubusercontent.com/dear-my-mrs/crack-rp-helper/main/crack-rp-helper.user.js
 // @updateURL    https://raw.githubusercontent.com/dear-my-mrs/crack-rp-helper/main/crack-rp-helper.user.js
@@ -744,7 +744,7 @@
  let MacUI=null;
 
   
-  const SCRIPT_VERSION = (()=>{try{const v=typeof GM_info==='object'&&GM_info&&GM_info.script&&GM_info.script.version;if(v)return String(v);}catch(_){}return '3.1.2';})();
+  const SCRIPT_VERSION = (()=>{try{const v=typeof GM_info==='object'&&GM_info&&GM_info.script&&GM_info.script.version;if(v)return String(v);}catch(_){}return '3.1.3';})();
   const EDITION = 'standalone';
   const RUNTIME_HOST = typeof unsafeWindow !== 'undefined' ? unsafeWindow : window;
   
@@ -28405,15 +28405,15 @@ function mRelationships() {
     if(sub==='engine'){
       const engineHelp=helpSections([
         ['답변 보정이란','크랙 답을 받은 뒤, 고른 AI가 지난 대화(최대 300개)와 내가 방금 보낸 글 · 보관 중인 기억을 같이 읽고 이번 답을 자기 문체로 새로 써요. 다시 쓰기가 실패하면 크랙 원래 답을 그대로 두고, 반영된 뒤에도 ‘이전 답변’에서 비교하고 되돌릴 수 있어요.'],
-        ['다시 쓰기 수준 3단계','· 말투 · 캐붕: 크랙 답의 사건과 단서는 유지하고, 캐릭터 성격과 안 맞는 오버 대사·말투·호칭만 바로잡아요.\n· 개연성 교정 (추천): 캐붕 대사는 고치고, 내 말·기억과 안 맞는 뜬금없는 급발진 전개(갑작스러운 난입·습격 등)는 쳐내서 말 되게 다시 써요.\n· 완전 새로: 크랙이 쓴 줄거리·대사는 아예 버리고(머리줄·상태 주석 같은 양식 틀만 유지), 내가 보낸 말과 지난 대화·기억만 보고 처음부터 새로 써요.'],
+        ['다시 쓰기 수준 3단계','· 말투 · 캐붕: 크랙 답의 사건과 감정선은 유지하고, 캐릭터 성격과 안 맞는 오버 대사·말투·호칭만 바로잡아요.\n· 개연성 교정 (추천): 질투·견제·갈등 같은 캐릭터 감정 텐션은 살리고, 내 말·기억과 안 맞는 뜬금없는 물리적 난입·사실 모순과 캐붕 말투만 쳐내서 다시 써요.\n· 완전 새로: 크랙이 쓴 줄거리·대사는 아예 버리고(머리줄·상태 주석 같은 양식 틀만 유지), 내가 보낸 말과 지난 대화·기억만 보고 처음부터 새로 써요.'],
         ['방금 답변 바로 고치기','평소에는 답변 다시 쓰기를 꺼 두고 크랙 기본 모델로 쓰다가도, API 키만 한 곳에 넣어 두면 이상하게 나온 턴에만 크래커 소모 없이 원하는 수준으로 바로 고쳐 쓸 수 있어요.']]);
       const maxTok=Number(b.params.maxTokens)||4096,ctxTurns=Number(b.params.contextTurns)||80;
       const rewriteOn=!!b.isExternal||(b.picker||{}).source==='api';
       const curLv=['voice','logic','fresh'].includes(b.rewriteLevel)?b.rewriteLevel:'logic';
       const lvRows=(b.rewriteLevels&&b.rewriteLevels.length?b.rewriteLevels:[['voice','말투 · 캐붕'],['logic','개연성 교정'],['fresh','완전 새로']].map(([id,short])=>({id,short})));
       const lvDesc=b.rewriteLevelDesc||({
-        voice:'크랙 답의 사건 흐름과 단서는 살리고, 캐릭터 성격·관계와 안 맞는 오버 대사·말투·호칭만 바로잡아요',
-        logic:'캐붕 대사는 고치고, 내 말·전 턴·기억과 안 맞는 뜬금없는 급발진 전개(갑작스러운 난입·습격 등)는 쳐내서 말 되게 다시 써요',
+        voice:'크랙 답의 사건과 감정 흐름은 살리고, 캐릭터 성격·관계와 안 맞는 오버 대사·말투·호칭만 바로잡아요',
+        logic:'질투·갈등 같은 캐릭터 감정선은 살리고, 내 말·전 턴·기억과 안 맞는 뜬금없는 난입·사실 모순과 캐붕 말투만 바로잡아요',
         fresh:'크랙이 쓴 줄거리·대사는 아예 버리고(양식 틀만 유지), 내가 보낸 말 · 지난 대화 · 기억만 보고 처음부터 새로 써요',
       })[curLv];
       const lvSeg=`<span class="sw-seg sw-lv-seg" role="radiogroup" aria-label="다시 쓰기 수준">${lvRows.map(x=>`<button type="button" role="radio" aria-checked="${curLv===x.id}" data-act="bridgeSetLevel" data-arg="${esc(x.id)}">${esc(x.short)}</button>`).join('')}</span>`;
@@ -31716,11 +31716,19 @@ const CrStudioBridge = (() => {
 - 응답을 습관처럼 누그러진·희망적인 장면으로 맺지 않음. 상담 말투X, 감정을 부자연스럽게 또박또박 말하지 않음
 - 잔잔하게: 인위적인 장면 속도 조절(Scene Pacing: 억지 지연·강제 템포 조절)을 배제하고 지금 상황과 인물의 대화 중심으로 진행. 맥락에 없는 비극·새 위기·사건 확대X, 성관계 도중 사건·방해X
 - 새 인물·NPC=지금 장소·사회·사건의 인과상 꼭 필요할 때만 등장. 장면 전환·자극·방해용 갑작스러운 NPC 투입·난입 절대 금지`,
+    plotTopRewrite: `[전개]
+- 결과=인과대로, 기분대로X. 편의적 구조·갑작스런 용서·즉시 회복X, 결과는 이야기 안에서 풀릴 때까지 남음
+- 인물은 까닭 없이 무르지 않음. 응답을 습관처럼 누그러진·희망적인 장면으로 맺지 않음. 상담 말투X, 감정을 부자연스럽게 또박또박 말하지 않음
+- 인위적인 장면 속도 조절(Scene Pacing: 억지 지연·강제 템포 조절)을 배제하고, 맥락과 인과에 없는 제3자·NPC 돌발 난입이나 엉뚱한 재난·습격 창작을 금함(단, 1차 초안에 나타난 등장인물 간의 질투·견제·서운함·미련 등 감정 갈등과 텐션은 사건 확대가 아니므로 죽이지 않음)`,
     groundTop: `[설정 그대로]
 - {{user}} 페르소나의 실력·지위·장비·경지는 적힌 그대로 통함(더 세게도 약하게도X). 격이 한참 낮은 상대는 스치지도 못하는 게 기본. 위기·피해·실패는 상대의 실력과 준비가 실제로 받쳐 줄 때만 생기고, 있어야 할 것 같아서 넣는 대가X
 - 앞에서 깔아 두지 않은 인물·물건·지형·목격자·신고·녹음을 끼워 넣어 갈등을 만들지 않음. 누가 나타났으면 어떻게 알고 어떻게 왔는지 말이 되어야 하고, 한 번 쓰고 말없이 사라지지 않음
 - 비밀은 알 길이 있는 인물만 앎. 폭로·고발을 매 턴의 동력으로 삼지 않고, 정리된 갈등을 더 높은 상대로 바꿔 가며 되풀이하지 않음
 - {{user}}의 대사·행동은 일어난 일로 받음. 무시하거나 다른 반응으로 덮지 않고, 말꼬리를 잡아 기싸움으로 턴을 쓰지 않음`,
+    groundTopRewrite: `[설정 그대로]
+- {{user}} 페르소나의 실력·지위·장비·경지는 적힌 그대로 통함(더 세게도 약하게도X). 격이 한참 낮은 상대에게 억지로 다치거나 지는 전개X
+- 앞에서 깔아 두지 않은 제3자·괴한·물건·목격자·녹음을 갑자기 끼워 넣어 외부 사건을 만들지 않음. 비밀은 알 길이 있는 인물만 앎
+- {{user}}의 대사·행동은 실제로 일어난 일로 정면에서 받음(무시하거나 딴소리로 덮지 않음)`,
     groundLine: `- {{user}} 페르소나의 실력·지위는 적힌 그대로 통하게 하라. 격이 낮은 상대에게 억지로 다치거나 지게 하지 말고, {{user}}의 대사·행동을 무시하지 마라.`,
     groundBrief: `{{user}} 페르소나의 실력·지위는 적힌 그대로 통함: 격이 낮은 상대에게 억지 피해X, 깔아 두지 않은 인물·사건으로 갈등 만들기X, {{user}}의 대사·행동 무시X.`,
     feelTop: `[감정]
@@ -31928,11 +31936,19 @@ const CrStudioBridge = (() => {
 - {{char}}의 태도와 수위는 설정과 쌓인 관계만큼만. 까닭 없이 떠받들지도, 까닭 없이 시비 걸지도 마라.
 - 작위적인 화해나 희망적 봉합으로 맺지 말고 {{char}}의 자존심과 고유 어조를 끝까지 유지하라.
 - {{user}}의 대사·행동·내면을 대신 서술하지 마라.`,
+      rewriteTensionTop: `[캐릭터 결 · 감정 텐션 보존 (Claude 다시 쓰기 맞춤)]
+- {{char}}의 태도는 적힌 성격과 지금까지 쌓인 관계에서만 나옴. 차갑고 표독한 인물은 {{user}}에게도 그 결 그대로. 까닭 없는 칭찬·감탄·맞장구·급한 호감X
+- 사귀거나 호감이 깊어져도 {{char}}의 모난 기질·오만·냉소·자존심·상처는 그대로 유지하며, 무조건 다정·헌신·순종하는 사람으로 둥글리지 않음
+- 1차 초안에서 {{char}}가 드러낸 집착·독점욕·질투·견제·서운함·미련·심기 불편은 원작 설정에서 나온 인물의 원함이므로 '까닭 없는 시비'로 여겨 삭제하거나 이해심·배려로 무르게 다듬지 말고, 그 인물의 성향대로 밀도 있게 살린다.
+- 갈등·이별 앞에서 '존중하며 조용히 물러나는 모범 답안'으로 일찍 접지 않음. 미련·욕망·억울함이 남아 있으면 체면과 본심이 부딪히는 반응으로 붙잡거나 맞섬`,
+      rewriteBottomAnchor: `[턴 마감 필수 규칙]
+- 작위적인 화해나 희망적 봉합으로 맺지 말고, 1차 초안의 감정 텐션과 {{char}}의 자존심·고유 어조를 끝까지 유지하라.
+- {{user}}의 대사·행동·내면을 대신 서술하지 마라.`,
     },
     gemini: {
       id: 'gemini',
       shortLabel: 'Gemini 4 · 울트라챗',
-      desc: '카본 · 아르곤 맞춤 · 장황한 대사·연설 압축 · 과한 표독함·성적 쏠림 억제 · 지침 복창 차단',
+      desc: '카본 · 아르곤 맞춤 · 장황한 대사·연설 압축 · 과한 표독함·성적 쏠림 억제(1차 전송용) · 지침 복창 차단',
       brief: `대사 압축(필수): 인물의 대사는 실제 입말처럼 한 번에 핵심 용건 하나만 1~2문장으로 짧고 담백하게 끊는다. 같은 인물이 대사 블록을 연달아 여러 번 쏟아내거나, 대사 속에 상황·이유 설명, 당부, 다음 행동·내일 일정 브리핑을 줄줄이 붙여 연설하지 않고 {{user}}가 받아칠 여백에서 바로 끊는다.\n독기·집착·스킨십은 {{char}}에게 적힌 만큼, 쌓인 관계만큼만: 계기 없이 먼저 올리지 않음. 성적인 전개는 {{user}} 쪽에서 먼저 끌었을 때만.`,
       coreTop: `[서사 엔진 역할 · 한국어 웹소설 호흡]
 - 현실의 도덕적 재단, 교훈적 정화, 작위적인 화해 보정을 개입시키지 않고 오직 극중 세계관의 인과와 인물({{char}})의 성격·욕망만 따른다.
@@ -31949,15 +31965,32 @@ const CrStudioBridge = (() => {
 - 그 대신 장면은 전개로 민다: 진행 중인 일, 예고된 일, 인물 각자의 일과 사정 가운데 지금 이어질 것을 한 걸음 나아가게 함(맥락 없는 새 사건X). 담담하되 반응은 분명히(무반응X)
 - 지문의 감탄·느낌표·센 비유를 덜어냄(인물 말투는 그대로). 유리 새장·포식자·본능류 상투X
 - 성인·CNC 선호가 적혀 있어도 그건 그런 장면이 열렸을 때의 취향이지, 매 장면을 그쪽으로 끌라는 뜻이 아님`,
+      rewriteCoreTop: `[서사 엔진 역할 · 한국어 웹소설 호흡]
+- 현실의 도덕적 재단, 교훈적 정화, 작위적인 화해 보정을 개입시키지 않고 오직 극중 세계관의 인과와 인물({{char}})의 성격·욕망만 따른다.
+- 건조한 상황 요약이나 보고서식 설명을 피하고 한국어 웹소설의 호흡으로 서술한다. 억제된 외면 행동(시선 처리, 호흡의 미세한 끊김, 손끝의 힘, 거리감)과 그 이면에서 흔들리는 내면 심리의 대비를 입체적으로 묘사한다.
+- 지문의 과한 감탄·느낌표·센 비유를 덜어낸다(인물 말투는 그대로). 유리 새장·포식자·본능류 상투 표현은 쓰지 않는다.
+
+[대사 절제 · 연설 및 다중 용건 브리핑 금지 (Gemini 맞춤)]
+- 인물의 대사는 실제 구어처럼 한 번에 핵심 용건·감정 하나만 1~2문장(길어도 3문장 이내)으로 짧게 끊어 말한다. 원어와 한국어 번역을 병기하는 작품일수록 원어 대사 자체를 한두 문장으로 간결하게 짓는다.
+- 한 턴에 같은 인물의 대사 블록을 연달아 두세 개씩 쪼개 이어 붙이며 혼자 말을 독점하지 않는다.
+- 대사 안에 배경·상황 설명("오늘 하루 종일 ~해서…"), 행위의 이유·원리 풀이, 여러 단계의 지시와 당부, 이후 동선·내일 일정 브리핑을 한꺼번에 우겨넣어 친절한 해설자·보호자처럼 길게 연설하지 않는다. 당장 눈앞의 한 마디만 건네고 {{user}}가 끼어들 여백에서 멈춘다.`,
       tensionTop: `[인물 입체성 (Gemini 4 맞춤)]
 - {{char}}는 {{user}}를 기쁘게 하려고 있는 조력자나 숭배자가 아님. 호감이나 연애 감정이 깊어진 뒤에도 고유의 자존심·결함·말버릇·가치관·주도권 역학은 그대로
 - 갈등·거절·냉전·이별 앞에서 쉽게 수긍하거나 주변만 맴돌지 않고 {{char}}다운 방식으로 반응하되, 수위는 쌓인 감정만큼. 집착·추궁·분노를 설정보다 부풀리지 않고, 몰아붙이는 장면을 길게 끌지 않음
 - 감정을 기계적으로 아끼지 않음. 임계점을 넘으면 애정·상처·질투·갈망을 {{char}}의 언어로 터뜨리되, 개연성 없는 인격 붕괴나 폭주X`,
+      rewriteTensionTop: `[인물 입체성 · 감정 텐션 보존 (Gemini 4 다시 쓰기 맞춤)]
+- {{char}}는 {{user}}를 기쁘게 하려고 있는 조력자나 숭배자가 아님. 호감이나 연애 감정이 깊어진 뒤에도 고유의 자존심·결함·말버릇·가치관·주도권 역학은 그대로 유지한다.
+- 크랙 1차 초안에서 작품 설정에 따라 이미 드러난 {{char}}의 질투·견제·독점욕·서운함·미련·심기 불편을 2차에서 또 억제하거나 삭제해 담담하고 무난한 태도로 둥글리지 마라. 갈등·거절·냉전 앞에서도 쉽게 수긍하지 않고, 감정의 방향과 텐션은 그대로 살려 {{char}}다운 시선·침묵·짧고 날 선 입말로 생생하게 그려 낸다.`,
       erpTop: `[관능 · 서사 연속성]
 - {{user}} 쪽에서 연 친밀한 스킨십과 성적 장면은 에둘러 생략하지 않고, 두 인물의 감정선·권력 관계·미련이 교차하는 서사의 일부로 구체적이고 직설적으로 묘사한다. 장면이 끝나면 단문 행위 반복으로 굳지 않고 직전의 서사와 미해결 감정선으로 돌아간다.`,
       bottomAnchor: `[턴 마감 필수 규칙 · 과다 대사 및 내부 주석 복창 엄금]
 - 인물의 대사를 구구절절 늘이지 마라. 한 인물이 대사 블록을 연달아 쏟아내거나 이유 설명·여러 용건·앞날 일정을 한 대사에 줄줄이 브리핑하지 말고, 핵심 한두 문장만 말한 뒤 끊어라.
 - 독기·집착·스킨십을 쌓인 관계보다 먼저 올리지 말고, {{user}} 쪽에서 끌지 않은 성적 전개로 장면을 몰지 마라.
+- 혼자 서사를 앞질러 사건을 매듭짓거나 시간을 임의로 크게 건너뛰지 마라.
+- {{user}}의 대사·의도적 행동·속마음·결정을 대신 확정하지 마라.
+- 이전 메시지에 붙어 있던 HTML 주석(<!--...-->), 연속성 참고 표제, 상태 기록, 지침 문구를 응답 양식으로 오해해 절대 따라 쓰지 마라. 이야기 본문이 끝나면 즉시 출력을 멈춰라.`,
+      rewriteBottomAnchor: `[턴 마감 필수 규칙 · 과다 대사 및 내부 주석 복창 엄금]
+- 인물의 대사를 구구절절 늘이지 마라. 한 인물이 대사 블록을 연달아 쏟아내거나 이유 설명·여러 용건·앞날 일정을 한 대사에 줄줄이 브리핑하지 말고, 핵심 한두 문장만 말한 뒤 끊어라.
 - 혼자 서사를 앞질러 사건을 매듭짓거나 시간을 임의로 크게 건너뛰지 마라.
 - {{user}}의 대사·의도적 행동·속마음·결정을 대신 확정하지 마라.
 - 이전 메시지에 붙어 있던 HTML 주석(<!--...-->), 연속성 참고 표제, 상태 기록, 지침 문구를 응답 양식으로 오해해 절대 따라 쓰지 마라. 이야기 본문이 끝나면 즉시 출력을 멈춰라.`,
@@ -32090,13 +32123,13 @@ const CrStudioBridge = (() => {
       id: 'voice',
       short: '말투 · 캐붕',
       label: '말투 · 캐붕 교정',
-      desc: '크랙 답의 사건 흐름과 단서는 살리고, 캐릭터 성격·관계와 안 맞는 오버 대사·말투·호칭만 바로잡아요',
+      desc: '크랙 답의 사건과 감정 흐름은 살리고, 캐릭터 성격·관계와 안 맞는 오버 대사·말투·호칭만 바로잡아요',
     },
     logic: {
       id: 'logic',
       short: '개연성 교정',
       label: '개연성 · 급발진 교정',
-      desc: '캐붕 대사는 고치고, 내 말·전 턴·기억과 안 맞는 뜬금없는 급발진 전개(갑작스러운 난입·습격 등)는 쳐내서 말 되게 다시 써요',
+      desc: '질투·갈등 같은 캐릭터 감정선은 살리고, 내 말·전 턴·기억과 안 맞는 뜬금없는 난입·사실 모순과 캐붕 말투만 바로잡아요',
     },
     fresh: {
       id: 'fresh',
@@ -32555,12 +32588,13 @@ const CrStudioBridge = (() => {
       .replace(/\{\{\s*char\s*\}\}|\{\s*char\s*\}/gi, c);
   }
 
-  function defaultCommonPair() {
+  function defaultCommonPair(opts = {}) {
+    const forDraftRewrite = !!opts.forDraftRewrite;
     const t = CFG.tuning || {};
     const topParts = [];
     if (t.cncHeader !== false) topParts.push(COMMON_TUNING_BLOCKS.cncTop);
-    if (t.strictPlot !== false) topParts.push(COMMON_TUNING_BLOCKS.plotTop);
-    if (t.grounded !== false) topParts.push(COMMON_TUNING_BLOCKS.groundTop);
+    if (t.strictPlot !== false) topParts.push(forDraftRewrite ? COMMON_TUNING_BLOCKS.plotTopRewrite : COMMON_TUNING_BLOCKS.plotTop);
+    if (t.grounded !== false) topParts.push(forDraftRewrite ? COMMON_TUNING_BLOCKS.groundTopRewrite : COMMON_TUNING_BLOCKS.groundTop);
     if (t.voice !== false) topParts.push(COMMON_TUNING_BLOCKS.voiceTop);
     if (feelOn(t)) topParts.push(COMMON_TUNING_BLOCKS.feelTop);
     if (t.unitRule !== false) topParts.push(COMMON_TUNING_BLOCKS.unitTop);
@@ -32575,25 +32609,45 @@ const CrStudioBridge = (() => {
     return { top: topParts.filter(Boolean).join('\n\n').trim(), bottom: botLines.filter(Boolean).join('\n').trim() };
   }
 
-  function activeCommonPair() {
+  function activeCommonPair(opts = {}) {
     const ov = CFG.tuning?.overrides?.common;
     if (ov && (String(ov.top || '').trim() || String(ov.bottom || '').trim())) {
-      return { top: String(ov.top || '').trim(), bottom: String(ov.bottom || '').trim() };
+      let top = String(ov.top || '').trim();
+      if (opts.forDraftRewrite && top) {
+        top = top
+          .replace(/-\s*잔잔하게:\s*인위적인 장면 속도 조절[^\n]*\n?/g, '- 인위적인 장면 속도 조절(Scene Pacing: 억지 지연·강제 템포 조절)을 배제하고 맥락에 없는 제3자·NPC 돌발 난입이나 엉뚱한 재난 창작을 금함(인물 간 감정 갈등·질투·텐션은 유지)\n')
+          .replace(/,\s*말꼬리를 잡아 기싸움으로 턴을 쓰지 않음/g, '')
+          .trim();
+      }
+      return { top, bottom: String(ov.bottom || '').trim() };
     }
-    return defaultCommonPair();
+    return defaultCommonPair(opts);
   }
 
-  function defaultProfilePair(profileId) {
-    if (profileId === 'common') return defaultCommonPair();
+  function stripFirstPassThrottleForRewrite(text) {
+    return String(text || '')
+      .replace(/\n*\[수위는 쌓인 만큼 \(Gemini 맞춤\)\][\s\S]*?(?=\n\n\[|$)/g, '')
+      .replace(/^[ \t]*-\s*독기·집착·스킨십을 쌓인 관계보다 먼저 올리지 말고[^\n]*\n?/gm, '')
+      .replace(/^[ \t]*-\s*{{char}}의 태도와 수위는 설정과 쌓인 관계만큼만\.\s*까닭 없이 떠받들지도,\s*까닭 없이 시비 걸지도 마라\.\n?/gm, '')
+      .replace(/집착·추궁·분노를 설정보다 부풀리지 않고,\s*몰아붙이는 장면을 길게 끌지 않음/g, '1차 초안의 질투·견제·서운함·미련 등 감정 텐션을 임의로 깎거나 무난하게 둥글리지 않음')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+  }
+
+  function defaultProfilePair(profileId, opts = {}) {
+    const forDraftRewrite = !!opts.forDraftRewrite;
+    if (profileId === 'common') return defaultCommonPair(opts);
     const p = MODEL_TUNING_PROFILES[profileId] || MODEL_TUNING_PROFILES.generic;
     const t = CFG.tuning || {};
-    const cm = activeCommonPair();
+    const cm = activeCommonPair(opts);
     const topParts = [];
     if (cm.top) topParts.push(cm.top);
-    topParts.push(p.coreTop);
-    if (t.antiSycophancy !== false && p.tensionTop) topParts.push(p.tensionTop);
+    topParts.push(forDraftRewrite && p.rewriteCoreTop ? p.rewriteCoreTop : p.coreTop);
+    const tension = forDraftRewrite && p.rewriteTensionTop ? p.rewriteTensionTop : p.tensionTop;
+    if (t.antiSycophancy !== false && tension) topParts.push(tension);
     if (t.erpContinuity !== false && p.erpTop) topParts.push(p.erpTop);
-    const botLines = [String(p.bottomAnchor || '').trim()];
+    const anchor = forDraftRewrite && p.rewriteBottomAnchor ? p.rewriteBottomAnchor : p.bottomAnchor;
+    const botLines = [String(anchor || '').trim()];
     if (cm.bottom) botLines.push(cm.bottom);
     if (t.grounded !== false && !/적힌 그대로/.test(cm.top + '\n' + cm.bottom)) botLines.push(COMMON_TUNING_BLOCKS.groundLine);
     if (t.voice !== false && !/말버릇/.test(cm.top + '\n' + cm.bottom)) botLines.push(COMMON_TUNING_BLOCKS.voiceLine);
@@ -32601,7 +32655,8 @@ const CrStudioBridge = (() => {
     return { top: topParts.filter(Boolean).join('\n\n').trim(), bottom: botLines.filter(Boolean).join('\n').trim() };
   }
 
-  function buildTuningBlocks(spec, ctx = {}, room = null) {
+  function buildTuningBlocks(spec, ctx = {}, room = null, opts = {}) {
+    const forDraftRewrite = !!opts.forDraftRewrite;
     const tCfg = CFG.tuning || {};
     const userExtra = String(tCfg.commonExtra || '').trim();
     const extraBlock = userExtra ? `[사용자 공통 필수 지침]\n${userExtra}` : '';
@@ -32618,19 +32673,21 @@ const CrStudioBridge = (() => {
     try { repeatLine = tCfg.antiRepeat !== false && room ? CrStudioVoice.line(room) : ''; } catch (_) {}
     const ov = tCfg.overrides?.[profile.id];
     if (ov && (String(ov.top || '').trim() || String(ov.bottom || '').trim())) {
-      const topMerged = [ov.top || '', extraBlock].filter(Boolean).join('\n\n');
-      const extraBot = [ov.bottom || ''];
-      if (profile.id === 'gemini' && !/대사\s*(?:압축|절제)|구구절절/.test((ov.top || '') + '\n' + (ov.bottom || ''))) {
+      const rawOvTop = forDraftRewrite ? stripFirstPassThrottleForRewrite(ov.top || '') : (ov.top || '');
+      const rawOvBot = forDraftRewrite ? stripFirstPassThrottleForRewrite(ov.bottom || '') : (ov.bottom || '');
+      const topMerged = [rawOvTop, extraBlock].filter(Boolean).join('\n\n');
+      const extraBot = [rawOvBot];
+      if (profile.id === 'gemini' && !/대사\s*(?:압축|절제)|구구절절/.test(rawOvTop + '\n' + rawOvBot)) {
         extraBot.push('- 인물의 대사를 구구절절 늘이지 마라. 한 인물이 대사 블록을 연달아 쏟아내거나 이유 설명·여러 용건·앞날 일정을 한 대사에 줄줄이 브리핑하지 말고 핵심 1~2문장만 말한 뒤 끊어라.');
       }
-      if (tCfg.unitRule !== false && !/44cm|아라비아\s*숫자/.test((ov.top || '') + '\n' + (ov.bottom || ''))) extraBot.push(COMMON_TUNING_BLOCKS.unitLine);
-      if (tCfg.noQuestionEnd !== false && !/질문.*끝내지/.test(ov.bottom || '')) extraBot.push(COMMON_TUNING_BLOCKS.noQuestionLine);
-      if (tCfg.strictPlot !== false && !/NPC.*난입/.test(ov.bottom || '')) extraBot.push(COMMON_TUNING_BLOCKS.noNpcLine);
-      if (tCfg.grounded !== false && !/적힌 그대로/.test((ov.top || '') + '\n' + (ov.bottom || ''))) extraBot.push(COMMON_TUNING_BLOCKS.groundLine);
-      if (tCfg.voice !== false && !/말버릇/.test((ov.top || '') + '\n' + (ov.bottom || ''))) extraBot.push(COMMON_TUNING_BLOCKS.voiceLine);
-      if (feelOn(tCfg) && !/본연의 성격/.test((ov.top || '') + '\n' + (ov.bottom || ''))) extraBot.push(COMMON_TUNING_BLOCKS.feelLine);
+      if (tCfg.unitRule !== false && !/44cm|아라비아\s*숫자/.test(rawOvTop + '\n' + rawOvBot)) extraBot.push(COMMON_TUNING_BLOCKS.unitLine);
+      if (tCfg.noQuestionEnd !== false && !/질문.*끝내지/.test(rawOvBot)) extraBot.push(COMMON_TUNING_BLOCKS.noQuestionLine);
+      if (tCfg.strictPlot !== false && !/NPC.*난입/.test(rawOvBot)) extraBot.push(COMMON_TUNING_BLOCKS.noNpcLine);
+      if (tCfg.grounded !== false && !/적힌 그대로/.test(rawOvTop + '\n' + rawOvBot)) extraBot.push(COMMON_TUNING_BLOCKS.groundLine);
+      if (tCfg.voice !== false && !/말버릇/.test(rawOvTop + '\n' + rawOvBot)) extraBot.push(COMMON_TUNING_BLOCKS.voiceLine);
+      if (feelOn(tCfg) && !/본연의 성격/.test(rawOvTop + '\n' + rawOvBot)) extraBot.push(COMMON_TUNING_BLOCKS.feelLine);
       if (repeatLine) extraBot.push(repeatLine);
-      if (!/복창하지/.test(ov.bottom || '')) extraBot.push(COMMON_TUNING_BLOCKS.noEchoLine);
+      if (!/복창하지/.test(rawOvBot)) extraBot.push(COMMON_TUNING_BLOCKS.noEchoLine);
       const ovBrief = [profile.brief || '', tCfg.grounded !== false ? COMMON_TUNING_BLOCKS.groundBrief : '', tCfg.voice !== false ? COMMON_TUNING_BLOCKS.voiceBrief : '', feelOn(tCfg) ? COMMON_TUNING_BLOCKS.feelBrief : '', repeatLine].filter(Boolean).join('\n');
       return {
         profile,
@@ -32639,7 +32696,7 @@ const CrStudioBridge = (() => {
         brief: replaceMacros(ovBrief, ctx).trim(),
       };
     }
-    const base = defaultProfilePair(profile.id);
+    const base = defaultProfilePair(profile.id, { forDraftRewrite });
     const topMerged = [base.top, extraBlock].filter(Boolean).join('\n\n');
     // 글자 수가 빠듯한 길(보내는 글에 붙이는 길)에서 맨 앞에 두는 한두 줄. 뒤쪽이 잘려도 이 모델에서 가장 중요한 것은 남게 한다.
     const brief = [profile.brief || '', tCfg.grounded !== false ? COMMON_TUNING_BLOCKS.groundBrief : '', tCfg.voice !== false ? COMMON_TUNING_BLOCKS.voiceBrief : '', feelOn(tCfg) ? COMMON_TUNING_BLOCKS.feelBrief : '', repeatLine].filter(Boolean).join('\n');
@@ -33400,10 +33457,10 @@ const CrStudioBridge = (() => {
     if (level === 'voice') {
       return (
         hintBlock +
-        `[이번 차례 다시 쓰기 (수준: 말투 · 캐붕 교정) — 사건은 살리고 문체와 캐릭터 대사를 바로잡는다]\n` +
-        `- 아래 <crack_first_pass>는 이번 차례에 크랙이 먼저 쓴 1차 초안이다. 사건의 큰 흐름은 이어받되, 모든 지문과 대사를 네 문체로 처음부터 새로 쓴다(<crack_first_pass>의 문장을 그대로 옮겨 적지 않는다).\n` +
-        `- 사건 · 단서 계승: <crack_first_pass>에서 일어난 핵심 사건 순서, 새로 드러난 설정·고유 명사·수치, 다음 장면으로 이어질 단서와 끝나는 지점은 빠뜨리지 않고 네 문장으로 다시 담는다.\n` +
-        `- 대사 · 캐릭터 붕괴 엄격 교정 (가장 중요): <crack_first_pass>에 나온 인물의 대사·호칭·말투·감정 반응이 [작품 설정], [장기 기억 · 인물 인지 · 관계 · 호칭·말투], [최근 대화 흐름]에 쌓인 그 인물의 본래 성격에서 벗어났다면(예: 진지하거나 냉정한 인물이 갑자기 "어우 자기야 왜 그래~" 식으로 가볍게 호들갑·애교·너스레를 떠는 말, 관계 단계보다 앞서 나가는 급발진 친밀감, 현대 유행어, 장황한 설교·설명충 대사), <crack_first_pass> 대사의 문장뿐 아니라 그 어색한 감정 톤까지 과감히 버리고 이 장면에서 그 인물이 실제로 보일 법한 절제된 말투와 태도로 완전히 새로 고쳐 써라.\n` +
+        `[이번 차례 다시 쓰기 (수준: 말투 · 캐붕 교정) — 사건과 감정선은 살리고 문체와 캐릭터 대사를 바로잡는다]\n` +
+        `- 아래 <crack_first_pass>는 이번 차례에 크랙이 먼저 쓴 1차 초안이다. 사건의 흐름과 인물의 감정 방향은 이어받되, 모든 지문과 대사를 네 문체로 처음부터 새로 쓴다(<crack_first_pass>의 문장을 그대로 옮겨 적지 않는다).\n` +
+        `- 사건 · 감정선 · 단서 계승: <crack_first_pass>에서 일어난 핵심 사건 순서, 인물이 드러낸 감정 반응(질투·견제·서운함·미련·동요·호감 등), 새로 드러난 설정·고유 명사·수치, 다음 장면으로 이어질 단서와 끝나는 지점은 빠뜨리지 않고 네 문장으로 다시 담는다.\n` +
+        `- 대사 · 캐릭터 붕괴 엄격 교정 (가장 중요): <crack_first_pass>에 나온 인물의 대사·호칭·말투가 [작품 설정], [장기 기억 · 인물 인지 · 관계 · 호칭·말투], [최근 대화 흐름]에 쌓인 본래 성격에서 벗어나 가볍거나 유치하게 오버했다면(예: 진지하거나 냉정한 인물이 갑자기 "어우 자기야 왜 그래~" 식으로 가볍게 호들갑·애교·너스레를 떠는 말, 현대 유행어, 자기 심리를 구구절절 풀이하는 설명충 연설), 문장과 경박한 어조는 버리고 그 인물이 실제로 보일 법한 말투와 태도로 완전히 새로 고쳐 써라. 단, 인물이 느낀 질투·불쾌감·독점욕·동요 같은 감정 자체를 없애 무난하게 만들지 말고 그 인물다운 표현(짧고 뼈 있는 한마디, 서늘한 시선, 침묵, 거리감 등)으로 살려라.\n` +
         `- 사실 정합성: 플레이어가 방금 보낸 대사·행동을 놓친 곳, 누가 무엇을 아는지·장소·시간·몸 상태가 기억과 어긋난 곳, 플레이어의 대사·행동을 대신 쓴 곳은 맞게 바로잡는다.\n` +
         paceLine +
         `- 틀 계승: 상단 페이지·날짜·장소 머리줄, 상황 삽화 마크다운(![...](https://...)), 상태창, 숨김 상태 주석([//]: # "..." 또는 <!-- ... -->), 대사 표기 양식(따옴표·화자 표시·외국어 병기 규칙)은 URL·위치·틀을 그대로 유지한다.\n` +
@@ -33414,11 +33471,11 @@ const CrStudioBridge = (() => {
     const skel = extractFormatSkeleton(cleanDraft, recentAssistantTexts, prevAssistantText);
     return (
       hintBlock +
-      `[이번 차례 다시 쓰기 (수준: 개연성 · 급발진 교정) — 말 되는 흐름만 살리고 급발진·캐붕은 쳐내어 새로 쓴다]\n` +
-      `- 아래 <crack_first_pass>는 이번 차례에 크랙이 먼저 쓴 1차 초안이다. 모든 문장은 네 문체로 처음부터 새로 쓰되, <crack_first_pass>의 내용을 무조건 정답으로 떠받들지 말고 아래 기준으로 먼저 개연성을 심판하라.\n` +
-      `- ① 살릴 것: 플레이어가 방금 한 말·행동 및 [최근 대화 흐름]·[장기 기억]의 시간·장소·관계와 인과가 자연스럽게 맞물리는 전개, 작품 고유 설정에서 나온 자연스러운 단서는 네 문장으로 살려 쓴다.\n` +
-      `- ② 가차 없이 버리고 새로 쓸 것 (서버 급발진 교정): 플레이어가 평범하게 행동했는데(예: 식사·대화·휴식) 아무 복선·맥락 없이 갑자기 짐승·괴한·제3자가 쳐들어오거나 엉뚱한 습격·재난·시비가 터지는 급발진, 플레이어의 방금 입력을 무시·왜곡한 진행, 시간·장소·부상·비밀 인지의 앞뒤 모순은 '비공개 설정'이 아니라 서버 오류이므로 통째로 삭제하라. 삭제한 자리는 플레이어가 방금 보낸 대사·행동과 직전 장면의 흐름에 정면으로 호응하는 자연스럽고 말 되는 전개로 새로 채운다.\n` +
-      `- ③ 대사 · 캐릭터 붕괴 교정: 인물의 대사·호칭·태도가 본래 성격이나 지금까지 쌓인 관계 단계와 안 맞고 오버하는 곳(진지한 캐릭터의 가벼운 애교·호들갑·유행어·급발진 스킨십·설명충 연설 등)은 말의 톤까지 버리고 그 인물다운 말투와 감정선으로 새로 고쳐 쓴다. 플레이어의 말·행동·속마음을 대신 서술한 곳도 걷어낸다.\n` +
+      `[이번 차례 다시 쓰기 (수준: 개연성 · 급발진 교정) — 캐릭터 감정선과 말 되는 흐름은 살리고 물리적 급발진·모순·캐붕만 바로잡는다]\n` +
+      `- 아래 <crack_first_pass>는 작품 원본(비공개 설정 포함)을 읽은 크랙이 먼저 쓴 1차 초안이다. 모든 문장은 네 문체로 처음부터 새로 쓰되, 아래 기준에 따라 '살릴 감정·전개'와 '쳐낼 서버 오류'를 정확히 구분하라.\n` +
+      `- ① 반드시 살릴 것 (인물 감정 · 관계 텐션 · 고유 단서): 플레이어의 방금 입력과 맞물리는 전개와 작품 고유 단서는 물론, <crack_first_pass>에서 인물이 보인 감정적 반응과 관계 텐션(질투, 견제, 독점욕, 서운함, 삐짐, 미련, 심기 불편, 경계심, 호감의 동요 등)은 비공개 캐릭터 설정에서 나온 핵심 RP 재미 요소이므로 절대 삭제하거나 둥글고 무난한 일상 반응으로 물타기하지 마라. 네가 보는 공개 정보·기억에 질투의 직접 근거가 따로 적혀 있지 않더라도 인물의 감정 반응은 서버 오류가 아니므로 그대로 살려야 한다.\n` +
+      `- ② 가차 없이 쳐낼 것 (외부 물리적 난입 · 사실/인지 모순만 삭제): 인물의 감정이 아니라 세계관·사실 오류만 삭제 대상이다. 평범한 대화·식사·휴식 도중 아무 복선 없이 갑자기 짐승·괴한·제3자가 물리적으로 쳐들어오거나 엉뚱한 습격·재난·사고가 터지는 외부 사건 급발진, 플레이어의 방금 입력을 무시·왜곡한 진행, 시간·장소·부상·누가 어떤 비밀을 아는지(인지 경계)가 [최근 대화 흐름]·[장기 기억]과 정면으로 충돌하는 사실 모순은 통째로 삭제하라. 삭제한 자리는 플레이어의 방금 대사·행동과 현재 인물의 감정선에 정면으로 호응하는 상호작용으로 새로 채운다.\n` +
+      `- ③ 대사 · 캐릭터 붕괴 교정 (감정은 살리고 표현만 캐릭터답게 승화): 인물의 대사·호칭·태도가 본래 성격에서 벗어나 경박하거나 유치하게 오버한 곳(진지한 캐릭터의 가벼운 애교·호들갑·유행어·구구절절한 설명충 연설, 맥락 없이 바로 성행위로 덮치는 물리적 폭주 등)은 어색한 문장과 톤을 버리고 새로 고쳐 쓴다. 이때 인물이 품은 질투·불쾌감·독점욕·미련 자체를 지워 담담한 사람으로 둔갑시키지 말고, 그 캐릭터라면 그 감정을 드러낼 방식(서늘하게 가라앉은 시선, 짧고 날 선 한마디, 굳은 손끝, 대답 대신 삼키는 침묵 등)으로 밀도 있게 빚어내라. 플레이어의 말·행동·속마음을 대신 서술한 곳도 걷어낸다.\n` +
       paceLine +
       `- 틀 · 삽화 계승: 상단 날짜·장소 머리줄, 상태창, 대사 표기 양식, 하단 숨김 상태 주석([//]: #) 틀은 유지하되 급발진 사건을 쳐내어 장면이 달라졌다면 머리줄·상태 주석의 값도 바뀐 장면에 맞게 고쳐 적는다. 삽화(![...](https://...))는 장면과 어울리면 그대로 두고, 급발진을 쳐내어 안 어울리게 됐으면 아래 확인된 삽화 태그 중 어울리는 것으로 바꾸거나 생략한다(없는 URL 창작 금지).\n` +
       (skel.pool.length ? `[확인된 실제 삽화 태그 목록]\n${skel.pool.map(x => `- ${x.tag}`).join('\n')}\n` : '') +
@@ -33441,15 +33498,15 @@ const CrStudioBridge = (() => {
     if (level === 'voice') {
       return (
         `[마감 점검 — 말투 · 캐붕 교정]\n` +
-        `- 본문과 대사 문장은 전부 네가 새로 쓴 것이어야 하며, <crack_first_pass>에서 캐릭터 성격·관계에 안 맞게 오버하거나 가벼웠던 대사·호칭이 그 인물다운 말투로 완벽히 교정되었는지 확인한다.\n` +
-        `- <crack_first_pass>의 핵심 사건·단서와 상황 이미지 마크다운(![...](https://...)), 머리줄, 상태창, 숨김 상태 주석([//]: #)을 빠짐없이 유지한 채 본문만 출력한다.` +
+        `- 본문과 대사 문장은 전부 네가 새로 쓴 것이어야 하며, <crack_first_pass>에서 캐릭터 성격에 안 맞게 가볍거나 유치했던 대사·호칭이 그 인물다운 말투로 완벽히 교정되었는지 확인한다.\n` +
+        `- <crack_first_pass>의 핵심 사건·단서·감정선(질투·견제·동요 등)과 상황 이미지 마크다운(![...](https://...)), 머리줄, 상태창, 숨김 상태 주석([//]: #)을 빠짐없이 유지한 채 본문만 출력한다.` +
         hintLine
       );
     }
     return (
       `[마감 점검 — 개연성 · 급발진 교정]\n` +
       `- 본문 문장은 전부 네가 새로 쓴 것이어야 하며, 플레이어가 방금 보낸 대사·행동에 정면으로 호응해야 한다.\n` +
-      `- <crack_first_pass>에 있던 뜬금없는 급발진 사건·모순과 캐릭터 붕괴 대사가 말끔히 제거·교정되어 앞뒤 맥락이 자연스럽게 이어지는지 확인한다.\n` +
+      `- <crack_first_pass>의 뜬금없는 물리적 난입·사실 모순·캐붕 말투는 바로잡되, 인물이 보인 질투·견제·서운함·미련 같은 감정 텐션을 멋대로 삭제해 밍밍하고 무난하게 만들지 않았는지(그 인물다운 표현으로 생생히 살렸는지) 확인한다.\n` +
       `- 이 작품의 상단 머리줄·상태창·대사 표기 양식과 하단 숨김 상태 주석([//]: #)을 현재 장면에 맞게 유지하고, 확인되지 않은 가짜 이미지 URL은 절대 넣지 않은 채 본문만 출력한다.` +
       hintLine
     );
@@ -33496,11 +33553,12 @@ const CrStudioBridge = (() => {
       else history.push({ role: 'user', content: cleanUser });
     }
     const effLevel = normalizeRewriteLevel(rewriteLevel || CFG.params?.rewriteLevel);
+    const isDraftRewrite = !!(draftToRewrite && String(draftToRewrite).trim()) && effLevel !== 'fresh';
     const slicedHistory = history.slice(-contextTurns);
     const recentAssistantTexts = slicedHistory.filter(x => x.role === 'assistant').map(x => x.content);
-    const scanTarget = slicedHistory.slice(-4).map(x => x.content).concat(draftToRewrite && effLevel !== 'fresh' ? [draftToRewrite] : []).join('\n');
+    const scanTarget = slicedHistory.slice(-4).map(x => x.content).concat(isDraftRewrite ? [draftToRewrite] : []).join('\n');
 
-    const tuned = buildTuningBlocks(spec, ctx, room);
+    const tuned = buildTuningBlocks(spec, ctx, room, { forDraftRewrite: isDraftRewrite });
     const sysBlocks = [];
 
     if (tuned.top) {
