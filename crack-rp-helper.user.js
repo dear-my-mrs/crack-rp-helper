@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         크랙 RP 도우미
 // @namespace    https://github.com/w7k4x9/crack-rp-helper
-// @version      3.1.8
+// @version      3.1.9
 // @icon         data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='5.5' x2='0' y2='122.5' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%232C9BFF'/%3E%3Cstop offset='1' stop-color='%23047CFF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M122.5 64.0 L122.4 68.9 L122.0 73.2 L121.5 77.2 L120.7 81.1 L119.7 84.8 L118.4 88.4 L117.0 91.9 L115.3 95.2 L113.5 98.3 L111.4 101.3 L109.1 104.1 L106.7 106.7 L104.1 109.1 L101.3 111.4 L98.3 113.5 L95.2 115.3 L91.9 117.0 L88.4 118.4 L84.8 119.7 L81.1 120.7 L77.2 121.5 L73.2 122.0 L68.9 122.4 L64.0 122.5 L59.1 122.4 L54.8 122.0 L50.8 121.5 L46.9 120.7 L43.2 119.7 L39.6 118.4 L36.1 117.0 L32.8 115.3 L29.7 113.5 L26.7 111.4 L23.9 109.1 L21.3 106.7 L18.9 104.1 L16.6 101.3 L14.5 98.3 L12.7 95.2 L11.0 91.9 L9.6 88.4 L8.3 84.8 L7.3 81.1 L6.5 77.2 L6.0 73.2 L5.6 68.9 L5.5 64.0 L5.6 59.1 L6.0 54.8 L6.5 50.8 L7.3 46.9 L8.3 43.2 L9.6 39.6 L11.0 36.1 L12.7 32.8 L14.5 29.7 L16.6 26.7 L18.9 23.9 L21.3 21.3 L23.9 18.9 L26.7 16.6 L29.7 14.5 L32.8 12.7 L36.1 11.0 L39.6 9.6 L43.2 8.3 L46.9 7.3 L50.8 6.5 L54.8 6.0 L59.1 5.6 L64.0 5.5 L68.9 5.6 L73.2 6.0 L77.2 6.5 L81.1 7.3 L84.8 8.3 L88.4 9.6 L91.9 11.0 L95.2 12.7 L98.3 14.5 L101.3 16.6 L104.1 18.9 L106.7 21.3 L109.1 23.9 L111.4 26.7 L113.5 29.7 L115.3 32.8 L117.0 36.1 L118.4 39.6 L119.7 43.2 L120.7 46.9 L121.5 50.8 L122.0 54.8 L122.4 59.1Z' fill='url%28%23g%29'/%3E%3Cpath d='M64 32c-19.9 0-36 13-36 29.3 0 9.2 5.1 17.4 13.1 22.8L38 96.5l14.9-7.6c3.5.9 7.2 1.3 11.1 1.3 19.9 0 36-13 36-29S83.9 32 64 32z' fill='%23fff'/%3E%3Cpath d='M64 46v16l10.5 6.5' fill='none' stroke='%231688FF' stroke-width='7.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E
 // @downloadURL  https://raw.githubusercontent.com/dear-my-mrs/crack-rp-helper/main/crack-rp-helper.user.js
 // @updateURL    https://raw.githubusercontent.com/dear-my-mrs/crack-rp-helper/main/crack-rp-helper.user.js
@@ -744,7 +744,7 @@
  let MacUI=null;
 
   
-  const SCRIPT_VERSION = (()=>{try{const v=typeof GM_info==='object'&&GM_info&&GM_info.script&&GM_info.script.version;if(v)return String(v);}catch(_){}return '3.1.8';})();
+  const SCRIPT_VERSION = (()=>{try{const v=typeof GM_info==='object'&&GM_info&&GM_info.script&&GM_info.script.version;if(v)return String(v);}catch(_){}return '3.1.9';})();
   const EDITION = 'standalone';
   const RUNTIME_HOST = typeof unsafeWindow !== 'undefined' ? unsafeWindow : window;
   
@@ -2269,6 +2269,7 @@
         apiEconomy: { delta: s.apiEconomy?.delta === true, index: s.apiEconomy?.index === true },
         recallSelection: { semantic: s.recallSelection?.semantic === true, selector: s.recallSelection?.selector === true },
         rpMemo: {
+          recentBridge: s.rpMemo?.recentBridge !== false,
           staleThreads: s.rpMemo?.staleThreads === true,
           awayPeople: s.rpMemo?.awayPeople === true,
           drawer: s.rpMemo?.drawer === true,
@@ -5278,7 +5279,9 @@ const ReplayGuard=Object.freeze({pending:()=>false,revision:()=>0,changed:()=>fa
             CrStudioThreads.assign(next,CrStudioThreads.normalizeLoose([...CrStudioThreads.normalizeLoose(checkpoint.threads).filter(t=>t.origin!=='manual'&&switches.has(t.id)&&!keepIds.has(t.id)&&!keepKeys.has(CrStudioThreads.key(t))).map(t=>switches.has(t.id)?{...t,enabled:switches.get(t.id)}:t),...keepThreads]));
             
             if(next.timeline!==undefined)CrStudioTimeline.assign(next,CrStudioTimeline.rewind(checkpoint.timeline,CrStudioTimeline.normalizeLoose(next.timeline)));
-            next.autoMemory.lastProcessedMessageId=String(next.aiUpdateCursors.logSummary?.messageId||'');next.autoMemory.committedTurns=0;next.autoMemory.dirtyScore=0;
+            const restoredAnchor=String(next.aiUpdateCursors.logSummary?.messageId||next.aiUpdateCursors.currentState?.messageId||'');
+            next.autoMemory.lastProcessedMessageId=restoredAnchor;next.autoMemory.committedTurns=0;next.autoMemory.dirtyScore=0;
+            next.autoScanLastMessageId=restoredAnchor;
             next.memoryBranchBlocked=false;next.autoMemory.lastError='대화 분기 변경으로 이전 확정 기억을 복원했습니다.';
             if(lorePart){
               
@@ -5319,6 +5322,12 @@ const ReplayGuard=Object.freeze({pending:()=>false,revision:()=>0,changed:()=>fa
             
             if(crIsUnifiedSourceBlock(u.lastError)){u.lastError='';u.retry=null;}
           }
+          {
+            const freshWin=CrQuickQueue.recentDialogueWindow(frame);
+            next.recentRpContextText=freshWin;
+            next.autoRecallContextText=freshWin;
+            if(next.autoMemory)next.autoMemory.committedTurns=crUnsummarizedDeltaInfo(next,frame,'stable').unsummarizedTurns;
+          }
           
           const reasked=AutoOrganizer.areaRestore(room,next,own,at(checkpoint),{memory:memoryPart&&memoryLane,references:lorePart&&memoryLane,observe:peoplePart});
           
@@ -5330,7 +5339,7 @@ const ReplayGuard=Object.freeze({pending:()=>false,revision:()=>0,changed:()=>fa
           
           
           const waitingJobs=AutoOrganizer.rebuildJobsWaiting({...room},cog,packs);
-          try{await AutoOrganizer.atomicCommit(room,cog,packs.filter(p=>nextPacks.some(x=>x.scopeId===p.scopeId)),{room:next,cog:nextCog,packs:nextPacks,memoryChanged:memoryPart||!next.unified||memoryLane});}
+          try{await AutoOrganizer.atomicCommit(room,cog,packs.filter(p=>nextPacks.some(x=>x.scopeId===p.scopeId)),{room:next,cog:nextCog,packs:nextPacks,memoryChanged:memoryPart||!next.unified||memoryLane,branchRestored:true});}
           catch(error){if(pending){pending.items=items;if(refresh===undefined)delete pending.recallNeedsRefresh;else pending.recallNeedsRefresh=refresh;}throw error;}
           restored=true;AutoOrganizer.areaRestored(room,reasked);
           if(pending&&room.pending!==pending&&JSON.stringify(room.pending)===JSON.stringify(pending))room.pending=pending;
@@ -8571,6 +8580,9 @@ function applyObserveRows(cog,speech,data,rp,cutoff,relationshipRows=[],relation
       if(staged.room.threads!==undefined)next.threads=CrStudioThreads.normalizeLoose(staged.room.threads);
       if(staged.room.timeline!==undefined)next.timeline=CrStudioTimeline.normalizeLoose(staged.room.timeline);
     }
+    if(staged.branchRestored){
+      for(const key of ['recentRpContextText','autoRecallContextText','autoScanLastMessageId'])if(staged.room[key]!==undefined)next[key]=staged.room[key];
+    }
     if(staged.cog){next.speechRelations=staged.room.speechRelations;next.relationships=staged.room.relationships;next.relationshipRevision=staged.room.relationshipRevision;next.relationshipBaseline=staged.room.relationshipBaseline||null;}
     next._rev=Number(original._rev||0)+1;next.updatedAt=CrTextUtil.isoTimestamp();
     const heldAdds={A:staged.relationshipHeldAdds||[],C:staged.cognitionHeldAdds||[]},hasAdds=heldAdds.A.length+heldAdds.C.length>0,heldParts=[];let goneHeld=[];
@@ -9953,7 +9965,7 @@ const CrStudioImportPeople=(()=>{
       
       const fromCog=!!held,fromPacks=Array.isArray(held?.packs),tx=state.db.transaction([RPH_SPEC.storage.history,...(fromCog?[]:[RPH_SPEC.storage.cognition]),...(fromPacks?[]:[RPH_SPEC.storage.libraries])],'readwrite'),st=tx.objectStore(RPH_SPEC.storage.history);
       const cq=fromCog?{result:held.cog}:tx.objectStore(RPH_SPEC.storage.cognition).get(String(CrCrackRoute.baseChatId(room))),pq=fromPacks?{result:held.packs}:tx.objectStore(RPH_SPEC.storage.libraries).getAll();let remaining=2;
-      const complete=()=>{if(--remaining)return;try{entry.displayDetails=MemoryDiff.details(room,cq.result||{},pq.result||[]);}catch{entry.displayDetails=null;}if(kept)try{const c=cq.result;if(keepPeople)entry.cognition=c?{actors:c.actors||[],facts:c.facts||[],state:c.state||{},lastAnalysis:String(c.lastAnalysis||''),tip:String(c.tip||''),...(u&&same(c.sourceManifest,u.observeManifest)?{}:{sourceManifest:c.sourceManifest||[]})}:null;if(keepLore)entry.lore=(pq.result||[]).filter(p=>p?.autoManaged&&p.ownerChatId===room.chatId).map(p=>({scopeId:p.scopeId,entries:(p.entries||[]).filter(e=>e?.autoManaged&&e.userProtected!==true&&!e.speechRule).map(crMemoryBranchLoreSave)}));}catch{drop();}st.put(entry);const own='memory:'+room.chatId+':',kq=st.getAllKeys(crMemoryCheckpointRange(room));kq.onsuccess=()=>{const keys=(kq.result||[]).filter(k=>/^\d+:[0-9a-z]*$/.test(String(k).slice(own.length)));for(const key of keys.slice(0,Math.max(0,keys.length-10)))st.delete(key);};};if(fromCog)complete();else cq.onsuccess=complete;if(fromPacks)complete();else pq.onsuccess=complete;
+      const complete=()=>{if(--remaining)return;try{entry.displayDetails=MemoryDiff.details(room,cq.result||{},pq.result||[]);}catch{entry.displayDetails=null;}if(kept)try{const c=cq.result;if(keepPeople)entry.cognition=c?{actors:c.actors||[],facts:c.facts||[],state:c.state||{},lastAnalysis:String(c.lastAnalysis||''),tip:String(c.tip||''),...(u&&same(c.sourceManifest,u.observeManifest)?{}:{sourceManifest:c.sourceManifest||[]})}:null;if(keepLore)entry.lore=(pq.result||[]).filter(p=>p?.autoManaged&&p.ownerChatId===room.chatId).map(p=>({scopeId:p.scopeId,entries:(p.entries||[]).filter(e=>e?.autoManaged&&e.userProtected!==true&&!e.speechRule).map(crMemoryBranchLoreSave)}));}catch{drop();}st.put(entry);const own='memory:'+room.chatId+':',kq=st.getAllKeys(crMemoryCheckpointRange(room));kq.onsuccess=()=>{const keys=(kq.result||[]).filter(k=>/^\d+:[0-9a-z]*$/.test(String(k).slice(own.length)));for(const key of keys.slice(0,Math.max(0,keys.length-25)))st.delete(key);};};if(fromCog)complete();else cq.onsuccess=complete;if(fromPacks)complete();else pq.onsuccess=complete;
       tx.oncomplete=resolve;tx.onerror=tx.onabort=()=>reject(tx.error||new Error('기억 변경 전 이력 저장 실패'));
     });
     
@@ -14995,8 +15007,8 @@ async function crChooseAllFitItemsImpl(room, items, original, query='', options=
       { key: 'CRACK_RP_HELPER', open: 'CRACK_RP_HELPER_START', close: 'CRACK_RP_HELPER_END' },
       { key: 'CRACK_RP_SETUP', open: 'CRACK_RP_SETUP_START', close: 'CRACK_RP_SETUP_END' },
     ];
-    const STREAM_LEAK_QUICK_RE = /CRACK_RP_(?:HELPER|SETUP)|rph_readonly_archive|RP\s*연속성\s*참고|비노출\s*(?:참고\s*주석|서사·문체\s*지침|마감\s*규칙|시스템\s*참고)|턴\s*마감\s*(?:필수|절대)\s*규칙|위\s*블록은\s*시스템이\s*이전\s*메시지에\s*자동\s*첨부한|RP_(?:DRAWER|TUNE)\|/i;
-    const STREAM_LEAK_CUT_RE = /(?:^|\n)[ \t]*(?:(?:[-*_][ \t]*){3,}\n[ \t]*)?(?:(?:\\|\?)?(?:<!--|&lt;!--)\s*CRACK_RP_(?:HELPER|SETUP)_START|<rph_readonly_archive\b|#+\s*RP\s*연속성\s*참고(?=\s|$)|지난\s*RP를\s*정리한\s*비노출\s*참고\s*주석이다|※\s*보조\s*참고:\s*최근\s*주석에\s*다\s*못\s*담은\s*추가\s*기억이다|\[비노출\s*(?:서사·문체\s*지침|마감\s*규칙|참고\s*주석|시스템\s*참고)[^\]]*\]|\[턴\s*마감\s*(?:필수|절대)\s*규칙[^\]]*\]|\[위\s*블록은\s*시스템이\s*이전\s*메시지에\s*자동\s*첨부한|\\?\[\/\/\]:\s*#\s*["'(]RP_(?:DRAWER|TUNE)\|)/i;
+    const STREAM_LEAK_QUICK_RE = /CRACK_RP_(?:HELPER|SETUP)|rph_readonly_archive|RP\s*연속성\s*참고|시점\s*보정\s*·\s*(?:위\s*현재\s*상황|마지막\s*자동\s*정리)|비노출\s*(?:참고\s*주석|서사·문체\s*지침|마감\s*규칙|시스템\s*참고)|턴\s*마감\s*(?:필수|절대)\s*규칙|위\s*블록은\s*시스템이\s*이전\s*메시지에\s*자동\s*첨부한|RP_(?:DRAWER|TUNE)\|/i;
+    const STREAM_LEAK_CUT_RE = /(?:^|\n)[ \t]*(?:(?:[-*_][ \t]*){3,}\n[ \t]*)?(?:(?:\\|\?)?(?:<!--|&lt;!--)\s*CRACK_RP_(?:HELPER|SETUP)_START|<rph_readonly_archive\b|#+\s*RP\s*연속성\s*참고(?=\s|$)|지난\s*RP를\s*정리한\s*비노출\s*참고\s*주석이다|※\s*보조\s*참고:\s*최근\s*주석에\s*다\s*못\s*담은\s*추가\s*기억이다|\[시점\s*보정\s*·\s*(?:위\s*현재\s*상황|마지막\s*자동\s*정리)[^\]]*\]|\[비노출\s*(?:서사·문체\s*지침|마감\s*규칙|참고\s*주석|시스템\s*참고)[^\]]*\]|\[턴\s*마감\s*(?:필수|절대)\s*규칙[^\]]*\]|\[위\s*블록은\s*시스템이\s*이전\s*메시지에\s*자동\s*첨부한|\\?\[\/\/\]:\s*#\s*["'(]RP_(?:DRAWER|TUNE)\|)/i;
     const INERT_TAGS = new Set(['SCRIPT', 'STYLE', 'SVG', 'PATH', 'IMG', 'BR', 'HR', 'INPUT', 'TEXTAREA', 'LINK', 'META']);
 
     const detectTagSpec = val => {
@@ -20165,19 +20177,299 @@ ${AI_JSON_TEXT_RULE}
     }
     return {attach,search,termsOf,addNotes,notesOf,prepare,tend,backfill,stopFill,fillStatus,listText,last:room=>lastByRoom.get(String(CrCrackRoute.baseChatId(room)||''))||null};
   })();
-  function crRpMemoRead(room,on,stage,userText='',sending=false){
-    if(!stage)return null;
+
+  const RPH_BRIDGE_PROSE_END_RE=/(?:했다|였다|있었다|없었다|보였다|말했다|물었다|대답했다|생각했다|느꼈다|졌다|났다|왔다|갔다|섰다|앉았다|보았다|봤다|들었다|열렸다|닫혔다|흘렀다|울렸다|번졌다|스쳤다|멈췄다|돌아섰다|바라보았다|중얼거렸다|속삭였다|내뱉었다|드러냈다|건넸다|잡았다|놓았다|올렸다|내렸다)[.!?…"”’)*_]*$|[가-힣](?:다|요|죠|네|군|구나|지|까|야|어|아|래|게)[.!?…~]+[*_]*$/;
+  const RPH_BRIDGE_TIME_TOKEN_RE=/\d{4}\s*[./년-]\s*\d{1,2}|\d{1,2}\s*(?:월|[./])\s*\d{1,2}\s*일?|[월화수목금토일]요일|\b(?:AM|PM|A\.M\.|P\.M\.)\s*\d{1,2}|\d{1,2}\s*:\s*\d{2}\b|(?:오전|오후|새벽|아침|낮|점심|저녁|밤|심야|자정|정오)\s*\d{1,2}\s*시|\b\d+\s*일차\b|\bD[+-]\d+\b|[첫둘셋넷]째\s*날/iu;
+  function crInspectSceneHeaderAndBody(rawText){
+    const work=CrHudCleaner.scrubRpText(String(rawText||''),true,true);
+    if(!work)return {header:'',body:''};
+    const fenceParts=[];
+    const unfenced=CrHudCleaner.pruneHudFences(work,hudBody=>{
+      for(const row of String(hudBody||'').split('\n')){
+        const clean=row.replace(/^[\s>|┃│┋┊┆┇•·*+\-\u2500-\u257F╭╮╰╯═]+/u,'').replace(/^[\p{Extended_Pictographic}\uFE0F\u200D]+\s*/u,'').replace(/[*_`]/g,'').trim();
+        if(!clean||clean.length>120)continue;
+        const kv=clean.match(/^(?:\[\s*)?(날짜|일시|시간|시각|요일|장소|위치|현재\s*위치|배경|구역|date|datetime|time|location|place)(?:\s*\])?\s*[:：=|｜│┃]\s*(.+)$/i);
+        if(kv){
+          const val=kv[2].split(/[|｜│┃]/)[0].trim();
+          if(val&&!/^[-: ]+$/.test(val)&&fenceParts.length<3)fenceParts.push(`${kv[1]}: ${val}`);
+          continue;
+        }
+        if(!fenceParts.length&&(/[|｜│┃]/.test(clean)||RPH_BRIDGE_TIME_TOKEN_RE.test(clean))&&!RPH_BRIDGE_PROSE_END_RE.test(clean)){
+          fenceParts.push(clean.replace(/\s*[|｜│┃]\s*/g,' · '));
+        }
+      }
+    });
+    const rawLines=CrTextUtil.toLf(unfenced).split('\n');
+    const consumedIdx=new Set();
+    let header=fenceParts.length?fenceParts.join(' · ').slice(0,150):'';
+    const normHudCandidate=line=>{
+      const t=String(line||'').trim();
+      if(!t||t.length>120)return '';
+      if(/^!\[[^\]]*\]\([^)]*\)$/.test(t)||/^https?:\/\/\S+$/i.test(t))return '__SKIP_ASSET__';
+      if(/^[\u2500─━\-_=]{1,40}$/.test(t))return '__SKIP_DIVIDER__';
+      if(/^\[(?:\/\/|comment)\]:\s*#/i.test(t)||/^<!--/.test(t)||/^(?:```|~~~)/.test(t))return '__STOP__';
+      if(/^[—–]\s*\*\*/.test(t)||/^[*_]*["“'‘「『]/.test(t))return '__STOP__';
+      const bare=t.replace(/^(?:>\s*)+/,'').replace(/^#{1,4}\s+/,'').replace(/^[*_`]+|[*_`]+$/g,'').trim();
+      if(!bare||bare.length>115||/^["“'‘「『]/.test(bare)||RPH_BRIDGE_PROSE_END_RE.test(bare))return '__STOP__';
+      return bare;
+    };
+    if(!header){
+      const top=[];
+      for(let i=0;i<rawLines.length&&i<10;i++){
+        const raw=rawLines[i].trim();
+        if(!raw){
+          if(top.length)break;
+          continue;
+        }
+        const cand=normHudCandidate(raw);
+        if(cand==='__SKIP_ASSET__'||cand==='__SKIP_DIVIDER__'){consumedIdx.add(i);continue;}
+        if(cand==='__STOP__')break;
+        top.push({idx:i,text:cand,raw});
+        if(top.length>=3)break;
+      }
+      if(top.length){
+        const first=top[0].text;
+        if(/^(?:p|page)\.?\s*\d{1,5}$/i.test(first)){
+          const rest=top.slice(1).filter(x=>x.text.length<=95);
+          if(rest.length){
+            header=`${rest.map(x=>x.text).join(' · ')} (${first})`;
+            consumedIdx.add(top[0].idx);
+            for(const r of rest)consumedIdx.add(r.idx);
+          }
+        }else{
+          const isExplicitHud=s=>
+            /^(?:\[\s*)?(?:날짜|일시|시간|시각|요일|장소|위치|현재\s*위치|배경|date|datetime|time|location|place)(?:\s*\])?\s*[:：]/i.test(s)||
+            ((/^\[[^\]]{4,110}\]$/.test(s)||/^【[^】]{4,110}】$/.test(s)||/[|｜│┃]/.test(s)||/[📅🗓️🕒🕓🕔🕕🕖🕗🕘🕙🕚🕛📍🏠🏢🌙☀️🌧️❄️]/u.test(s))&&RPH_BRIDGE_TIME_TOKEN_RE.test(s));
+          if(isExplicitHud(first)){
+            const picked=[top[0]];
+            if(top[1]&&(isExplicitHud(top[1].text)||(!/[.!?]/.test(top[1].text)&&top[1].text.length<=60)))picked.push(top[1]);
+            header=picked.map(x=>x.text.replace(/^\[|\]$|^【|】$/g,'').trim()).join(' · ');
+            for(const p of picked)consumedIdx.add(p.idx);
+          }else if(RPH_BRIDGE_TIME_TOKEN_RE.test(first)&&!/[.!?]$/.test(first)&&first.length<=85){
+            const picked=[top[0]];
+            if(top[1]&&!/[.!?]/.test(top[1].text)&&top[1].text.length<=60)picked.push(top[1]);
+            const afterIdx=picked.at(-1).idx+1;
+            const nextRaw=(rawLines[afterIdx]||'').trim();
+            if(afterIdx>=rawLines.length||!nextRaw||/^\[(?:\/\/|comment)\]:\s*#/i.test(nextRaw)||/^[\u2500─━]+$/.test(nextRaw)){
+              header=picked.map(x=>x.text).join(' · ');
+              for(const p of picked)consumedIdx.add(p.idx);
+            }
+          }
+        }
+      }
+    }
+    const keptLines=rawLines.filter((line,idx)=>{
+      if(consumedIdx.has(idx))return false;
+      const t=line.trim();
+      if(!t)return false;
+      if(/^\[(?:\/\/|comment)\]:\s*#/i.test(t))return false;
+      return true;
+    });
+    const cleanedBody=crsCleanRpText(keptLines.join('\n'),false).replace(/\s+/g,' ').trim();
+    return {header:header.replace(/\s+/g,' ').trim().slice(0,150),body:cleanedBody};
+  }
+  function crExtractTopSceneHeader(rawText){
+    return crInspectSceneHeaderAndBody(rawText).header;
+  }
+  function crCleanUserTurnForBridge(rawText){
+    const s=CrHudCleaner.scrubRpText(String(rawText||''),true,false);
+    const noOoc=s.split('\n').filter(line=>!/^\s*\[(?:\/\/|comment)\]:\s*#/i.test(line)).join('\n');
+    return crsCleanRpText(noOoc,false).replace(/\s+/g,' ').trim();
+  }
+  function crExcerptBridgeProse(text,maxLen,mode='assistant'){
+    const s=String(text||'').replace(/\s+/g,' ').trim();
+    if(!s||maxLen<=0)return '';
+    if(s.length<=maxLen)return s;
+    if(maxLen<80)return s.slice(0,Math.max(12,maxLen-1)).trimEnd()+'…';
+    const headRatio=mode==='user'?0.55:0.42;
+    const headLen=Math.max(28,Math.floor((maxLen-3)*headRatio));
+    const tailLen=Math.max(28,maxLen-3-headLen);
+    return s.slice(0,headLen).trimEnd()+' … '+s.slice(-tailLen).trimStart();
+  }
+  function crCollectFrameTurnPairs(frame,scope='stable'){
+    if(!frame)return [];
+    const src=scope==='all'?(frame.messages||[]):(frame.stable||[]);
+    if(!src.length)return [];
+    const list=[...src].reverse();
+    const idOf=m=>String(CrCrackRoute.idOfMsg(m)||'');
+    let offBranch=null;
+    const pairs=[];
+    for(let i=0;i<list.length;i++){
+      if(CrCrackRoute.roleOfMsg(list[i])!=='user')continue;
+      const replies=[];
+      for(let j=i+1;j<list.length&&CrCrackRoute.roleOfMsg(list[j])==='assistant';j++)replies.push(list[j]);
+      if(!replies.length)continue;
+      if(replies.length>1&&!offBranch)offBranch=crRerollLeftOutIds(frame.messages?[...frame.messages].reverse():list);
+      const reply=(replies.length>1&&offBranch?.size&&replies.find(m=>!offBranch.has(idOf(m))))||replies[0];
+      const others=replies.length>1?replies.filter(m=>m!==reply).map(idOf):null;
+      pairs.push({key:idOf(list[i]),assistantId:idOf(reply),others,userMsg:list[i],replyMsg:reply});
+    }
+    return pairs;
+  }
+  function crUnsummarizedDeltaInfo(room,frame,scope='stable'){
+    const empty={hasCursor:false,cursorId:'',unsummarizedTurns:0,turns:[],allTurns:[],latestSceneHeader:'',userEditedState:false};
+    if(!room||room.memoryBranchBlocked)return empty;
+    const csContent=String(room?.slots?.find(s=>s.id==='currentState')?.content||'');
+    const logContent=String(room?.slots?.find(s=>s.id==='logSummary')?.content||'');
+    const hasSummarizedMemory=Boolean(csContent.trim()||logContent.trim()||(room?.relationships||[]).length||(room?.threads||[]).length);
+    if(!hasSummarizedMemory)return empty;
+    let workingFrame=frame;
+    if(!workingFrame){
+      try{
+        const rid=String(CrCrackRoute.baseChatId(room)||'');
+        const peeked=rid?CrStudioHistory.peek(rid):null;
+        if(Array.isArray(peeked)&&peeked.length)workingFrame=CrFrameWindow.analyzeTurnWindow([...peeked].reverse());
+      }catch(_){}
+    }
+    if(!workingFrame)return empty;
+    let pairs=crCollectFrameTurnPairs(workingFrame,scope);
+    if(!pairs.length)return empty;
+    const cursorCandidates=[
+      room?.unified?.memoryCursor,
+      room?.aiUpdateCursors?.currentState?.messageId,
+      room?.aiUpdateCursors?.logSummary?.messageId,
+      room?.autoMemory?.lastProcessedMessageId,
+    ].map(x=>String(x||'').trim()).filter(Boolean);
+    if(!cursorCandidates.length)return empty;
+    const findCursorIdx=list=>{
+      for(const c of cursorCandidates){
+        const idx=list.findIndex(t=>t.key===c||t.assistantId===c||(Array.isArray(t.others)&&t.others.includes(c)));
+        if(idx>=0)return {idx,cursorId:c};
+      }
+      return {idx:-1,cursorId:''};
+    };
+    let {idx:cursorIdx,cursorId}=findCursorIdx(pairs);
+    if(cursorIdx<0){
+      try{
+        const rid=String(CrCrackRoute.baseChatId(room)||'');
+        const peeked=rid?CrStudioHistory.peek(rid):null;
+        if(Array.isArray(peeked)&&peeked.length>(workingFrame.messages?.length||0)){
+          const headId=String(CrCrackRoute.idOfMsg(workingFrame.messages?.[0])||'');
+          if(!headId||peeked.some(m=>String(CrCrackRoute.idOfMsg(m)||'')===headId)){
+            let fullNewest=[...peeked].reverse();
+            if(headId){
+              const cut=fullNewest.findIndex(m=>String(CrCrackRoute.idOfMsg(m)||'')===headId);
+              if(cut>0)fullNewest=fullNewest.slice(cut);
+            }
+            const fullPairs=crCollectFrameTurnPairs(CrFrameWindow.analyzeTurnWindow(fullNewest),scope);
+            const hit=findCursorIdx(fullPairs);
+            if(hit.idx>=0){pairs=fullPairs;cursorIdx=hit.idx;cursorId=hit.cursorId;}
+          }
+        }
+      }catch(_){}
+    }
+    if(cursorIdx<0)return empty;
+    const appliedHash=room?.aiAppliedContent?.currentState;
+    const userEditedState=Boolean(appliedHash&&csContent.trim()&&crAiHashTiny(csContent)!==appliedHash);
+    const enrich=p=>{
+      const uText=crCleanUserTurnForBridge(CrCrackRoute.bodyOfMsg(p.userMsg));
+      const aInfo=crInspectSceneHeaderAndBody(CrCrackRoute.bodyOfMsg(p.replyMsg));
+      return {key:p.key,assistantId:p.assistantId,sceneHeader:aInfo.header,userText:uText,assistantText:aInfo.body};
+    };
+    const deltaSlice=pairs.slice(cursorIdx+1).map(enrich);
+    let latestSceneHeader='';
+    for(let i=deltaSlice.length-1;i>=0;i--){
+      if(deltaSlice[i].sceneHeader){latestSceneHeader=deltaSlice[i].sceneHeader;break;}
+    }
+    return {
+      hasCursor:true,
+      cursorId,
+      unsummarizedTurns:deltaSlice.length,
+      turns:deltaSlice,
+      allTurns:pairs,
+      enrichTurn:enrich,
+      latestSceneHeader,
+      userEditedState,
+    };
+  }
+  function crBuildUnsummarizedDeltaText(room,frame,{scope='stable',maxChars=1850,includeTailFallback=0,forCarrier=false}={}){
+    if(!room||room.memoryBranchBlocked)return '';
+    if(forCarrier){
+      const csSlot=(room.slots||[]).find(s=>s.id==='currentState');
+      if(!csSlot||csSlot.enabled===false||!String(csSlot.content||'').trim())return '';
+    }
+    const info=crUnsummarizedDeltaInfo(room,frame,scope);
+    if(info.unsummarizedTurns<=0){
+      if(includeTailFallback>0&&info.allTurns?.length&&typeof info.enrichTurn==='function'){
+        const tail=info.allTurns.slice(-includeTailFallback).map(info.enrichTurn);
+        const lines=['[직전 확정 대화 흐름]'];
+        let prevH='';
+        tail.forEach((t,idx)=>{
+          const showH=t.sceneHeader&&t.sceneHeader!==prevH;
+          if(t.sceneHeader)prevH=t.sceneHeader;
+          const uEx=crExcerptBridgeProse(t.userText,140,'user')||'(입력 생략)';
+          const aEx=crExcerptBridgeProse(t.assistantText,280,'assistant')||'(응답 생략)';
+          lines.push(`- [직전 ${tail.length-idx}턴 전]${showH?` (${t.sceneHeader})`:''} 나: ${uEx} → 진행: ${aEx}`);
+        });
+        return lines.join('\n').slice(0,maxChars);
+      }
+      return '';
+    }
+    const n=info.unsummarizedTurns;
+    const lines=[
+      info.userEditedState
+        ? `[시점 보정 · 마지막 자동 정리 이후 진행된 최근 ${n}턴 확정 로그 — 직접 편집한 상황 메모는 유지하되 시점·장소·직전 행동은 아래 최신 흐름 우선]`
+        : `[시점 보정 · 위 현재 상황은 ${n}턴 전 자동 정리본이며 시점·장소·복장·자세·직전 흐름은 아래 최신 확정 로그가 우선함]`
+    ];
+    if(info.latestSceneHeader)lines.push(`- 최신 확인 시점·장소: ${info.latestSceneHeader}`);
+    const maxRecentDetail=maxChars>=3600?10:5;
+    const showAll=n<=maxRecentDetail+1;
+    const older=showAll?[]:info.turns.slice(0,n-maxRecentDetail);
+    const recent=showAll?info.turns:info.turns.slice(n-maxRecentDetail);
+    if(older.length){
+      const milestones=[];
+      let lastH='';
+      older.forEach((t,idx)=>{
+        if(t.sceneHeader&&t.sceneHeader!==lastH){
+          lastH=t.sceneHeader;
+          milestones.push(`+${idx+1}턴(${t.sceneHeader})`);
+        }
+      });
+      const firstOld=older[0],lastOld=older[older.length-1];
+      const briefParts=[];
+      if(milestones.length)briefParts.push(`시점·장소 경유: ${milestones.slice(-4).join(' → ')}`);
+      const fAct=crExcerptBridgeProse(firstOld.assistantText||firstOld.userText,95,'assistant');
+      const lAct=older.length>1?crExcerptBridgeProse(lastOld.assistantText||lastOld.userText,110,'assistant'):'';
+      if(fAct)briefParts.push(`초반(+1턴): ${fAct}`);
+      if(lAct)briefParts.push(`중간(+${older.length}턴): ${lAct}`);
+      if(briefParts.length)lines.push(`- [+1~${older.length}턴 경과 요약] ${briefParts.join(' / ')}`);
+    }
+    const headerChars=lines.join('\n').length;
+    const remainBudget=Math.max(240,maxChars-headerChars-24);
+    const perTurnBudget=Math.max(110,Math.min(540,Math.floor(remainBudget/Math.max(1,recent.length))-28));
+    const userBudget=Math.max(38,Math.min(160,Math.floor(perTurnBudget*0.32)));
+    const asstBudget=Math.max(60,perTurnBudget-userBudget);
+    let prevHeader=older.length?(older.at(-1)?.sceneHeader||''):'';
+    recent.forEach((t,idx)=>{
+      const turnNo=older.length+idx+1;
+      const isLast=turnNo===n;
+      const showHeader=Boolean(t.sceneHeader&&t.sceneHeader!==prevHeader);
+      if(t.sceneHeader)prevHeader=t.sceneHeader;
+      const uEx=crExcerptBridgeProse(t.userText,userBudget,'user')||'(행동·대사)';
+      const aEx=crExcerptBridgeProse(t.assistantText,asstBudget,'assistant')||'(진행)';
+      lines.push(`- [+${turnNo}턴${isLast?' · 직전 확정':''}]${showHeader?` (${t.sceneHeader})`:''} 나: ${uEx} → 진행: ${aEx}`);
+    });
+    let out=lines.join('\n');
+    if(out.length>maxChars)out=out.slice(0,maxChars-1).trimEnd()+'…';
+    return out;
+  }
+  function crRpMemoWanted(on){
+    return Boolean(on&&(on.staleThreads||on.awayPeople||on.proof||on.recentBridge!==false));
+  }
+  function crRpMemoRead(room,on,stage,userText='',sending=false,frame=null){
+    if(!stage&&!frame)return null;
     try{
-      const row=on.staleThreads?String(CrStudioThreads.injection(room,{scene:stage}).text||'').split('\n').find(l=>l.endsWith(CrStudioThreads.MEMO)):'',away=on.awayPeople?crAwayPeopleLine(room,stage):'';
+      const row=stage&&on.staleThreads?String(CrStudioThreads.injection(room,{scene:stage}).text||'').split('\n').find(l=>l.endsWith(CrStudioThreads.MEMO)):'',away=stage&&on.awayPeople?crAwayPeopleLine(room,stage):'';
       
       
       let fixed='';if(on.proof){try{fixed=CrStudioProof.recentLine(room,sending);}catch(error){console.debug('[RP 도우미] proof line skipped',error);}}
-      const line=[away,fixed].filter(Boolean).join('\n');
+      let bridge='';if(on.recentBridge!==false&&frame){try{bridge=crBuildUnsummarizedDeltaText(room,frame,{scope:'stable',maxChars:1850,forCarrier:true});}catch(error){console.debug('[RP 도우미] recent bridge skipped',error);}}
+      const line=[away,fixed,bridge].filter(Boolean).join('\n');
       return row||line?{mark:row?row.slice(0,-CrStudioThreads.MEMO.length):'',line}:null;
     }catch(error){console.debug('[RP 도우미] rp memo skipped',error);return null;}
   }
   function crRpMemoKept(pending,on){
-    const items=pending?.items||[],th=on.staleThreads?items.find(i=>CrQuickQueue.categoryOf(i)==='threads'):null,st=on.awayPeople||on.proof?items.find(i=>i.slotId==='currentState'):null;
+    const items=pending?.items||[],th=on.staleThreads?items.find(i=>CrQuickQueue.categoryOf(i)==='threads'):null,st=(on.awayPeople||on.proof||on.recentBridge!==false)?items.find(i=>i.slotId==='currentState'):null;
     const row=String(th?.content||'').split('\n').find(l=>l.endsWith(CrStudioThreads.MEMO)),line=typeof st?.awayLine==='string'?st.awayLine:'';
     return row||line?{mark:row?row.slice(0,-CrStudioThreads.MEMO.length):'',line}:null;
   }
@@ -20457,7 +20749,7 @@ function crLoreEntrySourceHashCached(entry) { const text = crLoreEntrySourceText
     const includeChoice=key=>pending.quickIncludes?.[key]||previous.get(key)?.quickChoice;
     
     
-    let base=(memo===undefined&&(on=>on.staleThreads||on.awayPeople||on.proof)(crRpMemoSettings())?crRpMemoFree(pending.items||[]):(pending.items||[])).filter(item=>!['log','lore','timeline'].includes(CrQuickQueue.categoryOf(item)));
+    let base=(memo===undefined?crRpMemoFree(pending.items||[]):(pending.items||[])).filter(item=>!['log','lore','timeline'].includes(CrQuickQueue.categoryOf(item)));
     const suppressed=new Set(CrQuickQueue.suppressedItemsOf(pending).map(CrQuickQueue.itemIdentity));
     const logTarget=Math.max(1,Math.min(4,Number(room.autoLogRelatedBlocks)||RPH_SPEC.defaults.relatedChronicleCount));
     const loreTarget=Math.max(1,Math.min(10,Number(room.loreConfig?.maxEntries)||RPH_SPEC.defaults.loreCardCount));
@@ -21746,6 +22038,7 @@ async function crConvertTextToLoreEntries(sourceText, mode = 'api', manualAnswer
     const SYS_FIX=[
       '[답변]에서 [기억]의 확정 사실과 정면 충돌하는 명백한 오류 구절만 fixes에 적는다(확신 없으면 생략; 대부분 고칠 곳 없음).',
       '- 검출 대상: 이름·별명, 가족·관계 위치, 직업·신분·형편, 고정 외모(눈·머리 색, 체격, 흉터), 확정 호칭·높임 체계, 기발생 사건의 사실·순서·날짜·장소, 미발화 속마음/은폐 정보를 근거 없이 이미 아는 것처럼 쓴 서술.',
+      '- 시점 우선순위: [기억]의 현재 상황·관계·인지는 마지막 자동 정리 시점의 기록일 수 있다. [기억 이후 최근 확정 대화]와 이번 [유저 입력]·[답변]에서 시간이 흐르거나 장소·복장·자세·상황·관계가 자연스럽게 바뀐 것은 정상 진행이므로 오류로 잡지 말고, 최근 확정 대화까지 이어진 최신 시점을 기준으로만 충돌을 판정한다.',
       '- 제외: 이번 [유저 입력]·[답변] 전개로 새로 바뀐 상황, 인물의 의도적 거짓말·시치미·착각·농담·비유, 정량 수치를 체감으로 풀어 쓴 서술(예: 큰 키를 내려다보는 시선으로 묘사), [기억]에 없는 새 디테일.',
       '- fixes 항목: {"quote":"[답변] 내 유일하게 일치하는 최소 원문 구절","fix":"문체·길이를 유지한 교정문","memory":"근거 [기억] 구절","why":"충돌 이유 1줄"}'
     ].join('\n');
@@ -21879,11 +22172,13 @@ async function crConvertTextToLoreEntries(sourceText, mode = 'api', manualAnswer
         acts.append(skip,go);card.append(acts);
       });
     }
-    async function run(room,messageId,answer,userText,on){
+    async function run(room,messageId,answer,userText,on,frame=null){
       const memory=on.proof?memoryText(room):'',own=String(answer||'');
       const proof=on.proof&&!!memory.trim(),want={proof,drawerNotes:!!on.drawerNotes};
       if(own.trim().length<20||(!want.proof&&!want.drawerNotes))return;
-      const settings=crSelectionAiSettings(),ask={...(want.proof?{'기억':memory}:{}),'유저 입력':String(userText||'').slice(0,4000),'답변':own.slice(0,MAX_ANSWER)};
+      let recentLog='';
+      if(want.proof&&frame){try{recentLog=crBuildUnsummarizedDeltaText(room,frame,{scope:'stable',maxChars:5200,includeTailFallback:2});}catch(_){recentLog='';}}
+      const settings=crSelectionAiSettings(),ask={...(want.proof?{'기억':memory,...(recentLog?{'기억 이후 최근 확정 대화':recentLog}:{})}:{}),'유저 입력':String(userText||'').slice(0,4000),'답변':own.slice(0,MAX_ANSWER)};
       const reply=await CrLlmGateway.requestCompletion(settings,system(want),JSON.stringify(ask),{taskKind:'select',responseMimeType:'application/json',operationLabel:want.proof?'답변 검수':'소소한 에피소드 자동 기록',maxOutputTokens:2048,timeoutMs:90000});
       const data=parse(reply?.text??reply);
       if(want.drawerNotes)try{CrStudioDrawer.addNotes(String(CrCrackRoute.baseChatId(room)||''),messageId,data.moments);}catch(error){console.debug('[RP 도우미] drawer notes skipped',error);}
@@ -21906,7 +22201,7 @@ async function crConvertTextToLoreEntries(sourceText, mode = 'api', manualAnswer
       remember();running.add(id);
       const answer=CrEnvelopeStripper.ownBody(CrCrackRoute.bodyOfMsg(latest)),at=(frame.messages||[]).indexOf(latest),user=(frame.messages||[]).slice(Math.max(0,at+1)).find(m=>CrCrackRoute.roleOfMsg(m)==='user');
       const userText=user?CrEnvelopeStripper.stripContext(CrCrackRoute.bodyOfMsg(user)).text:'';
-      crsIdle(()=>{run(room,id,answer,userText,on).catch(error=>console.debug('[RP 도우미] proof skipped',error)).finally(()=>running.delete(id));});
+      crsIdle(()=>{run(room,id,answer,userText,on,frame).catch(error=>console.debug('[RP 도우미] proof skipped',error)).finally(()=>running.delete(id));});
     }
     return {watch,valid,parse,swap,system,recentLine,isOpen:()=>!!host?.isConnected,close};
   })();
@@ -22168,6 +22463,7 @@ async function crConvertTextToLoreEntries(sourceText, mode = 'api', manualAnswer
       try{fullHistoryWanted.add(rid);while(fullHistoryWanted.size>8)fullHistoryWanted.delete(fullHistoryWanted.values().next().value);const full=await crObserveFullRoomHistory(room,frame.messages.slice(0,50),{allowStale:reason==='before-send'||reason==='before-reroll'||reason==='auto-memory-batch',defer:reason==='poll'});if(!full)return {deferred:true};frame=CrFrameWindow.analyzeTurnWindow([...full].reverse());}
       catch(error){if(crIsRphHistoryStale(error))return {deferred:true};if(reason==='before-send'||reason==='before-reroll')return {readFailed:error};throw error;}
     control?.assertActive?.();
+    const headChanged=Boolean(p.observedHead&&p.observedHead!==headSignature);
     p.observedHead=headSignature;
     if(frame.trailingUser)return {active:CrQuickQueue.activeItemsOf(p).length,deferred:true,trailingUser:true};
     
@@ -22275,12 +22571,12 @@ async function crConvertTextToLoreEntries(sourceText, mode = 'api', manualAnswer
     
     
     
-    const memoOn=crRpMemoSettings(),kept=memoOn.staleThreads||memoOn.awayPeople||memoOn.proof?crRpMemoKept(p,memoOn):null;
+    const memoOn=crRpMemoSettings(),kept=crRpMemoWanted(memoOn)?crRpMemoKept(p,memoOn):null;
     crReplaceThreadsPendingItem(room);
     CrQuickQueue.syncSlotItems(room,p);
-    const refreshing=reason==='start'||reason==='before-send'||reason==='before-reroll'||carrierChanged||!!p.recallNeedsRefresh;
+    const refreshing=reason==='start'||reason==='before-send'||reason==='before-reroll'||reason==='auto-memory-batch'||reason==='rebuild-apply'||reason==='rp-memo-change'||carrierChanged||!!p.recallNeedsRefresh;
     unrankedLogsRead=null;
-    let memo=!refreshing?kept:memoOn.staleThreads||memoOn.awayPeople||memoOn.proof?crRpMemoRead(room,memoOn,relationshipOpts.stage||'',sendReason?recallUser:'',reason==='before-send'):null;
+    let memo=!(refreshing||headChanged)?kept:crRpMemoWanted(memoOn)?crRpMemoRead(room,memoOn,relationshipOpts.stage||'',sendReason?recallUser:'',reason==='before-send',frame):null;
     let allFitCarrierRead=null,recallBranches=null;
     if(refreshing){
       CrStudioRelationships.replacePending(room,relationshipOpts);
@@ -24599,6 +24895,11 @@ async function crConvertTextToLoreEntries(sourceText, mode = 'api', manualAnswer
         targetRoom.sessionSetup = null;
         targetRoom.memoryBranchBlocked = false;
         targetRoom.autoScanLastMessageId = newMemAnchor;
+        {
+          const targetWin = CrQuickQueue.recentDialogueWindow(targetFrame);
+          targetRoom.recentRpContextText = targetWin;
+          targetRoom.autoRecallContextText = targetWin;
+        }
         targetRoom.relationshipBaseline = null;
         targetRoom.relationshipHeld = [];
         targetRoom.relationshipHeldResolved = [];
@@ -24685,6 +24986,9 @@ async function crConvertTextToLoreEntries(sourceText, mode = 'api', manualAnswer
           retry: null,
           status: statusText,
         });
+        if (targetRoom.autoMemory) {
+          targetRoom.autoMemory.committedTurns = crUnsummarizedDeltaInfo(targetRoom, targetFrame, 'stable').unsummarizedTurns;
+        }
 
         if (targetRoom.expressionRebuild && typeof targetRoom.expressionRebuild === 'object') {
           const er = structuredClone(targetRoom.expressionRebuild);
@@ -28594,7 +28898,7 @@ function mRelationships() {
       W_SECH('백업 '+help(helpSections([['파일 백업','이 기기의 RP 도우미 자료를 파일로 저장하고, 복원할 방과 자료를 선택해요.'],['안전 사본','브라우저의 쿠키 · 사이트 데이터를 지웠을 때를 대비해 자동으로 남기는 사본이에요. 지워진 걸 알아채면 되살릴지 물어봐요. 기기를 바꿀 때는 파일 백업이나 클라우드 백업을 쓰세요.'],['전체 재정리와의 차이','백업 복원은 저장본을 되돌려요. 처음부터 정리는 과거 대화를 AI로 다시 읽어요.']])))+
       `<div class="sw-grp" data-key="backup">${W_R('파일로 백업','기억 · 인물 · 자료집을 파일로 받아 두고, 필요할 때 골라서 되돌려요',btn('백업 저장','fileBackup',{cls:'mini'})+btn('백업 복원','fileRestore',{cls:'mini'}))}${W_R('클라우드 동기화 · 백업',CrStudioGDrive.view().autoSync?'내 구글 드라이브로 컴퓨터 ↔ 휴대폰 자동 이어쓰기 켜짐':'컴퓨터에서 하던 RP 기억을 휴대폰에서도 파일 옮기기 없이 자동으로 이어 쓰거나 백업해요',btn('열기','kvOpen',{cls:'mini',icon:'cloud'}))}${W_R('안 쓰는 방 자료 지우기','이 기기에 쌓인 다른 방의 기억 · 인물 자료를 골라 지워요 · 크랙 대화는 그대로예요',btn('방 고르기','localRooms',{cls:'mini',icon:'database'}))}${vSafeCopyRows()}</div>`+
       W_SECH('가져오기 · 기록')+
-      `<div class="sw-grp" data-key="room-copy">${W_TG('분기할 때 자동 복사','branchAutoCopy',CrStudioBranchClone.enabled(),'크랙에서 대화를 분기해 새 방을 만들면 원본 방의 RP 도우미 자료와 기억 전달 상태를 자동으로 옮겨요','크랙 메시지 메뉴(⋯ → 분기)로 새 채팅방을 만들 때 원본 방의 기억·인물·진행형 자료집·기억 전달 켜짐 상태를 새 방에 자동으로 복제하고 정리 시작점을 맞춥니다. 최근 정리 기록(최근 10회) 안에 분기 시점과 맞는 스냅숏이 있으면 그 시점 기억으로 자동 되감아 복사하고, 더 옛날 턴에서 분기하면 전체 복사 후 재정리 안내를 띄웁니다.')}${W_R('다른 방 자료 복사 '+help(helpSections([['독립 사본','원본 방과 연결하지 않고 현재 방 안에 독립 복사해요. 이후 어느 한쪽이 자동 갱신돼도 다른 방은 바뀌지 않아요.'],['선택 복사','현재 상황·사건 일지·복선 · 약속·캐릭터/OOC·자료집·인물 · 아는 사실·은폐·호칭말투·관계감정선을 필요한 것만 체크해 복사해요.'],['안전 범위','전달 중 상태, AI cursor·근거 manifest, 전체 재정리 staging, 자동화 실행상태는 방 사이에 이식하지 않아요.']])),'분기 · 새 방으로 옮길 때 · 섹션 · 사건 · 카드를 골라서 복사해요',btn('다른 방에서 선택 복사','roomCopy',{cls:'mini',icon:'copy',dis:run}))}${W_R('정리 전후 비교','자동 정리가 무엇을 바꿨는지 봐요 · 방마다 최근 10회 · AI 호출 없음',btn('정리 기록','memDiff',{cls:'mini',icon:'history'}),'','memdiff-settings')}</div>`+
+      `<div class="sw-grp" data-key="room-copy">${W_TG('분기할 때 자동 복사','branchAutoCopy',CrStudioBranchClone.enabled(),'크랙에서 대화를 분기해 새 방을 만들면 원본 방의 RP 도우미 자료와 기억 전달 상태를 자동으로 옮겨요','크랙 메시지 메뉴(⋯ → 분기)로 새 채팅방을 만들 때 원본 방의 기억·인물·진행형 자료집·기억 전달 켜짐 상태를 새 방에 자동으로 복제하고 정리 시작점을 맞춥니다. 최근 정리 기록(최근 25회) 안에 분기 시점과 맞는 스냅숏이 있으면 그 시점 기억으로 자동 되감아 복사하고, 더 옛날 턴에서 분기하면 전체 복사 후 재정리 안내를 띄웁니다.')}${W_R('다른 방 자료 복사 '+help(helpSections([['독립 사본','원본 방과 연결하지 않고 현재 방 안에 독립 복사해요. 이후 어느 한쪽이 자동 갱신돼도 다른 방은 바뀌지 않아요.'],['선택 복사','현재 상황·사건 일지·복선 · 약속·캐릭터/OOC·자료집·인물 · 아는 사실·은폐·호칭말투·관계감정선을 필요한 것만 체크해 복사해요.'],['안전 범위','전달 중 상태, AI cursor·근거 manifest, 전체 재정리 staging, 자동화 실행상태는 방 사이에 이식하지 않아요.']])),'분기 · 새 방으로 옮길 때 · 섹션 · 사건 · 카드를 골라서 복사해요',btn('다른 방에서 선택 복사','roomCopy',{cls:'mini',icon:'copy',dis:run}))}${W_R('정리 전후 비교','자동 정리가 무엇을 바꿨는지 봐요 · 방마다 최근 25회 · AI 호출 없음',btn('정리 기록','memDiff',{cls:'mini',icon:'history'}),'','memdiff-settings')}</div>`+
       W_SECH('처음부터 다시 정리')+
       `<div class="sw-grp${j?' is-focus':''}" data-key="rebuild">${W_R('지난 대화 처음부터 정리 '+help(rebuildHelp),'지난 대화를 약 20만 자씩 읽어 상황 · 사건 · 복선 · 연표 · 인물 · 자료 · 호칭 · 관계를 다시 만들어요',rebuildBtn)}${prog}${W_STACK('직접 붙여넣기로 처음부터 정리','API 키 없이 ChatGPT · Gemini 같은 곳에 직접 맡겨서 다시 정리해요',vExternalRebuild(busy,true),'external')}${W_STACK('기억 문장 줄이기','뜻과 RP의 결은 그대로 두고 군더더기만 덜어, 같은 분량에 기억을 더 담아요',btn('지침 + TXT 받기','secondaryExport',{cls:'mini',dis:run})+btn('JSON 가져오기','secondaryImport',{cls:'mini',dis:run})+btn('지침','promptGuides',{arg:'externalSecondary',cls:'mini',icon:'doc'}),'secondary-rebuild',vSecondaryStatus(run))}</div>`+
       W_SECH('초기화')+
@@ -28979,7 +29283,7 @@ function mRelationships() {
           W_R('바꿔 둔 기억',`${(()=>{try{const r=state.currentRoom,items=r?.pending?.items||[],p=SecondaryRebuild.projector(r,{contextNotation:true}),rs=CrStudioEnPack.roomStatus(items.map(p.item));return rs.all?'이 방 '+fmt(rs.ok)+' / '+fmt(rs.all)+'개 · ':'';}catch(_){return '';}})()}전체 ${fmt(z.cached)}개 · 실패 ${fmt(z.failed)} · 대기 ${fmt(z.pending)}${z.last?' · 최근 '+esc(z.last):''}${z.why?' · 상태: '+esc(z.why):''}${z.error?' · 알림: '+esc(z.error):''}`,btn('지금 바꾸기','zhNow',{cls:'mini primary'})+btn('전부 비우기','zhClear',{cls:'quiet mini'})):'')+`</div>`;})(),
     memo:()=>
       W_SECH('보낼 때 귀띔 '+help('메시지를 보낼 때 AI가 놓치기 쉬운 것을 짧게 덧붙여 알려 줘요. 지시가 아니라 참고 표시라서 이야기를 억지로 끌지 않아요. 바꾸면 다음 메시지부터 적용돼요.'),savedTag('rpMemo'))+
-      `<div class="sw-grp" data-key="rp-memo-settings">${W_TG('오래된 복선 귀띔','rpMemo.staleThreads',m.staleThreads,'오래된 복선 가운데 지금 장면과 이어질 만한 것 하나를 AI에게 알려 줘요','제목만 전달되던 오래된 복선 · 약속 가운데 지금 장면과 낱말이 겹치는 것 하나에 "(지금 장면과 이어질 수 있음)" 표시를 붙여요. 꺼내라는 지시가 아니라 참고 표시예요. 보낼 자리가 모자라면 이 표시부터 빠져요.')}${W_TG('안 보이는 인물 귀띔','rpMemo.awayPeople',m.awayPeople,'한동안 나오지 않은 인물 한두 명을 AI에게 알려 줘요','인물 목록에는 있지만 최근 사건 15개와 지금 장면에 나오지 않은 인물 한두 명을 지금 상황 끝에 "이름(마지막 기록)"으로 덧붙여요. 이미 장면에 있는 인물과 숨겨 둔 사실에 가까운 기록은 빼요. 등장시키라는 지시는 아니에요.')}${W_TG('예전 장면 떠올려 주기','rpMemo.drawer',m.drawer,'보내는 글과 이어지는 예전 장면을 메시지에 보이지 않게 붙여요','보내는 글의 낱말로 예전 장면을 찾아 한두 줄(줄마다 220자까지)을 메시지 끝에 붙여요. 말풍선에는 보이지 않고, 기억 전달 분량과는 따로라 그 자리를 쓰지 않아요.\n\n먼저 작은 에피소드 목록에서 찾고, 없을 때만 예전 원문에서 찾아요(최근 대화 40개와 이번 전달에 없고, 예전 한 대목에 여러 번 나온 낱말일 때). 한 번 붙인 장면은 그 뒤 15번 보내는 동안 다시 붙이지 않고, 붙일 때마다 짧게 알려 줘요. 기억 전달이 켜진 방에서만 동작해요.')}${W_TG('뜻이 비슷한 장면까지 찾기','rpMemo.drawerDeep',m.drawerDeep,'낱말이 겹치지 않아도 뜻이 가까운 예전 장면을 찾아요','"그때", "저번에", "또 하자"처럼 예전 일을 꺼내는 말인데 낱말로는 못 찾았을 때, 뜻이 가장 가까운 장면 하나를 찾아 같은 방식으로 붙여요. 뚜렷하게 가까울 때만 붙이고 애매하면 붙이지 않아요.\n\n예전 장면 떠올려 주기가 켜져 있어야 하고, 요약 맡길 AI의 Gemini API 키를 써요. 예전 대화를 미리 읽어 두는 동안 API 비용이 조금 들고, 그 뒤로는 새 턴만큼만 들어요. 요약 맡길 AI가 웹 창이나 직접 붙여넣기일 때는 쉬어요. 보낼 때는 길어야 5초 기다려요.')}</div>`+
+      `<div class="sw-grp" data-key="rp-memo-settings">${W_TG('미정리 최근 대화 시점 잇기','rpMemo.recentBridge',m.recentBridge!==false,'자동 정리 이후 진행된 최근 대화의 시점 · 장소 · 흐름을 지금 상황 끝에 자동으로 이어 줘요','2턴·10턴 주기 정리 사이나 메시지 삭제 · 되감기 · 분기 직후에는 저장된 「현재 상황」이 아직 이전 정리 시점에 머물러 있어요. 이 기능을 켜 두면 AI를 따로 부르지 않고, 마지막 정리 이후 진행된 확정 대화의 최신 날짜 · 장소 머리줄과 턴별 흐름을 지금 상황 끝에 짧게 덧붙여 시점이 과거로 튀지 않게 맞춰 줘요.\n\n방금 정리가 끝난 직후(미정리 0턴)에는 아무것도 붙이지 않고, 보낼 자리가 모자라면 자동으로 먼저 빠져요.')}${W_TG('오래된 복선 귀띔','rpMemo.staleThreads',m.staleThreads,'오래된 복선 가운데 지금 장면과 이어질 만한 것 하나를 AI에게 알려 줘요','제목만 전달되던 오래된 복선 · 약속 가운데 지금 장면과 낱말이 겹치는 것 하나에 "(지금 장면과 이어질 수 있음)" 표시를 붙여요. 꺼내라는 지시가 아니라 참고 표시예요. 보낼 자리가 모자라면 이 표시부터 빠져요.')}${W_TG('안 보이는 인물 귀띔','rpMemo.awayPeople',m.awayPeople,'한동안 나오지 않은 인물 한두 명을 AI에게 알려 줘요','인물 목록에는 있지만 최근 사건 15개와 지금 장면에 나오지 않은 인물 한두 명을 지금 상황 끝에 "이름(마지막 기록)"으로 덧붙여요. 이미 장면에 있는 인물과 숨겨 둔 사실에 가까운 기록은 빼요. 등장시키라는 지시는 아니에요.')}${W_TG('예전 장면 떠올려 주기','rpMemo.drawer',m.drawer,'보내는 글과 이어지는 예전 장면을 메시지에 보이지 않게 붙여요','보내는 글의 낱말로 예전 장면을 찾아 한두 줄(줄마다 220자까지)을 메시지 끝에 붙여요. 말풍선에는 보이지 않고, 기억 전달 분량과는 따로라 그 자리를 쓰지 않아요.\n\n먼저 작은 에피소드 목록에서 찾고, 없을 때만 예전 원문에서 찾아요(최근 대화 40개와 이번 전달에 없고, 예전 한 대목에 여러 번 나온 낱말일 때). 한 번 붙인 장면은 그 뒤 15번 보내는 동안 다시 붙이지 않고, 붙일 때마다 짧게 알려 줘요. 기억 전달이 켜진 방에서만 동작해요.')}${W_TG('뜻이 비슷한 장면까지 찾기','rpMemo.drawerDeep',m.drawerDeep,'낱말이 겹치지 않아도 뜻이 가까운 예전 장면을 찾아요','"그때", "저번에", "또 하자"처럼 예전 일을 꺼내는 말인데 낱말로는 못 찾았을 때, 뜻이 가장 가까운 장면 하나를 찾아 같은 방식으로 붙여요. 뚜렷하게 가까울 때만 붙이고 애매하면 붙이지 않아요.\n\n예전 장면 떠올려 주기가 켜져 있어야 하고, 요약 맡길 AI의 Gemini API 키를 써요. 예전 대화를 미리 읽어 두는 동안 API 비용이 조금 들고, 그 뒤로는 새 턴만큼만 들어요. 요약 맡길 AI가 웹 창이나 직접 붙여넣기일 때는 쉬어요. 보낼 때는 길어야 5초 기다려요.')}</div>`+
       W_SECH('답변이 끝난 뒤 '+help('답변이 끝나면 요약 맡길 AI가 그 답변을 한 번 더 읽고 하는 일이에요. 둘 다 켜도 답변마다 요청은 한 번이에요. 바꾸면 다음 답변부터 적용돼요.'))+
       `<div class="sw-grp" data-key="rp-memo-after">${W_TG('작은 에피소드 기록','rpMemo.drawerNotes',m.drawerNotes,'놀이 · 농담 · 별명 같은 장면에 한 줄 제목을 붙여 모아 둬요','줄거리 요약에는 남지 않을 작은 에피소드(둘만의 놀이 · 장난 · 별명 · 작은 내기)를 답변이 끝날 때마다 한 줄 제목으로 모아요. 방마다 2,000줄까지, 이 브라우저에만 보관해요. 예전 장면 떠올려 주기가 이 목록을 먼저 찾아봐서 "그때 그 놀이"처럼 말해도 찾을 수 있어요.\n\n켠 뒤의 답변부터 모이고, 그 전 대화는 아래 지난 대화의 에피소드 모으기로 채워요. 요약 맡길 AI가 웹 창이나 직접 붙여넣기면 함께 쓸 API가 맡고, 그것도 없으면 쉬어요.')}${(()=>{try{const s=CrStudioDrawer.fillStatus(state.currentRoom);return W_R('지난 대화의 에피소드 모으기 '+help('예전 대화를 15턴씩 묶어 읽고 작은 에피소드 목록을 채워요(15턴에 요청 한 번). 기억과 사건 일지는 건드리지 않아요. 범위를 골라 일부만 할 수 있고, 뒤에서 돌아가니 RP를 계속해도 돼요. 멈춰도 읽은 데까지는 남고 다시 누르면 이어서 해요. 요약 맡길 AI가 웹 창이나 직접 붙여넣기면 함께 쓸 API가 맡아요.'),s.running?'모으는 중 · '+fmt(s.running.done)+' / '+fmt(s.running.total)+'묶음 · 지금까지 '+fmt(s.running.added)+'줄':'지금 '+fmt(s.notes)+'줄 모여 있어요 · 범위를 골라 누르세요',s.running?btn('멈추기','drawerFillStop',{cls:'mini',icon:'pause'}):btn('최근 200턴','drawerFill',{cls:'mini',arg:200,dis:s.busy})+btn('최근 500턴','drawerFill',{cls:'mini',arg:500,dis:s.busy})+btn('전체','drawerFill',{cls:'mini',arg:0,dis:s.busy})+btn('목록 보기','drawerList',{cls:'mini',icon:'doc'}),'','drawer-fill');}catch(_){return '';}})()}${W_TG('답변과 기억 맞춰 보기','rpMemo.proof',m.proof,'새 답변이 기억과 어긋난 곳을 찾아 고칠지 물어봐요','기억 전달이 켜진 방에서 답변이 끝날 때마다, 그 답변이 기억(이름 · 가족 · 직업 · 재산 · 외모 · 호칭 · 지난 사건)과 정면으로 어긋나는 구절을 찾아요. 찾으면 화면 왼쪽 아래 카드에 "답변 구절 → 고친 글"을 보여 주고, 고른 것만 답변에서 고쳐요. 기억이 기준이고 기억은 바꾸지 않아요. 이야기 안에서 새로 바뀐 일 · 거짓말 · 농담은 고치지 않아요.\n\n답변마다 요청을 한 번 써요. 요약 맡길 AI가 웹 창이나 직접 붙여넣기면 함께 쓸 API가 맡고, 그것도 없으면 쉬어요.')}${W_TG('찾으면 바로 고치기','rpMemo.proofAuto',m.proofAuto,'어긋난 곳을 묻지 않고 고친 뒤 되돌리기를 남겨요','답변과 기억 맞춰 보기가 켜져 있을 때만 쓰여요. 찾은 구절을 바로 고치고, 무엇을 고쳤는지와 [되돌리기]를 카드로 보여 줘요. 고치지 못하면 물어보는 카드로 바뀌어요.')}</div>`,
     adv:()=>
@@ -31790,10 +32094,11 @@ const CrStudioTalk=(()=>{
   
   async function scene(room,budget,question=''){
     const d=load(room),cog=await cogOf(room),parts=[];
-    let recentRows=[],recentNote='';
+    let recentRows=[],recentNote='',talkFrame=null;
     try{
-      const list=await CrCrackHttp.readRecentMessages(CrCrackRoute.baseChatId(room),40);
-      recentRows=list.filter(m=>['user','assistant'].includes(CrCrackRoute.roleOfMsg(m))).slice(0,16)
+      const list=await CrCrackHttp.readRecentMessages(CrCrackRoute.baseChatId(room),64);
+      try{talkFrame=CrFrameWindow.analyzeTurnWindow(list);}catch(_){talkFrame=null;}
+      recentRows=list.filter(m=>['user','assistant'].includes(CrCrackRoute.roleOfMsg(m))).slice(0,24)
         .map(m=>({role:CrCrackRoute.roleOfMsg(m),text:CrHudCleaner.scrubRpText(CrCrackRoute.bodyOfMsg(m),true).trim()})).filter(r=>r.text);
     }catch(e){recentNote='최근 대화를 읽지 못했어요('+String(e?.message||e).slice(0,120)+'). 저장된 설정과 기억을 바탕으로 답해요.';}
     const draft=composerDraft(),recentStage=recentRows.slice(0,4).map(r=>r.text).join('\n').slice(0,4500);
@@ -31827,7 +32132,12 @@ const CrStudioTalk=(()=>{
     if(typeof CrStudioBridge!=='undefined'&&typeof CrStudioBridge.roomNotesText==='function'){
       add('이 방 노트',clip(CrStudioBridge.roomNotesText(room),cap(2200,.05)));
     }
-    add('지금 상황',clip(slots.find(s=>s.id==='currentState')?.content,cap(3600,.09)));
+    {
+      const rawState=String(slots.find(s=>s.id==='currentState')?.content||'').trim();
+      let stateBridge='';
+      if(rawState&&talkFrame){try{stateBridge=crBuildUnsummarizedDeltaText(room,talkFrame,{scope:'all',maxChars:1500,forCarrier:true});}catch(_){stateBridge='';}}
+      add('지금 상황',clip([rawState,stateBridge].filter(Boolean).join('\n\n'),cap(4200,.11)));
+    }
 
     
     const nonPc=actors.filter(a=>!a.isPlayer);
@@ -33507,6 +33817,7 @@ const CrStudioBridge = (() => {
       /(?:\n|^)[ \t]*(?:(?:[-*_][ \t]*){3,}\n[ \t]*)?(?:>\s*)?#+\s*RP\s*연속성\s*참고(?=\s|$)[\s\S]*$/,
       /(?:\n|^)[ \t]*지난\s*RP를\s*정리한\s*비노출\s*참고\s*주석이다[\s\S]*$/,
       /(?:\n|^)[ \t]*※\s*보조\s*참고:\s*최근\s*주석에\s*다\s*못\s*담은\s*추가\s*기억이다[\s\S]*$/,
+      /(?:\n|^)[ \t]*\[시점\s*보정\s*·\s*(?:위\s*현재\s*상황|마지막\s*자동\s*정리)[^\]]*\][\s\S]*$/,
       /(?:\n|^)[ \t]*\[비노출\s*(?:서사·문체\s*지침|마감\s*규칙|참고\s*주석|시스템\s*참고)[^\]]*\][\s\S]*$/,
       /(?:\n|^)[ \t]*\[위\s*블록은\s*시스템이\s*이전\s*메시지에\s*자동\s*첨부한[\s\S]*$/,
       /(?:\n|^)[ \t]*\[출력 언어\]\s*이번 답변(?:의|은)\s*지문과\s*대사[\s\S]*$/,
@@ -34250,7 +34561,7 @@ const CrStudioBridge = (() => {
     const contextTurns = Math.max(10, Math.min(300, Number(CFG.params?.contextTurns) || 80));
     const [detail, recentNewestFirst] = await Promise.all([
       rid ? fetchBridgeRoomDetail(rid, false) : Promise.resolve(null),
-      rid ? CrCrackHttp.readRecentMessages(rid, Math.min(320, contextTurns + 20)).catch(() => []) : Promise.resolve([]),
+      rid ? CrCrackHttp.readRecentMessages(rid, Math.min(320, Math.max(contextTurns + 24, 96))).catch(() => []) : Promise.resolve([]),
     ]);
 
     const storyId =
@@ -34268,6 +34579,18 @@ const CrStudioBridge = (() => {
 
     const oldestFirst = [...(recentNewestFirst || [])].reverse();
     const offBranch = crRerollLeftOutIds(oldestFirst);
+    const priorFilteredNewest = (recentNewestFirst || []).filter(m => {
+      const mid = String(CrCrackRoute.idOfMsg(m) || '');
+      if (!mid || offBranch.has(mid)) return false;
+      if (excludeMsgId && mid === String(excludeMsgId)) return false;
+      return true;
+    });
+    let deltaInfo = null;
+    if (room && priorFilteredNewest.length) {
+      try {
+        deltaInfo = crUnsummarizedDeltaInfo(room, CrFrameWindow.analyzeTurnWindow(priorFilteredNewest), 'all');
+      } catch (_) { deltaInfo = null; }
+    }
     const history = [];
     for (const m of oldestFirst) {
       const mid = String(CrCrackRoute.idOfMsg(m) || '');
@@ -34288,7 +34611,10 @@ const CrStudioBridge = (() => {
     }
     const effLevel = normalizeRewriteLevel(rewriteLevel || CFG.params?.rewriteLevel);
     const isDraftRewrite = !!(draftToRewrite && String(draftToRewrite).trim()) && effLevel !== 'lv5';
-    const slicedHistory = history.slice(-contextTurns);
+    const effectiveContextTurns = deltaInfo?.unsummarizedTurns > 0
+      ? Math.min(300, Math.max(contextTurns, deltaInfo.unsummarizedTurns * 2 + 6))
+      : contextTurns;
+    const slicedHistory = history.slice(-effectiveContextTurns);
     const recentAssistantTexts = slicedHistory.filter(x => x.role === 'assistant').map(x => x.content);
     const scanTarget = slicedHistory.slice(-4).map(x => x.content).concat(isDraftRewrite ? [draftToRewrite] : []).join('\n');
 
@@ -34351,7 +34677,10 @@ const CrStudioBridge = (() => {
 
     const crsMem = extractRphMemoryPlainText(room);
     if (crsMem) {
-      sysBlocks.push(`[장기 기억 · 인물 인지 · 관계 · 자료집]\n${crsMem}`);
+      const syncNote = deltaInfo?.unsummarizedTurns > 0
+        ? `[시점 동기화 기준 — 필독] 아래 기록의 「현재 상황 · 관계 · 인지 · 사건 일지」는 직전 ${deltaInfo.unsummarizedTurns}턴 이전 시점의 자동 정리본이다.${deltaInfo.latestSceneHeader ? ` 직전 확정 장면의 최신 시점·장소는 「${deltaInfo.latestSceneHeader}」이며,` : ''} 시간·장소·복장·자세·방금 오간 대화는 반드시 함께 전달된 최근 대화 내역(최근 ${deltaInfo.unsummarizedTurns}턴 원문)의 최신 상태를 우선 적용하라.\n\n`
+        : '';
+      sysBlocks.push(`[장기 기억 · 인물 인지 · 관계 · 자료집]\n${syncNote}${crsMem}`);
     }
 
     const rNote = (rid && NOTES.byRoom && NOTES.byRoom[rid]) || {};
@@ -36722,7 +37051,7 @@ STUDIO_ADAPTER.bind['recall.mode']=value=>{
  if(!pair)return;const draft=StudioSettingsDraft();draft['recall.semantic']=pair[0];draft['recall.selector']=pair[1];
 };
 for(const name of ['semantic','selector'])STUDIO_ADAPTER.bind['recall.'+name]=value=>{StudioSettingsDraft()['recall.'+name]=!!value;};
-for(const name of ['staleThreads','awayPeople','drawer','drawerNotes','drawerDeep','proof','proofAuto'])STUDIO_ADAPTER.bind['rpMemo.'+name]=value=>{StudioSettingsDraft()['rpMemo.'+name]=!!value;};
+for(const name of ['recentBridge','staleThreads','awayPeople','drawer','drawerNotes','drawerDeep','proof','proofAuto'])STUDIO_ADAPTER.bind['rpMemo.'+name]=value=>{StudioSettingsDraft()['rpMemo.'+name]=!!value;};
  for(const [key,field] of [['pol.char','characterEvery'],['pol.extra','extraEvery'],['cogInclude','cognitionEvery']])STUDIO_ADAPTER.bind[key]=async value=>{
   const room=state.currentRoom,before=room.injectionPolicy[field];room.injectionPolicy[field]=value?1:0;
   try{await CrVaultDb.persistRoom(room);}catch(e){room.injectionPolicy[field]=before;throw e;}
@@ -36742,7 +37071,7 @@ Object.assign(STUDIO_ADAPTER.act,{
 });
 const StudioAutoSave=(()=>{
  const records=new Map();let tail=Promise.resolve();
- const fields={unified:['memoryEnabled','observeEnabled','memoryEvery','observeEvery',...AutoOrganizer.AREAS.map(r=>r[2])],apiEconomy:['delta','index'],recall:['semantic','selector'],rpMemo:['staleThreads','awayPeople','drawer','drawerNotes','drawerDeep','proof','proofAuto']};
+ const fields={unified:['memoryEnabled','observeEnabled','memoryEvery','observeEvery',...AutoOrganizer.AREAS.map(r=>r[2])],apiEconomy:['delta','index'],recall:['semantic','selector'],rpMemo:['recentBridge','staleThreads','awayPeople','drawer','drawerNotes','drawerDeep','proof','proofAuto']};
  const snapshot=(group,vm)=>Object.fromEntries(fields[group].map(k=>[k,vm[group][k]]));
  const clearDrafts=(group,values)=>{for(const draft of StudioCache.settings.values()){for(const [field,value]of Object.entries(values)){const path=group+'.'+field;if(draft[path]===value)delete draft[path];}}};
  async function commit(group,room,values,epoch){
@@ -36757,6 +37086,7 @@ const StudioAutoSave=(()=>{
    CrAiConfig.write({...CrAiConfig.read(),recallSelection:values});allFitRankCache.clear();crRecallScoreStoreClear();
   }else if(group==='rpMemo'){
    CrAiConfig.write({...CrAiConfig.read(),rpMemo:values});
+   if(room?.pending){room.pending.recallNeedsRefresh=true;void crSyncPendingCarrier(room,'rp-memo-change').catch(()=>{});}
   }
   clearDrafts(group,values);MacUIRefreshSettings();
  }
