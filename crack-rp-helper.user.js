@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         크랙 RP 도우미
 // @namespace    https://github.com/w7k4x9/crack-rp-helper
-// @version      3.1.11
+// @version      3.1.12
 // @icon         data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='5.5' x2='0' y2='122.5' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%232C9BFF'/%3E%3Cstop offset='1' stop-color='%23047CFF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M122.5 64.0 L122.4 68.9 L122.0 73.2 L121.5 77.2 L120.7 81.1 L119.7 84.8 L118.4 88.4 L117.0 91.9 L115.3 95.2 L113.5 98.3 L111.4 101.3 L109.1 104.1 L106.7 106.7 L104.1 109.1 L101.3 111.4 L98.3 113.5 L95.2 115.3 L91.9 117.0 L88.4 118.4 L84.8 119.7 L81.1 120.7 L77.2 121.5 L73.2 122.0 L68.9 122.4 L64.0 122.5 L59.1 122.4 L54.8 122.0 L50.8 121.5 L46.9 120.7 L43.2 119.7 L39.6 118.4 L36.1 117.0 L32.8 115.3 L29.7 113.5 L26.7 111.4 L23.9 109.1 L21.3 106.7 L18.9 104.1 L16.6 101.3 L14.5 98.3 L12.7 95.2 L11.0 91.9 L9.6 88.4 L8.3 84.8 L7.3 81.1 L6.5 77.2 L6.0 73.2 L5.6 68.9 L5.5 64.0 L5.6 59.1 L6.0 54.8 L6.5 50.8 L7.3 46.9 L8.3 43.2 L9.6 39.6 L11.0 36.1 L12.7 32.8 L14.5 29.7 L16.6 26.7 L18.9 23.9 L21.3 21.3 L23.9 18.9 L26.7 16.6 L29.7 14.5 L32.8 12.7 L36.1 11.0 L39.6 9.6 L43.2 8.3 L46.9 7.3 L50.8 6.5 L54.8 6.0 L59.1 5.6 L64.0 5.5 L68.9 5.6 L73.2 6.0 L77.2 6.5 L81.1 7.3 L84.8 8.3 L88.4 9.6 L91.9 11.0 L95.2 12.7 L98.3 14.5 L101.3 16.6 L104.1 18.9 L106.7 21.3 L109.1 23.9 L111.4 26.7 L113.5 29.7 L115.3 32.8 L117.0 36.1 L118.4 39.6 L119.7 43.2 L120.7 46.9 L121.5 50.8 L122.0 54.8 L122.4 59.1Z' fill='url%28%23g%29'/%3E%3Cpath d='M64 32c-19.9 0-36 13-36 29.3 0 9.2 5.1 17.4 13.1 22.8L38 96.5l14.9-7.6c3.5.9 7.2 1.3 11.1 1.3 19.9 0 36-13 36-29S83.9 32 64 32z' fill='%23fff'/%3E%3Cpath d='M64 46v16l10.5 6.5' fill='none' stroke='%231688FF' stroke-width='7.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E
 // @downloadURL  https://raw.githubusercontent.com/dear-my-mrs/crack-rp-helper/main/crack-rp-helper.user.js
 // @updateURL    https://raw.githubusercontent.com/dear-my-mrs/crack-rp-helper/main/crack-rp-helper.user.js
@@ -74,7 +74,7 @@
     const visGet = (() => { try { return Object.getOwnPropertyDescriptor(page.Document.prototype, 'visibilityState')?.get || null; } catch (_) { return null; } })();
     const reallyHidden = () => { try { return (visGet ? visGet.call(page.document) : document.visibilityState) === 'hidden'; } catch (_) { return false; } };
     const keepInteractive = q.get('rp_keep') === '1';
-    if (chatJobId && (hostKind === 'claude' || hostKind === 'gemini') && !keepInteractive) {
+    if ((chatJobId || jsonJobId) && !keepInteractive) {
       try {
         const raf = page.requestAnimationFrame.bind(page), caf = page.cancelAnimationFrame.bind(page);
         const waiting = new Map(); let seq = 0;
@@ -129,6 +129,7 @@
     }, b => vis(b) && !b.disabled && b.getAttribute('aria-disabled') !== 'true' && !isStopBtn(b));
     const busy = () => {
       if ([...document.querySelectorAll('button')].some(b => isStopBtn(b) && vis(b))) return true;
+      if (hostKind === 'chatgpt' && document.querySelector('[data-testid="stop-button"], #composer-submit-button[aria-label*="중지"], #composer-submit-button[aria-label*="Stop" i], .result-streaming, [data-testid*="thinking"], [data-testid*="reasoning"]')) return true;
       if (hostKind === 'claude' && document.querySelector('[data-is-streaming="true"], [role="feed"][aria-busy="true"], article[aria-busy="true"]')) return true;
       if (hostKind === 'gemini' && document.querySelector('[data-test-id="stop-button"], model-response [aria-busy="true"], .loading-indicator')) return true;
       return false;
@@ -481,20 +482,52 @@
         }
         const addNote = msg => { if (msg && Array.isArray(pickInfo.notes)) pickInfo.notes.push(msg); };
         const text = String(job.text || '');
-        const fileName = 'rp-scene-context-' + chatJobId.slice(0, 10) + '.txt';
+        const fileBase = (job.json ? 'rp-task-' : 'rp-ctx-') + chatJobId.slice(0, 8);
+        const fileName = fileBase + '.txt';
         const attachTextFile = async fileText => {
           const isDocInput = i => {
             if (!i || i.disabled) return false;
             const ac = String(i.accept || '').trim();
             return !ac || /text\/plain|text\/\*|\.txt|\*\/\*/i.test(ac) || !/image|video|audio/i.test(ac);
           };
-          const findDomDocInput = () => [...document.querySelectorAll('input[type="file"]')].find(isDocInput) || null;
-          const acquireFileInput = async () => {
-            let hit = await waitFor(findDomDocInput, hostKind === 'gemini' ? 1400 : 3500, 250);
-            if (hit) return hit;
-            // Gemini(새 Angular UI) 등은 + 첨부 버튼 → '파일 업로드' 메뉴를 누를 때만 <input type="file">을 만들거나
-            // DOM 밖에 만든 채 input.click()을 부른다. OS 파일 열기 창이 뜨지 않도록 click을 잠깐 가로채 잡는다.
+          const findDomDocInput = () => {
+            const all = [...document.querySelectorAll('input[type="file"]')];
+            return all.find(i => !i.disabled && i.id === 'upload-files') || all.find(isDocInput) || null;
+          };
+          const chipSel = 'xap-file-preview, uploader-file-preview, [data-test-id*="file-preview"], [data-testid*="attachment"], [data-testid*="file-thumbnail"], [data-testid*="composer-attachment"]';
+          const countChips = () => document.querySelectorAll(chipSel).length;
+          const chipsBefore = countChips();
+          const hasAttachedChip = () => {
+            const compTxt = composerText(findComposer());
+            const bodyTxt = String(document.body?.textContent || '');
+            if (bodyTxt.includes(fileBase) && !compTxt.includes(fileText.slice(0, 80))) return true;
+            if (countChips() > chipsBefore) return true;
+            return !!document.querySelector(`[aria-label*="${fileBase}"], [title*="${fileBase}"]`);
+          };
+          const tryInputFiles = async input => {
+            if (!input) return false;
+            let dispatched = false;
+            for (const R of realms) {
+              try {
+                if (!R.File || !R.DataTransfer) continue;
+                const dt = new R.DataTransfer();
+                dt.items.add(new R.File([fileText], fileName, { type: 'text/plain', lastModified: Date.now() }));
+                const fSet = Object.getOwnPropertyDescriptor(R.HTMLInputElement?.prototype || {}, 'files')?.set;
+                if (fSet) fSet.call(input, dt.files); else input.files = dt.files;
+                try { input.dispatchEvent(new (R.Event || Event)('input', { bubbles: true })); } catch (_) {}
+                input.dispatchEvent(new (R.Event || Event)('change', { bubbles: true }));
+                dispatched = true;
+                break;
+              } catch (_) {}
+            }
+            if (!dispatched) return false;
+            return !!(await waitFor(hasAttachedChip, 2200, 180));
+          };
+          const triggerMenuFileInput = async () => {
+            // Gemini(Angular) 및 ChatGPT(+ 첨부 메뉴)는 버튼을 누를 때만 실제 활성 <input type="file">을 만들거나
+            // DOM 밖에서 input.click()을 부른다. OS 파일 열기 창이 뜨지 않도록 click을 잠깐 가로채 잡는다.
             let captured = null;
+            const beforeInputs = new Set(document.querySelectorAll('input[type="file"]'));
             const savedClicks = [];
             for (const R of realms) {
               try {
@@ -511,29 +544,30 @@
                 };
               } catch (_) {}
             }
+            let hit = null;
             try {
               const badBtn = b => !vis(b) || b.disabled || b.getAttribute('aria-disabled') === 'true' || isStopBtn(b)
                 || /send|보내기|전송|mic|음성|마이크|voice|speech|dictat|bard-mode|model-selector|model-switcher/i.test(tags(b));
-              const trigRe = /파일\s*(?:업로드|첨부|추가)|업로드\s*메뉴|첨부|추가\s*메뉴|upload|attach|add\s*(?:files?|content|to\s*prompt)|open\s*upload|plus/i;
-              const selHit = root => [...root.querySelectorAll('uploader button, [data-test-id*="upload"] button, button[data-test-id*="upload"], button[class*="upload"], [data-testid*="upload"], button,[role="button"]')]
-                .find(b => !badBtn(b) && (trigRe.test(tags(b)) || b.closest?.('uploader') || /upload-card-button|xap-uploader/i.test(tags(b))));
+              const trigRe = /composer-plus|파일\s*(?:업로드|첨부|추가)|사진\s*및\s*파일|업로드\s*메뉴|첨부|추가\s*메뉴|upload|attach|add\s*(?:files?|photos?|content|to\s*prompt)|open\s*upload|plus/i;
+              const selHit = root => [...root.querySelectorAll('#composer-plus-btn, [data-testid="composer-plus-btn"], uploader button, [data-test-id*="upload"] button, button[data-test-id*="upload"], button[class*="upload"], [data-testid*="upload"], button,[role="button"]')]
+                .find(b => !badBtn(b) && (b.id === 'composer-plus-btn' || b.getAttribute('data-testid') === 'composer-plus-btn' || trigRe.test(tags(b)) || b.closest?.('uploader') || /upload-card-button|xap-uploader/i.test(tags(b))));
               let trig = null;
               for (let sc = findComposer(), k = 0; sc && k < 9 && !trig; sc = sc.parentElement, k++) trig = selHit(sc);
               if (!trig) trig = selHit(document.querySelector('main') || document) || null;
               if (trig) {
                 clickBtn(trig);
-                hit = await waitFor(() => captured || findDomDocInput(), 900, 150);
+                hit = await waitFor(() => captured || [...document.querySelectorAll('input[type="file"]')].find(i => !beforeInputs.has(i) && isDocInput(i)), 900, 150);
                 if (!hit) {
-                  const itemRe = /파일\s*업로드|내\s*(?:파일|컴퓨터|기기)|컴퓨터에서|기기에서|로컬\s*파일|문서\s*업로드|upload\s*(?:files?|from\s*(?:computer|device))|local\s*files?|add\s*files?|from\s*(?:computer|device)/i;
-                  const skipItemRe = /drive|드라이브|구글\s*포토|photos?|카메라|camera|코드\s*가져오기|github/i;
-                  const menuItems = [...document.querySelectorAll('[role="menuitem"], [role="option"], .mat-mdc-menu-item, .cdk-overlay-container button, [data-test-id*="upload"]')].filter(vis);
+                  const itemRe = /사진\s*및\s*파일|파일\s*(?:업로드|추가|첨부)|내\s*(?:파일|컴퓨터|기기)|컴퓨터에서|기기에서|로컬\s*파일|문서\s*업로드|add\s*photos?\s*(?:&|and)\s*files?|upload\s*(?:files?|from\s*(?:computer|device))|local\s*files?|add\s*files?|from\s*(?:computer|device)/i;
+                  const skipItemRe = /drive|드라이브|구글\s*포토|photos?\s*app|카메라|camera|코드\s*가져오기|github|onedrive/i;
+                  const menuItems = [...document.querySelectorAll('[role="menuitem"], [role="option"], .mat-mdc-menu-item, .cdk-overlay-container button, [data-radix-collection-item], [data-test-id*="upload"]')].filter(vis);
                   const item = menuItems.find(el => {
                     const tx = `${tags(el)} ${flat(el.textContent)}`;
                     return itemRe.test(tx) && !skipItemRe.test(tx);
                   });
                   if (item) {
                     clickBtn(item);
-                    hit = await waitFor(() => captured || findDomDocInput(), 1200, 150);
+                    hit = await waitFor(() => captured || [...document.querySelectorAll('input[type="file"]')].find(i => !beforeInputs.has(i)) || findDomDocInput(), 1300, 150);
                   }
                 }
               }
@@ -546,30 +580,19 @@
                 if (menusOpen().length || document.querySelector('.cdk-overlay-backdrop-showing')) await closeMenus();
               } catch (_) {}
             }
-            if (hit) return hit;
-            const anyInputs = [...document.querySelectorAll('input[type="file"]')];
-            return anyInputs.find(i => !i.disabled) || anyInputs[0] || null;
+            return hit;
           };
           let okAttach = false;
-          const input = await acquireFileInput();
-          if (input) {
-            for (const R of realms) {
-              try {
-                if (!R.File || !R.DataTransfer) continue;
-                const dt = new R.DataTransfer();
-                dt.items.add(new R.File([fileText], fileName, { type: 'text/plain', lastModified: Date.now() }));
-                const fSet = Object.getOwnPropertyDescriptor(R.HTMLInputElement?.prototype || {}, 'files')?.set;
-                if (fSet) fSet.call(input, dt.files); else input.files = dt.files;
-                try { input.dispatchEvent(new (R.Event || Event)('input', { bubbles: true })); } catch (_) {}
-                input.dispatchEvent(new (R.Event || Event)('change', { bubbles: true }));
-                okAttach = true;
-                break;
-              } catch (_) {}
-            }
+          const initialInput = await waitFor(findDomDocInput, hostKind === 'gemini' ? 1200 : 2500, 220);
+          if (initialInput) okAttach = await tryInputFiles(initialInput);
+          if (!okAttach) {
+            const menuInput = await triggerMenuFileInput();
+            if (menuInput) okAttach = await tryInputFiles(menuInput);
           }
           if (!okAttach) {
             const comp = findComposer();
             if (comp) {
+              try { comp.focus(); } catch (_) {}
               for (const R of realms) {
                 try {
                   if (!R.File || !R.DataTransfer || !R.ClipboardEvent) continue;
@@ -579,19 +602,57 @@
                   break;
                 } catch (_) {}
               }
-              const chipFound = await waitFor(() => {
-                const bodyTxt = String(document.body?.textContent || '');
-                if (bodyTxt.includes('rp-scene-context-') && !composerText(findComposer()).includes(fileText.slice(0, 80))) return true;
-                return !!document.querySelector('xap-file-preview, uploader-file-preview, [data-test-id*="file-preview"], [data-testid*="attachment"], [aria-label*="rp-scene-context-"]');
-              }, 1400, 200);
-              if (chipFound) okAttach = true;
+              if (await waitFor(hasAttachedChip, 1800, 180)) okAttach = true;
             }
+          }
+          if (!okAttach) {
+            const comp = findComposer(), dropZone = comp?.closest('form, fieldset') || comp;
+            if (dropZone) {
+              for (const R of realms) {
+                try {
+                  if (!R.File || !R.DataTransfer || !R.DragEvent) continue;
+                  const dt = new R.DataTransfer();
+                  dt.items.add(new R.File([fileText], fileName, { type: 'text/plain', lastModified: Date.now() }));
+                  for (const ev of ['dragenter', 'dragover', 'drop']) {
+                    dropZone.dispatchEvent(new R.DragEvent(ev, { dataTransfer: dt, bubbles: true, cancelable: true }));
+                  }
+                  break;
+                } catch (_) {}
+              }
+              if (await waitFor(hasAttachedChip, 1800, 180)) okAttach = true;
+            }
+          }
+          if (okAttach) {
+            // 파일 칩이 뜬 뒤에도 대용량 TXT는 서버 업로드 스피너가 도는 동안 전송하면 첨부가 누락될 수 있으므로 완료까지 대기한다.
+            const scope = () => findComposer()?.closest('form, fieldset, main') || document;
+            const uploading = () => {
+              const root = scope();
+              return [...root.querySelectorAll('[role="progressbar"], [aria-busy="true"], [data-testid*="loading"], [data-testid*="uploading"], svg.animate-spin, .animate-spin svg')].some(vis);
+            };
+            await sleep(500);
+            const upStart = Date.now();
+            while (uploading() && Date.now() - upStart < 25000) await sleep(350);
+            await sleep(450);
           }
           return okAttach;
         };
 
+        const buildJsonAttachPrompt = srcText => {
+          const s = String(srcText || '');
+          const codeM = s.match(/\[작업 코드\]\s*\n\s*(RJ-[A-Z0-9-]+)/i);
+          const checkM = s.match(/\[출력 확인\]\s*\n([\s\S]{1,1600})$/);
+          return `첨부한 텍스트 파일(${fileName})은 픽션 창작 RP 기록을 정리하는 구조화 데이터 추출 요청문입니다.\n` +
+            `첨부 파일의 [작업 지침], [응답 스키마], [입력 자료], [출력 확인]을 처음부터 끝까지 읽고 기계 검증용 결과 JSON만 출력해 주세요.\n\n` +
+            `[필수 출력 규칙]\n` +
+            `- 인사말, 줄거리 해설, 되묻기 없이 오직 \`\`\`json 코드 블록 하나에 유효한 JSON 객체 하나만 출력합니다.\n` +
+            (codeM ? `- 최상위(맨 바깥)에 반드시 "rp_job": "${codeM[1]}" 키를 포함합니다.\n` : '') +
+            (checkM ? checkM[1].trim() : '');
+        };
+
         const defaultShortPrompt = job.keepOpen
           ? '첨부한 RP 맥락·기억·최근 대화 TXT를 끝까지 읽고, 맨 아래 요청에 맞춰 함께 이야기해 줘.'
+          : (job.json && !job.plain && job.use !== 'talk')
+          ? buildJsonAttachPrompt(text)
           : (job.use === 'sum' || job.use === 'talk' || job.json || job.plain)
           ? '첨부한 요청문 TXT를 처음부터 끝까지 읽고, 그 안의 지침과 출력 형식을 그대로 따라 답해 줘.'
           : '첨부한 TXT 파일의 모든 설정·1차 초안·문체 지침을 끝까지 읽고 그대로 수행해 줘. 최종 본문만 ````rp 코드 블록 안에 담고 마지막 줄에 <<END_RP>> 를 붙여 출력해 줘.';
@@ -605,11 +666,11 @@
         if (job.attachFileText) {
           reportProg({ stage: '긴 맥락 TXT 첨부 중' });
           attached = await attachTextFile(String(job.attachFileText));
-          if (!attached && hostKind === 'gemini' && reallyHidden() && !frontJob) {
+          if (!attached && reallyHidden() && !frontJob) {
             throw new NeedFront('파일 첨부');
           }
           if (attached) {
-            await sleep(1600);
+            await sleep(600);
             composerBodyToSend = String(job.attachComposerText || defaultShortPrompt);
           } else if (job.fallbackText) {
             addNote('파일 첨부가 막혀 입력창 한도에 맞춘 안전 압축본으로 자동 전환해 보냈어요');
@@ -618,15 +679,17 @@
         } else if (text.length > attachLimit) {
           reportProg({ stage: '긴 요청문 TXT 첨부 중' });
           attached = await attachTextFile(text);
-          if (!attached && hostKind === 'gemini' && text.length > 26000 && reallyHidden() && !frontJob) {
+          if (!attached && reallyHidden() && !frontJob) {
             throw new NeedFront('파일 첨부');
           }
           if (attached) {
-            await sleep(1600);
+            await sleep(600);
             composerBodyToSend = defaultShortPrompt;
           } else if (job.fallbackText) {
             addNote('파일 첨부가 막혀 입력창 한도에 맞춘 안전 압축본으로 자동 전환해 보냈어요');
             composerBodyToSend = String(job.fallbackText);
+          } else if (job.json) {
+            throw new Error(`${hostLabel}에 요청문 TXT 파일(${text.length.toLocaleString()}자)을 첨부하지 못했어요. [설정 › 연결]의 ‘웹 창을 화면 앞에 띄우기’를 켜거나 [TXT 다시 받기]를 이용해 주세요.`);
           }
         }
 
@@ -706,7 +769,10 @@
             stableSince = Date.now();
             continue;
           }
-          const quietWait = job.json && cur.includes('{') ? 4500 : (sawNew ? 6500 : 14000);
+          const isThinkingStatus = job.json && !cur.includes('{') && cur.length < 220 && /(?:생각\s*중|사고\s*중|분석\s*중|읽는\s*중|확인\s*중|처리\s*중|검색\s*중|thinking|thought\s+for|reading|analyzing|searching)/i.test(cur);
+          const quietWait = job.json
+            ? (cur.includes('{') ? 4500 : (isThinkingStatus && Date.now() - t0 < 240000 ? 45000 : (sawNew ? 16000 : 20000)))
+            : (sawNew ? 6500 : 14000);
           if (Date.now() - stableSince >= quietWait) break;
         }
         const list = assistants(), a = list.length > before ? list.at(-1) : null;
@@ -726,7 +792,7 @@
           const jsonPool = codeBlocks.filter(c => c.includes('{'));
           const validJson = jsonPool.filter(parseableJsonChat);
           const bestPool = validJson.length ? validJson : jsonPool;
-          picked = bestPool.length ? bestPool.slice().sort((x, y) => y.length - x.length)[0] : String(a.textContent || a.innerText || '').trim();
+          picked = bestPool.length ? bestPool.slice().sort((x, y) => y.length - x.length)[0] : (domToMarkdownFallback(a) || String(a.textContent || a.innerText || '').trim());
         } else if (job.plain || job.use === 'talk') {
           const withEnd = codeBlocks.find(c => c.includes('<<END_RP>>'));
           const mdFull = domToMarkdownFallback(a);
@@ -861,7 +927,7 @@
  let MacUI=null;
 
   
-  const SCRIPT_VERSION = (()=>{try{const v=typeof GM_info==='object'&&GM_info&&GM_info.script&&GM_info.script.version;if(v)return String(v);}catch(_){}return '3.1.11';})();
+  const SCRIPT_VERSION = (()=>{try{const v=typeof GM_info==='object'&&GM_info&&GM_info.script&&GM_info.script.version;if(v)return String(v);}catch(_){}return '3.1.12';})();
   const EDITION = 'standalone';
   const RUNTIME_HOST = typeof unsafeWindow !== 'undefined' ? unsafeWindow : window;
   
@@ -3072,10 +3138,20 @@ const RLOG=(()=>{
       return '줄 ' + line + ' · 열 ' + (head.length - head.lastIndexOf('\n'));
     };
     const fail = (kind, extra = '', error = null) => {
+      const rawSnippet = raw.replace(/\s+/g, ' ').trim().slice(0, 85);
+      const isRefusal = kind === 'none' && !file && /(?:죄송하지만|죄송합니다만|도와드릴 수 없|제공해 드릴 수 없|처리할 수 없|생성할 수 없|작성할 수 없|요청을 수행할 수 없|콘텐츠 정책|안전 정책|가이드라인을? 위반|노골적인|선정적인|I'm sorry,?\s*(?:but\s*)?I\s*(?:can't|cannot)|I\s*(?:can't|cannot)\s*(?:assist|fulfill|help|process|generate)|against\s*(?:my|our)\s*(?:policy|guidelines)|content\s*policy)/i.test(raw);
+      const isMissingFile = kind === 'none' && !file && /(?:첨부된?\s*파일이?\s*(?:없|보이지\s*않)|파일을?\s*(?:첨부|업로드)해\s*주|no\s*(?:file|attachment|document)\s*(?:was\s*)?(?:attached|uploaded|found|provided))/i.test(raw);
+      const noneMsg = file
+        ? `고른 파일에 결과 JSON이 없습니다(${label} 가져오기). JSON을 만든 AI 대화에서 결과 JSON 전체를 받아 .json 파일로 다시 저장해 주세요.`
+        : isRefusal
+        ? `외부 AI가 수위·정책 이유로 요약을 거절했습니다(응답: 「${rawSnippet}」). [설정 › 연결 › 요약을 맡길 곳]을 Gemini 웹이나 API로 바꾸거나 ` + (how === 'relay' ? '[요청문 복사]' : '[TXT 다시 받기]') + '로 새 대화에 보내 주세요.'
+        : isMissingFile
+        ? `외부 AI에 요청문 TXT 파일이 전달되지 않았습니다(응답: 「${rawSnippet}」). [설정 › 연결]의 ‘웹 창을 화면 앞에 띄우기’를 켜거나 ` + (how === 'relay' ? '[요청문 복사]' : '[TXT 다시 받기]') + '로 다시 보내 주세요.'
+        : '붙여 넣은 글에 결과(JSON)가 없습니다' + (rawSnippet ? ` (응답: 「${rawSnippet}」)` : '') + '. 외부 AI가 거절하거나 되물었다면 ' + (how === 'relay' ? '[요청문 복사]' : '[TXT 다시 받기]') + '로 요청문을 새 대화에 보내 주세요.';
       const say = {
         empty: file ? `${label}이 비어 있습니다.` : '붙여 넣은 답이 비어 있습니다. 외부 AI 답의 복사 버튼을 누른 뒤 다시 시도해 주세요.',
         request: '방금 붙여 넣은 글은 요청문입니다. 요청문을 외부 AI에 보낸 뒤, AI의 답을 복사해서 ' + (how === 'relay' ? '아래 칸에 붙여 넣어' : '[답 붙여넣기]를 눌러') + ' 주세요.',
-        none: file ? `고른 파일에 결과 JSON이 없습니다(${label} 가져오기). JSON을 만든 AI 대화에서 결과 JSON 전체를 받아 .json 파일로 다시 저장해 주세요.` : '붙여 넣은 글에 결과(JSON)가 없습니다. 외부 AI가 거절하거나 되물었다면 ' + (how === 'relay' ? '[요청문 복사]' : '[TXT 다시 받기]') + '로 요청문을 새 대화에 보내 주세요.',
+        none: noneMsg,
         cut: file ? `${label}이 중간에 끊겼습니다. JSON을 만든 AI에 “이어서”를 보내 끝까지 받은 뒤, 이어진 부분까지 순서대로 한 파일에 저장해 주세요.` : '답이 중간에 끊겼습니다. 외부 AI에 “이어서”라고 보내고, 이어진 부분까지 순서대로 모두 붙여 넣어 주세요.',
         multi: file ? `고른 파일에 서로 다른 JSON이 ${extra}개 들어 있습니다(${label} 가져오기). 최종본 하나만 남겨 저장해 주세요.` : `답에 서로 다른 JSON이 ${extra}개 들어 있습니다. 최종본 하나만 복사해 붙여 넣어 주세요.`,
         shape: file ? `${label}이 RP 도우미 결과 JSON이 아닙니다(최상위에 format·source 같은 키가 없습니다). JSON을 만든 AI 대화에서 결과 JSON 전체를 다시 받아 저장해 주세요.` : '붙여 넣은 JSON이 요청한 답의 모양이 아닙니다(최상위에 ' + keys.filter(k => k !== 'rp_job' && k !== 'rph_job').join('·') + ' 같은 키가 없습니다). ' + (how === 'relay' ? '외부 AI에 출력 형식대로 JSON 전체를 다시 달라고 해 주세요.' : '[오류 문구 복사] → 같은 대화에 붙여 넣어 JSON 전체를 다시 받아 주세요.'),
@@ -3083,7 +3159,7 @@ const RLOG=(()=>{
         seam: file ? `${label}의 “이어서” 이음매에서 앞부분 끝과 이어진 부분 첫머리가 맞지 않아 JSON이 중간에 닫혔습니다. JSON을 만든 AI에 결과 JSON 전체를 처음부터 다시 받아 저장해 주세요.` : '“이어서”로 이어 붙인 곳에서 앞부분 끝과 이어진 부분 첫머리가 맞지 않아 답이 중간에 닫혔습니다(겹치거나 빠진 글자가 있습니다). ' + (how === 'relay' ? '외부 AI에 답 전체를 처음부터 다시 출력해 달라고 해 주세요.' : '[오류 문구 복사] → 같은 대화에 붙여 넣어 답 전체를 처음부터 다시 받아 주세요.'),
         syntax: (file ? `${label}의 문법이` : '답의 JSON 문법이') + ' 깨졌습니다(' + (extra ? extra + ' · ' : '') + (single ? '키와 문자열은 작은따옴표(\')가 아니라 큰따옴표(")로 감싸야 합니다' : '대사 속 큰따옴표가 가장 흔한 원인입니다') + '). ' + (file ? 'JSON을 만든 AI에 이 오류를 보내 고친 JSON 전체를 다시 받아 주세요.' : how === 'relay' ? '외부 AI의 같은 대화에 이 오류를 보내 고친 답을 받아 주세요.' : '[오류 문구 복사] → 같은 대화에 붙여 넣어 고친 답을 받아 주세요.')
       };
-      return Object.assign(new Error(say[kind]), { code: file ? 'IMPORT_JSON_PARSE' : 'AI_JSON_PARSE', reason: kind, diagnostic: { stage: file ? label + ' 해석' : '외부 AI 답 JSON 해석', mode: file ? 'file' : 'manual', responseChars: raw.length, path: error ? RLOG.jsonLocation(error) : '' } });
+      return Object.assign(new Error(say[kind]), { code: file ? 'IMPORT_JSON_PARSE' : 'AI_JSON_PARSE', reason: kind, ...(isRefusal ? { refused: true } : {}), diagnostic: { stage: file ? label + ' 해석' : '외부 AI 답 JSON 해석', mode: file ? 'file' : 'manual', responseChars: raw.length, path: error ? RLOG.jsonLocation(error) : '' } });
     };
     if (!raw) throw fail('empty');
     const isObject = v => !!v && typeof v === 'object' && !Array.isArray(v);
@@ -4607,25 +4683,14 @@ const RLOG=(()=>{
     function askNow(text, code, opt = {}) {
       const targetSite = (opt.site === 'chatgpt' || opt.site === 'claude' || opt.site === 'gemini') ? opt.site : (opt.site !== false ? site() : 'chatgpt');
       if (!canTabRelay()) return Promise.reject(new Error('이 브라우저 환경에서는 웹 창 자동 연동(GM_openInTab)을 쓸 수 없어요. [직접 복사 · 붙여넣기] 또는 [웹 창에서 대화]를 이용해 주세요.'));
-      if (targetSite !== 'chatgpt' || opt.plain || opt.use === 'talk') {
-        cancelCurrent = null;
-        return CrStudioBridge.askWebSite(targetSite, text, { minutes: opt.minutes || 25, json: !opt.plain && opt.use !== 'talk' && opt.json !== false, plain: !!opt.plain || opt.use === 'talk', use: opt.use || 'sum' });
-      }
-      const id = code + '-' + Date.now().toString(36);
-      GM_setValue('rph-gpt-job', { id, text, at: Date.now(), effort: opt.effort || effort(), pick: crWebJobPick('sum', 'chatgpt') });
-      let tab = null;
-      try { tab = GM_openInTab('https://chatgpt.com/?temporary-chat=true&rp_job=' + encodeURIComponent(id), { active: false, insert: true, setParent: true }); } catch (e) { return Promise.reject(new Error('ChatGPT 탭을 열지 못했습니다: ' + (e.message || e))); }
-      return new Promise((resolve, reject) => {
-        let lid = null, over = false, poll = null;
-        
-        try { if (tab) tab.onclose = () => { if (over) return; setTimeout(() => { if (over) return; done(); reject(new Error('ChatGPT 탭이 답을 주기 전에 닫혔어요')); }, 1500); }; } catch (_) {}
-        const done = () => { over = true; clearTimeout(timer); if (poll) clearInterval(poll); try { if (lid != null) GM_removeValueChangeListener(lid); } catch (_) {} try { tab && tab.close(); } catch (_) {} try { const cur = GM_getValue('rph-gpt-job', null); if (!cur || cur.id === id) GM_deleteValue('rph-gpt-job'); } catch (_) {} };
-        const onResult = v => { if (over || !v || v.id !== id) return; done(); if (v.error) reject(new Error(v.error)); else resolve(String(v.text || '')); };
-        const timer = setTimeout(() => { done(); reject(new Error('ChatGPT 답을 ' + (opt.minutes || 25) + '분 안에 받지 못했습니다.')); }, (opt.minutes || 25) * 60000);
-        poll = setInterval(() => { try { onResult(GM_getValue('rph-gpt-result', null)); } catch (_) {} }, 2000);
-        if (opt.track === false) { lid = GM_addValueChangeListener('rph-gpt-result', (k, o, v) => onResult(v)); return; }
-        cancelCurrent = () => { done(); reject(Object.assign(new Error('새 요청으로 바꿔 이전 ChatGPT 요청은 취소했습니다.'), { replaced: true })); };
-        lid = GM_addValueChangeListener('rph-gpt-result', (k, o, v) => onResult(v));
+      cancelCurrent = null;
+      return CrStudioBridge.askWebSite(targetSite, text, {
+        minutes: opt.minutes || 25,
+        json: !opt.plain && opt.use !== 'talk' && opt.json !== false,
+        plain: !!opt.plain || opt.use === 'talk',
+        use: opt.use || 'sum',
+        effort: opt.effort || (targetSite === 'chatgpt' ? effort() : ''),
+        onCancel: opt.track === false ? null : (fn => { cancelCurrent = fn; }),
       });
     }
     const isDeferrablePause = text => {
@@ -4656,10 +4721,17 @@ const RLOG=(()=>{
     const scheduleNextCheck = (room, ms = 2500) => {
       setTimeout(() => { try { if (room && state.currentRoom === room) { AutoOrganizer.invalidate(room); AutoOrganizer.schedule(room, ms); } } catch (_) {} }, 0);
     };
+    const continueAfterChunk = (room, prevJob, ms = 2500) => {
+      if (prevJob?.chunked && prevJob?.forceContinue) {
+        setTimeout(() => { try { if (room && state.currentRoom === room) { AutoOrganizer.invalidate(room); void AutoOrganizer.run(room, prevJob.force || 'all', true).catch(e => crNotify(String(e?.message || e), 'warn', 7000)); } } catch (_) {} }, ms);
+        return;
+      }
+      scheduleNextCheck(room, ms);
+    };
     
     let applyingKept = false, keptTimer = null;
-    const sourceMoves = new Map(), sourceHolds = new Map();
-    const held = room => (sourceHolds.get(room?.chatId) || 0) > Date.now();
+    const sourceMoves = new Map(), sourceHolds = new Map(), failHolds = new Map();
+    const held = room => (sourceHolds.get(room?.chatId) || 0) > Date.now() || (failHolds.get(room?.chatId) || 0) > Date.now();
     function scheduleApplyKept(ms = 1200) {
       if (keptTimer) clearTimeout(keptTimer);
       keptTimer = setTimeout(() => { keptTimer = null; void applyKept(); }, ms);
@@ -4672,7 +4744,7 @@ const RLOG=(()=>{
       applyingKept = true;
       try {
         const ok = await crApplyManualAnswer(room, savedAnswer);
-        if (ok === true) { crNotify('보관해 둔 ' + siteName() + ' 답을 기억에 적용했어요', 'success', 5000); scheduleNextCheck(room, 2500); }
+        if (ok === true) { failHolds.delete(room.chatId); crNotify('보관해 둔 ' + siteName() + ' 답을 기억에 적용했어요', 'success', 5000); continueAfterChunk(room, job, 2500); }
         else if (ok && typeof ok === 'object' && ok.drops) {
           keepAnswer(room, job.code, savedAnswer, { confirmDrops: ok.drops.length });
           crNotify(siteName() + ' 답에서 빠지는 글이 있어 확인이 필요해요 · [답 붙여넣기]에서 확인해 주세요', 'warn', 8000);
@@ -4714,13 +4786,11 @@ const RLOG=(()=>{
       if (running && cancelCurrent) { try { cancelCurrent(); } catch (_) {} await new Promise(r => setTimeout(r, 300)); }
       const mine = ++runSeq;
       running = true;
-      crNotify(siteName() + ' 임시 채팅으로 요청문을 보냈어요 (' + text.length.toLocaleString() + '자) · 답이 오면 자동으로 적용해요', 'info', 6000);
+      crNotify(siteName() + ' 웹 창으로 정리 요청문을 보냈어요 (' + text.length.toLocaleString() + '자) · 답이 오면 자동으로 적용해요', 'info', 6000);
       try {
-        
-        
-        const TRIES = 3;
+        const TRIES = 2;
         for (let attempt = 1; ; attempt++) {
-          let why = '', gotAnswer = '';
+          let why = '', gotAnswer = '', refused = false;
           try {
             const answer = await ask(text, code, { site: true });
             gotAnswer = answer;
@@ -4738,14 +4808,15 @@ const RLOG=(()=>{
               return;
             }
             const ok = await crApplyManualAnswer(room, answer);
-            if (ok === true) { crNotify(siteName() + ' 답을 기억에 적용했어요' + (attempt > 1 ? ' (' + attempt + '번째 시도)' : ''), 'success', 5000); scheduleNextCheck(room, 2500); return; }
+            if (ok === true) { failHolds.delete(room.chatId); crNotify(siteName() + ' 답을 기억에 적용했어요' + (attempt > 1 ? ' (' + attempt + '번째 시도)' : ''), 'success', 5000); continueAfterChunk(room, job, 2500); return; }
             if (ok && typeof ok === 'object' && ok.drops) {
               keepAnswer(room, code, answer, { confirmDrops: ok.drops.length });
               crNotify(siteName() + ' 답에서 빠지는 글이 있어 확인이 필요해요 · [답 붙여넣기]에서 확인해 주세요', 'warn', 8000);
               return;
             }
             why = (crLoadManualJob(room)?.lastError) || '답을 적용하지 못했어요';
-          } catch (e) { if (e && e.replaced) throw e; why = String(e && e.message || e); }
+            refused = /수위·정책 이유로 요약을 거절/.test(why);
+          } catch (e) { if (e && e.replaced) throw e; why = String(e && e.message || e); refused = !!(e?.refused || /수위·정책 이유로 요약을 거절/.test(why)); }
           if (mine !== runSeq) return;
           const job = crLoadManualJob(room);
           if (!job || job.code !== code) { scheduleNextCheck(room, 3000); return; }
@@ -4764,18 +4835,20 @@ const RLOG=(()=>{
             else { sourceHolds.set(room.chatId, now + 15 * 60000); crNotify('대화가 계속 바뀌는 것으로 읽혀 ' + siteName() + ' 자동 정리를 15분 쉬어요 · [지금 정리]를 누르면 바로 다시 해요.', 'warn', 9000); }
             return;
           }
-          if (attempt >= TRIES) throw new Error(why + ' (' + TRIES + '번 시도)');
-          job.lastError = siteName() + ' 자동: ' + why + ' · 1분 뒤 다시 보내요 (' + attempt + '/' + TRIES + ')'; job.lastFixable = false; crSaveManualJob(room, job); CrComposerUi.repaintWhenIdle();
-          await new Promise(r => setTimeout(r, 60000));
+          if (refused) throw new Error(why);
+          if (attempt >= TRIES) throw new Error(why + (TRIES > 1 ? ' (' + TRIES + '번 시도)' : ''));
+          job.lastError = siteName() + ' 자동: ' + why + ' · 20초 뒤 다시 보내요 (' + attempt + '/' + TRIES + ')'; job.lastFixable = false; crSaveManualJob(room, job); CrComposerUi.repaintWhenIdle();
+          await new Promise(r => setTimeout(r, 20000));
           if (mine !== runSeq) return;
           const again = crLoadManualJob(room); if (!again || again.code !== code) return;
           again.lastError = ''; crSaveManualJob(room, again);
         }
       } catch (e) {
         if (e && e.replaced) return;
+        failHolds.set(room.chatId, Date.now() + 60 * 60000);
         const job = crLoadManualJob(room);
-        if (job && job.code === code) { job.lastError = siteName() + ' 자동: ' + String(e.message || e); job.lastFixable = false; crSaveManualJob(room, job); }
-        crNotify(siteName() + ' 자동 정리 실패: ' + String(e.message || e), 'error', 9000);
+        if (job && job.code === code) { job.lastError = siteName() + ' 자동: ' + String(e.message || e); job.autoFailed = true; job.lastFixable = false; crSaveManualJob(room, job); }
+        crNotify(siteName() + ' 자동 정리 일시 중지: ' + String(e.message || e), 'error', 9000);
       } finally { if (mine === runSeq) { running = false; cancelCurrent = null; } CrComposerUi.repaintWhenIdle(); if (mine === runSeq) setTimeout(() => { try { const r = state.currentRoom; if (r && r !== room) { AutoOrganizer.invalidate(r); AutoOrganizer.schedule(r, 2000); } } catch (_) {} }, 0); }
     }
     
@@ -4785,13 +4858,15 @@ const RLOG=(()=>{
     async function askOnce(text, minutes = 20, targetSite = true) { if (running) throw new Error(siteName(targetSite) + ' 정리가 진행 중이에요. 끝난 뒤 다시 눌러 주세요.'); return await ask(text, 'RS', { track: false, minutes, site: targetSite, json: true }); }
     
     async function talk(text, minutes = 10, targetSite = true) { return await ask(text, 'TK', { track: false, minutes, effort: 'low', site: targetSite, plain: true, use: 'talk' }); }
-    return { enabled, set, site, setSite, siteName, canTabRelay, isMobileEnv, runJob, every, setEvery, effort, setEffort, translate, askOnce, talk, applyKept, scheduleApplyKept, held, release: room => { sourceHolds.delete(room?.chatId); sourceMoves.delete(room?.chatId); }, busy: () => running, zhBusy: () => zhRunning };
+    const release = room => { sourceHolds.delete(room?.chatId); sourceMoves.delete(room?.chatId); failHolds.delete(room?.chatId); };
+    const releaseAll = () => { sourceHolds.clear(); sourceMoves.clear(); failHolds.clear(); };
+    return { enabled, set: on => { set(on); releaseAll(); }, site, setSite: v => { setSite(v); releaseAll(); }, siteName, canTabRelay, isMobileEnv, runJob, every, setEvery, effort, setEffort, translate, askOnce, talk, applyKept, scheduleApplyKept, held, release, releaseAll, busy: () => running, zhBusy: () => zhRunning };
   })();
   async function crExportManualJob(room, x) {
     const code = 'RJ-' + String(x.stamp).slice(0, 6).toUpperCase();
     const label = x.kind === 'all' ? '기억·인물 지금 정리' : x.kind === 'memory' ? '기억 정리' : '인물 정리';
     const text = crBuildManualAiRequest(x.system, x.prompt, { operationLabel: label, taskKind: 'extract', responseMimeType: 'application/json', jobCode: code, check: x.check });
-    crSaveManualJob(room, { v: 1, sv: 4, code, stamp: x.stamp, force: x.kind, memCap: x.memCap, obsCap: x.obsCap, mem: x.mem, obs: x.obs, chars: text.length, at: Date.now(), lastError: '', ...(x.unsent?.length ? { unsent: x.unsent } : {}) });
+    crSaveManualJob(room, { v: 1, sv: 4, chunkedV2: 1, chunked: !!x.chunked, forceContinue: !!x.forceContinue, code, stamp: x.stamp, force: x.kind, memCap: x.memCap, obsCap: x.obsCap, mem: x.mem, obs: x.obs, chars: text.length, at: Date.now(), lastError: '', ...(x.unsent?.length ? { unsent: x.unsent } : {}) });
     crStoreManualRequest(room, code, text);
     if (GptBridge.enabled()) { setTimeout(() => GptBridge.runJob(room, code, text), 300); CrComposerUi.repaintWhenIdle(); return true; }
     CrFileAndHttp.saveTextAsFile(text, 'RP도우미-외부AI-요청문-' + code + '.txt', 'text/plain');
@@ -8788,16 +8863,16 @@ function applyObserveRows(cog,speech,data,rp,cutoff,relationshipRows=[],relation
   
   
   
-  const UNIFIED_CHUNK_CHARS=80000,UNIFIED_TIMEOUT_MS=240000;
+  const UNIFIED_CHUNK_CHARS=80000,WEB_UNIFIED_CHUNK_CHARS=38000,WEB_REQUEST_MAX=125000,UNIFIED_TIMEOUT_MS=240000;
 
   
   const UNIFIED_RESCUE_OUTPUT_TOKENS=65536,UNIFIED_RESCUE_TIMEOUT_MS=600000;
-  function chunkPlan(p,cfg={},rescue=false){
+  function chunkPlan(p,cfg={},rescue=false,limitChars=UNIFIED_CHUNK_CHARS){
     const base=[p.memory?p.mem:[],p.observe?p.obs:[]].reduce((a,b)=>b.length>a.length?b:a,[]);
     
     const min=Math.max(1,p.memory?Number(cfg.memoryEvery)||1:1,p.observe?Number(cfg.observeEvery)||1:1);
     let n=0,chars=0;
-    for(const t of base){const c=String(t.userText||'').length+String(t.assistantText||'').length;if(n>=min&&chars+c>UNIFIED_CHUNK_CHARS)break;n++;chars+=c;}
+    for(const t of base){const c=String(t.userText||'').length+String(t.assistantText||'').length;if(n>=min&&chars+c>limitChars)break;n++;chars+=c;}
 
     
     const memBase=base===p.mem;
@@ -8900,7 +8975,8 @@ const p=plan(list,{...u,settings:settings(room)},force==='retry'||retrying?(u.fa
         counts.set(room,{memory:p.mem.length,observe:p.obs.length,...(CrAiConfig.isManualMode()?{chars:(p.mem.length>=p.obs.length?p.mem:p.obs).reduce((c,t)=>c+t.userText.length+t.assistantText.length,0)}:{})});
         
         
-        let chunked=!CrAiConfig.isManualMode()&&chunkPlan(p,settings(room),rescue);
+        const webAuto=CrAiConfig.isManualMode()&&GptBridge.enabled();
+        let chunked=(!CrAiConfig.isManualMode()||(webAuto&&!manual))&&chunkPlan(p,webAuto?GptBridge.every():settings(room),rescue,webAuto?WEB_UNIFIED_CHUNK_CHARS:UNIFIED_CHUNK_CHARS);
         
         if(manual?.mode==='import'){
           const cap=(on,rows,key)=>{if(!key)return [];const i=on?rows.findIndex(t=>String(t.key)===String(key)):-1;if(i<0){crClearManualJob(room);throw Object.assign(Error('이 답은 쓸 수 없게 되었습니다. 요청문을 복사한 뒤 정리할 대화가 리롤·수정·삭제되었거나 다른 정리가 먼저 끝났습니다. [지금 정리]로 새 요청문을 받아 외부 AI에 다시 보내 주세요. 아무것도 저장하지 않았습니다.'),{code:'RPH_MANUAL_STALE'});}return rows.slice(0,i+1);};
@@ -8926,11 +9002,24 @@ const p=plan(list,{...u,settings:settings(room)},force==='retry'||retrying?(u.fa
           u.lastError='';u.failedKind='';u.retry=null;u.status='대화 재확인 완료';await CrVaultDb.persistRoom(room);
         }
         
-        if(!p.memory&&!p.observe){if((force==='retry'||retrying)&&u.lastError){u.lastError='';u.failedKind='';u.retry=null;u.status='대화 재확인 완료';await CrVaultDb.persistRoom(room);}if(force)crNotify('새로 정리할 확정 대화가 없습니다. 최신 1턴은 다음 응답 뒤 확정됩니다.','info');return false;}
+        if(!p.memory&&!p.observe){if((force==='retry'||retrying)&&u.lastError){u.lastError='';u.failedKind='';u.retry=null;u.status='대화 재확인 완료';await CrVaultDb.persistRoom(room);}if(force&&!scheduled)crNotify('새로 정리할 확정 대화가 없습니다. 최신 1턴은 다음 응답 뒤 확정됩니다.','info');return false;}
         
         if(!scope&&CrAiConfig.isManualMode()){
           
-          if(GptBridge.enabled()&&state.currentRoom===room&&!GptBridge.busy()&&!GptBridge.held(room)){const j=crLoadManualJob(room);if(j&&j.answer){if(!j.answerNeedsConfirm)GptBridge.scheduleApplyKept(300);return false;}if(!j||j.lastError||Date.now()-(j.at||0)>30*60000){if(j)crClearManualJob(room);setTimeout(()=>{if(state.currentRoom!==room)return;AutoOrganizer.run(room,p.memory&&p.observe?'all':p.memory?'memory':'observe',true).catch(e=>crNotify('ChatGPT 자동 정리를 시작하지 못했어요: '+String(e&&e.message||e),'warn',8000));},800);return false;}}
+          if(GptBridge.enabled()&&state.currentRoom===room&&!GptBridge.busy()&&!GptBridge.held(room)){
+            const j=crLoadManualJob(room);
+            if(j&&j.answer){if(!j.answerNeedsConfirm)GptBridge.scheduleApplyKept(300);return false;}
+            // 구버전에서 분할 없이 12.5만 자 넘게 통째로 묶여 실패한 작업만 1회 새 분할 작업으로 자동 전환하고,
+            // 이미 분할된 작업이 실패(lastError)했을 때는 무한 재전송하지 않고 사용자 확인([지금 정리]·[다시 보내기])을 기다린다.
+            const staleOversized=!!(j&&j.lastError&&!j.answer&&!j.chunkedV2&&Number(j.chars)>WEB_REQUEST_MAX);
+            const abandonedPending=!!(j&&!j.lastError&&!j.answer&&Date.now()-(j.at||0)>30*60000);
+            if(!j||staleOversized||abandonedPending){
+              if(j)crClearManualJob(room);
+              setTimeout(()=>{if(state.currentRoom!==room)return;AutoOrganizer.run(room,p.memory&&p.observe?'all':p.memory?'memory':'observe',true).catch(e=>crNotify(GptBridge.siteName()+' 자동 정리를 시작하지 못했어요: '+String(e&&e.message||e),'warn',8000));},800);
+              return false;
+            }
+            if(j&&j.lastError)return false;
+          }
           
           if(GptBridge.enabled()&&state.currentRoom===room&&GptBridge.busy()){checked.delete(room);schedule(room,120000);return false;}
           manualDueNotice(room,p);return false;
@@ -8955,6 +9044,15 @@ const p=plan(list,{...u,settings:settings(room)},force==='retry'||retrying?(u.fa
           
           
           if(!CrAiConfig.isManualMode())try{CrStudioMemorySafety.wire(requestSystem,req.prompt);}catch(e){if(e?.code==='RPH_REQUEST_SIZE')e.message+=' · '+crsRequestSizeMessage(req.requestSizes);throw e;}
+          else if(!manual){
+            const tot=requestSystem.length+req.prompt.length+String(req.check||'').length;
+            if(tot>CrStudioMemorySafety.REQUEST_MAX)throw Object.assign(Error('실제 요청이 '+tot.toLocaleString()+'자로 300,000자 보호 한도를 넘었습니다. · '+crsRequestSizeMessage(req.requestSizes)),{code:'RPH_REQUEST_SIZE'});
+            if(webAuto&&tot>WEB_REQUEST_MAX){
+              const every1={memoryEvery:1,observeEvery:1},capChars=Math.max(12000,Math.floor(WEB_UNIFIED_CHUNK_CHARS*0.6));
+              if(chunkPlan(p,every1,false,capChars)||chunkPlan(p,every1,true,capChars)){chunked=true;continue;}
+              if(!splitTried&&p.memory&&p.observe){splitTried=true;p.observe=false;chunked=true;continue;}
+            }
+          }
           break;
         }catch(e){
           if(e?.code!=='RPH_REQUEST_SIZE')throw e;sizeStop||=e;const every={memoryEvery:1,observeEvery:1};
@@ -8967,7 +9065,7 @@ const p=plan(list,{...u,settings:settings(room)},force==='retry'||retrying?(u.fa
         let manualResult=null;
         if(CrAiConfig.isManualMode()){
           const stamp=await manualJobStamp(room,cog,packs,p,kind,4,req);
-          if(manual?.mode!=='import'){await crExportManualJob(room,{stamp,kind,system:requestSystem,check:req.check,prompt:req.prompt,unsent:req.referenceUnsent,memCap:p.memory?String(p.mem.at(-1).key):'',obsCap:p.observe?String(p.obs.at(-1).key):'',mem:p.memory?p.mem.length:0,obs:p.observe?p.obs.length:0});return false;}
+          if(manual?.mode!=='import'){await crExportManualJob(room,{stamp,kind,system:requestSystem,check:req.check,prompt:req.prompt,unsent:req.referenceUnsent,memCap:p.memory?String(p.mem.at(-1).key):'',obsCap:p.observe?String(p.obs.at(-1).key):'',mem:p.memory?p.mem.length:0,obs:p.observe?p.obs.length:0,chunked,forceContinue:!!force});return false;}
           
           
           const sv=Number(manual.job.sv)||1,fits=async n=>await manualJobStamp(room,cog,packs,p,kind,n,req)===manual.job.stamp;
@@ -9034,7 +9132,7 @@ const p=plan(list,{...u,settings:settings(room)},force==='retry'||retrying?(u.fa
         }
         if(manual?.mode==='import'&&staged.drops?.length){const sig=crAiHashTiny(JSON.stringify(staged.drops));if(manual.confirmed!==sig){manual.confirm={drops:staged.drops,sig};return false;}}
         unifiedStage='결과 적용 전 대화·설정 재확인 중';
-        const settle=s=>{const heldN=(s.relationshipHeldAdds?.length||0)+(s.cognitionHeldAdds?.length||0);if(heldN>CrStudioHeld.HELD_JOB_MAX)(s.notices||=[]).push('이번 정리에서 보류 제안이 '+heldN+'건 생겼습니다. 모두 저장하며 장부 용량을 넘는 분은 대기열에 보관합니다.');s.room.unified.retry=null;if(rescue)s.room.unified.rescuedKind=jobKind;else if(jobKind==='all'||jobKind===s.room.unified.rescuedKind)delete s.room.unified.rescuedKind;if(chunked)s.room.unified.status+=CrAiConfig.isManualMode()?' · 남은 대화는 다음 [지금 정리]로':' · 밀린 대화를 나눠 정리 중';return s;};settle(staged);
+        const settle=s=>{const heldN=(s.relationshipHeldAdds?.length||0)+(s.cognitionHeldAdds?.length||0);if(heldN>CrStudioHeld.HELD_JOB_MAX)(s.notices||=[]).push('이번 정리에서 보류 제안이 '+heldN+'건 생겼습니다. 모두 저장하며 장부 용량을 넘는 분은 대기열에 보관합니다.');s.room.unified.retry=null;if(rescue)s.room.unified.rescuedKind=jobKind;else if(jobKind==='all'||jobKind===s.room.unified.rescuedKind)delete s.room.unified.rescuedKind;if(chunked)s.room.unified.status+=(CrAiConfig.isManualMode()&&!GptBridge.enabled())?' · 남은 대화는 다음 [지금 정리]로':' · 밀린 대화를 나눠 정리 중';return s;};settle(staged);
         
         
         
@@ -9098,7 +9196,7 @@ const p=plan(list,{...u,settings:settings(room)},force==='retry'||retrying?(u.fa
         
         if(splitTried&&!chunked&&state.currentRoom===room&&!CrAiConfig.isManualMode()){checked.delete(room);schedule(room,3000,'observe');}
         
-        const pasted=manual?.mode==='import',line=pasted?'외부 AI 답을 적용했습니다'+crsResultCounts(staged.result)+(chunked?' · 남은 대화는 다음 [지금 정리]로':''):room.unified.status;
+        const pasted=manual?.mode==='import',line=pasted?'외부 AI 답을 적용했습니다'+crsResultCounts(staged.result)+(chunked?(GptBridge.enabled()?' · 남은 대화도 이어서 나눠 정리합니다':' · 남은 대화는 다음 [지금 정리]로'):''):room.unified.status;
         if(staged.notices?.length)CrStudioMemorySafety.reportNotices(staged.notices,line,pasted?'외부 AI 답 적용':undefined,first&&staged.slipped?.length?'MEM_NOTES_SLIPPED':'MEM_NOTES');
         else crNotify(line,'success',4500);return true;
       }catch(e){
@@ -35354,7 +35452,7 @@ const CrStudioBridge = (() => {
   }
 
   let webListNext = false;
-  function runWebTabJob(spec, promptText, { expectDual = false, timeoutMin = 10, use = 'chat', json = false, plain = false, keepOpen = false, directLimit = 0, attachFileText = '', attachComposerText = '', fallbackText = '', fullRawText = '', ultraCompactText = '', onProgress = null } = {}) {
+  function runWebTabJob(spec, promptText, { expectDual = false, timeoutMin = 10, use = 'chat', json = false, plain = false, keepOpen = false, effort = '', onCancel = null, directLimit = 0, attachFileText = '', attachComposerText = '', fallbackText = '', fullRawText = '', ultraCompactText = '', onProgress = null } = {}) {
     const p = webRelayChain.then(() => new Promise((resolve, reject) => {
       const id = 'wc_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
       const jobKey = 'rph-webchat-job-' + id;
@@ -35367,6 +35465,8 @@ const CrStudioBridge = (() => {
       const learned = (() => { try { const v = GM_getValue(FRONT_KEY, null); return v && typeof v === 'object' ? v : {}; } catch (_) { return {}; } })();
       let front = !!keepOpen || !!CFG.params?.webTabForeground || Date.now() - (Number(learned[host]) || 0) < 14 * 86400000;
       const site = String(spec.webKey || ''), listModels = !keepOpen && (webListNext || webOptionsStale(site)); webListNext = false;
+      const basePick = keepOpen ? null : crWebJobPick(use, site);
+      const mergedPick = keepOpen ? null : (effort && !basePick?.level ? { ...(basePick || {}), level: effort } : basePick);
       const jobOf = isFront => ({
         id,
         text: promptText,
@@ -35376,7 +35476,7 @@ const CrStudioBridge = (() => {
         plain: !!plain,
         keepOpen: !!keepOpen,
         front: isFront,
-        pick: keepOpen ? null : crWebJobPick(use, site),
+        pick: mergedPick,
         listModels,
         ...(directLimit > 0 ? { directLimit } : {}),
         ...(attachFileText ? { attachFileText, attachComposerText } : {}),
@@ -35470,6 +35570,14 @@ const CrStudioBridge = (() => {
           reject(err);
         }
       };
+      if (typeof onCancel === 'function') {
+        onCancel(() => {
+          if (!over) {
+            cleanup(!keepOpen);
+            reject(Object.assign(new Error(`새 요청으로 바꿔 이전 ${spec.providerName} 요청은 취소했습니다.`), { replaced: true }));
+          }
+        });
+      }
     }));
     webRelayChain = p.catch(() => {});
     return p;
@@ -35744,14 +35852,14 @@ const CrStudioBridge = (() => {
     );
   }
 
-  async function askWebSite(webKey, text, { minutes = 25, json = false, plain = false, use = 'sum' } = {}) {
+  async function askWebSite(webKey, text, { minutes = 25, json = false, plain = false, use = 'sum', effort = '', onCancel = null } = {}) {
     const w = WEB_CHAT_PROVIDERS[webKey];
     if (!w) throw Error('알 수 없는 웹 채팅 서비스예요: ' + webKey);
     const spec = { kind: 'web', webKey: w.key, provKey: 'web', providerName: w.shortLabel, urlPrefix: w.url, family: w.family, model: w.value };
     const prompt = (json || plain)
       ? String(text || '').trim()
       : composeWebPrompt({ systemTop: '', messages: [{ role: 'user', content: String(text || '') }] }, { rawTask: true }).trim();
-    const res = await runWebTabJob(spec, prompt, { timeoutMin: minutes, use, json, plain });
+    const res = await runWebTabJob(spec, prompt, { timeoutMin: minutes, use, json, plain, effort, onCancel });
     return String(res?.text || '').replace(/<<END_RP>>/gi, '').trim();
   }
 
@@ -37321,8 +37429,8 @@ const CrStudioBridge = (() => {
       let reply = '';
       if (web) {
         crNotify(`${name}을 열어 짧게 물어보는 중이에요. 1분쯤 걸릴 수 있어요.`, 'info', 4200);
-        if (GptBridge.site() !== 'chatgpt') webListNext = true;
-        reply = GptBridge.site() === 'chatgpt' ? await GptBridge.askOnce(ask, 3) : await askWebSite(GptBridge.site(), ask, { minutes: 3 });
+        webListNext = true;
+        reply = await askWebSite(GptBridge.site(), ask, { minutes: 3, plain: true, use: 'sum' });
       } else {
         if (!CrAiConfig.hasCredentials(s)) throw new Error('키가 아직 없어요. [연결 바꾸기…]에서 키를 넣어 주세요.');
         const r = await CrLlmGateway.requestCompletion(s, '연결 테스트입니다. 다른 설명 없이 OK 두 글자만 출력하십시오.', 'OK라고 답하십시오.', { taskKind: 'test', maxOutputTokens: 1024, operationLabel: 'AI 연결 테스트' });
@@ -38037,7 +38145,7 @@ Object.assign(STUDIO_ADAPTER.act,{
  manualConfirmCancel:id=>{const d=MacUI.ui.dlg(id);if(!d)return;MacUI.closeSheet(d);if(d.relayId||!d.room)return;const j=crLoadManualJob(d.room);if(j){delete j.answer;delete j.answerNeedsConfirm;j.lastError='빼야 하는 내용이 있어 적용하지 않았습니다('+d.drops.length+'건) · '+d.drops.map(x=>String(x).replace(/^양식에 없는 항목을 빼고 읽었습니다 · /,'스키마에 없는 칸 ')).join(' · ');j.lastFixable=true;crSaveManualJob(d.room,j);}MacUI.paint();},
  manualPasteApply:async id=>{const d=MacUI.ui.dlg(id);if(!d||d.busy)return;d.busy=true;MacUI.paint();try{await crManualApplyFrom(state.currentRoom,d.draft.answer,id);}finally{const live=MacUI.ui.dlg(id);if(live){live.busy=false;MacUI.paint();}}},
  manualCopy:async()=>{const r=state.currentRoom,j=crLoadManualJob(r);if(!j)return;const text=crLoadManualRequest(r,j.code);if(!text){crNotify('요청문을 다시 만듭니다.','info',2500);return AutoOrganizer.run(r,j.force,false,null,{job:j});}const ok=await CrTextUtil.copyToClipboard(text),len=text.length,overGem=len>28000;crNotify(ok?(overGem?`요청문을 다시 복사했습니다 (${len.toLocaleString()}자) · ⚠️ Gemini 입력창은 약 3.2만 자에서 뒷부분이 잘리니 Gemini에는 [요청문 TXT]로 파일을 첨부해 주세요.`:'요청문을 다시 복사했습니다 ('+len.toLocaleString()+'자).'):'복사하지 못했습니다. 확인 탭의 [TXT 다시 받기]로 받아 외부 AI에 첨부해 주세요.',ok?(overGem?'warn':'success'):'warn',overGem?8500:5000);},
- gptResend:()=>{const r=state.currentRoom,j=crLoadManualJob(r);if(!j)return;delete j.answer;delete j.answerNeedsConfirm;j.lastError='';j.lastFixable=false;crSaveManualJob(r,j);const text=crLoadManualRequest(r,j.code);if(!text){crNotify('요청문을 다시 만들어 '+GptBridge.siteName()+' 웹으로 보냅니다.','info',3000);return AutoOrganizer.run(r,j.force,false,null,{job:j});}GptBridge.runJob(r,j.code,text);CrComposerUi.repaintWhenIdle();},manualTxt:()=>{const r=state.currentRoom,j=crLoadManualJob(r);if(!j)return;const text=crLoadManualRequest(r,j.code);if(!text){crNotify('요청문을 다시 만듭니다.','info',2500);return AutoOrganizer.run(r,j.force,false,null,{job:j});}CrFileAndHttp.saveTextAsFile(text,'RP도우미-외부AI-요청문-'+j.code+'.txt','text/plain');crNotify('요청문 TXT를 다시 저장했습니다 ('+text.length.toLocaleString()+'자). 외부 AI 새 대화에 파일로 첨부해 주세요.','success',5000);},
+ gptResend:()=>{const r=state.currentRoom,j=crLoadManualJob(r);if(!j)return;try{GptBridge.release(r);}catch(_){}if(!j.answer&&Number(j.chars)>125000){const f=j.force||'all',c=Number(j.chars);crClearManualJob(r);crNotify('이전 요청문('+c.toLocaleString()+'자)이 너무 커서 적정 턴씩 나누어 '+GptBridge.siteName()+' 웹으로 다시 보냅니다.','info',4500);return AutoOrganizer.run(r,f);}delete j.answer;delete j.answerNeedsConfirm;delete j.autoFailed;j.lastError='';j.lastFixable=false;crSaveManualJob(r,j);const text=crLoadManualRequest(r,j.code);if(!text){crNotify('요청문을 다시 만들어 '+GptBridge.siteName()+' 웹으로 보냅니다.','info',3000);return AutoOrganizer.run(r,j.force,false,null,{job:j});}GptBridge.runJob(r,j.code,text);CrComposerUi.repaintWhenIdle();},manualTxt:()=>{const r=state.currentRoom,j=crLoadManualJob(r);if(!j)return;const text=crLoadManualRequest(r,j.code);if(!text){crNotify('요청문을 다시 만듭니다.','info',2500);return AutoOrganizer.run(r,j.force,false,null,{job:j});}CrFileAndHttp.saveTextAsFile(text,'RP도우미-외부AI-요청문-'+j.code+'.txt','text/plain');crNotify('요청문 TXT를 다시 저장했습니다 ('+text.length.toLocaleString()+'자). 외부 AI 새 대화에 파일로 첨부해 주세요.','success',5000);},
  manualFile:()=>{const r=state.currentRoom;if(!crLoadManualJob(r))return;const input=document.createElement('input');input.type='file';input.accept='.json,.txt,application/json,text/plain';CrFileAndHttp.pickLocalFile(input,async()=>{const file=input.files?.[0];if(!file)return;if(file.size>8*1024*1024){crNotify('답 파일이 너무 큽니다(8MB 초과).','error',4000,{kind:'FILE_TOO_BIG_ANSWER'});return;}let text='';try{text=await file.text();}catch(e){crNotify('답 파일을 읽지 못했습니다: '+String(e.message||e),'error');return;}await crManualApplyFrom(state.currentRoom,text,'');});},
  manualCancel:id=>{const r=state.currentRoom;if(!crLoadManualJob(r))return;if(!confirm('기다리는 외부 AI 작업을 취소할까요? 이미 받은 답은 쓸 수 없게 됩니다.'))return;crClearManualJob(r);const d=id&&MacUI.ui.dlg(id);if(d)MacUI.closeSheet(d);crNotify('외부 AI 작업을 취소했습니다.','info',3500);MacUI.paint();},
  manualErrCopy:async()=>{const j=crLoadManualJob(state.currentRoom);if(!j?.lastError)return;const ok=await CrTextUtil.copyToClipboard(crAiFixRequest(j.lastError,j.code));crNotify(ok?'오류 문구를 복사했습니다 · 외부 AI의 같은 대화에 붙여 넣어 고친 답을 받아 주세요.':'복사하지 못했습니다.',ok?'success':'warn',6000);},
@@ -38134,7 +38242,7 @@ Object.assign(STUDIO_ADAPTER.act,{
  },
  loreApiBundle:()=>NativeBundles.open('lore'),
  nativeBundleRead:id=>NativeBundles.action(id,'read'),nativeBundleSplit:id=>NativeBundles.action(id,'split'),nativeBundleRun:id=>NativeBundles.action(id,'run'),nativeBundleApply:id=>NativeBundles.action(id,'apply'),nativeBundleStop:()=>NativeBundles.stop(),nativeBundleExport:id=>{const d=MacUI.ui.dlg(id),j=d&&NativeBundles.get(d.crsRoom,d.bundle);if(j?.draft)CrFileAndHttp.saveTextAsFile(JSON.stringify(j.bundle==='memory'?{slots:j.draft.room.slots.filter(s=>['currentState','logSummary'].includes(s.id)),threads:j.draft.room.threads||[],...(j.timelineSeeded?{timeline:j.draft.room.timeline||[]}:{})}:j.bundle==='people'?{cognition:j.draft.cog,speech:j.draft.room.speechRelations,relationships:j.draft.room.relationships}:j.draft.packs.find(p=>p.scopeId===crAutoLorePackId(d.crsRoom)),null,2),'RP도우미-'+j.bundle+'-정리결과.json','application/json');},
- unifiedMemory:()=>{const r=state.currentRoom;try{GptBridge.release(r);}catch(_){}if(CrAiConfig.isManualMode()&&crLoadManualJob(r)&&!confirm('기다리는 외부 AI 작업이 있습니다. 새 요청문으로 바꿀까요?\n이미 외부 AI에 보낸 이전 요청문의 답은 쓸 수 없게 됩니다.'))return;return AutoOrganizer.run(r,'memory');},cogRe:()=>{const r=state.currentRoom;try{GptBridge.release(r);}catch(_){}if(CrAiConfig.isManualMode()&&crLoadManualJob(r)&&!confirm('기다리는 외부 AI 작업이 있습니다. 새 요청문으로 바꿀까요?\n이미 외부 AI에 보낸 이전 요청문의 답은 쓸 수 없게 됩니다.'))return;return AutoOrganizer.run(r,'observe');},
+ unifiedMemory:()=>{const r=state.currentRoom;try{GptBridge.release(r);}catch(_){}const j=crLoadManualJob(r);if(CrAiConfig.isManualMode()&&j&&!(GptBridge.enabled()&&j.lastError&&!j.answer)&&!confirm('기다리는 외부 AI 작업이 있습니다. 새 요청문으로 바꿀까요?\n이미 외부 AI에 보낸 이전 요청문의 답은 쓸 수 없게 됩니다.'))return;if(j&&GptBridge.enabled()&&j.lastError&&!j.answer)crClearManualJob(r);return AutoOrganizer.run(r,'memory');},cogRe:()=>{const r=state.currentRoom;try{GptBridge.release(r);}catch(_){}const j=crLoadManualJob(r);if(CrAiConfig.isManualMode()&&j&&!(GptBridge.enabled()&&j.lastError&&!j.answer)&&!confirm('기다리는 외부 AI 작업이 있습니다. 새 요청문으로 바꿀까요?\n이미 외부 AI에 보낸 이전 요청문의 답은 쓸 수 없게 됩니다.'))return;if(j&&GptBridge.enabled()&&j.lastError&&!j.answer)crClearManualJob(r);return AutoOrganizer.run(r,'observe');},
  memoryBase:()=>AutoOrganizer.baseline(state.currentRoom),unifiedRetry:()=>AutoOrganizer.run(state.currentRoom,'retry'),
  
  editRerun:id=>StudioResolve(id,true),
@@ -38151,7 +38259,7 @@ STUDIO_ADAPTER.act.cogSelectMode=async mode=>{
 };
 Object.assign(STUDIO_ADAPTER.act,{
  recogTest:()=>RLOG.show('기억 블록 읽는 중…',()=>RecogTest.open()),gptAuto:()=>{GptBridge.set(!GptBridge.enabled());const wn=GptBridge.siteName();crNotify(GptBridge.enabled()?wn+' 웹 자동 정리 켜짐 · 요약 맡길 AI 연결을 [로그인한 웹 창]으로 두고 [지금 정리]를 눌러 보세요':wn+' 웹 자동 정리 꺼짐','success',5000);MacUI.paint();},secondaryExport:()=>SecondaryRebuild.openExport(),secondaryExportRun:id=>RLOG.show('자료 준비 중…',()=>SecondaryRebuild.exportFromDialog(id)),secondaryImport:()=>SecondaryRebuild.importFile(),secondaryApply:id=>RLOG.show('검증·저장 중…',()=>SecondaryRebuild.apply(id)),secondaryEdit:id=>SecondaryRebuild.editReview(id),secondaryToggleEdit:arg=>{const [id,key]=arg.split('|'),d=MacUI.ui.dlg(id);if(d&&!d.busy){d.draft.editing||={};d.draft.editing[key]=!d.draft.editing[key];MacUI.paint(false);}},secondaryManage:()=>SecondaryRebuild.openManage(),secondaryChange:arg=>{const [id,mode]=arg.split('|');return SecondaryRebuild.change(id,mode);},
- unifiedAll:()=>{const r=state.currentRoom;try{GptBridge.release(r);}catch(_){}if(CrAiConfig.isManualMode()&&crLoadManualJob(r)&&!confirm('기다리는 외부 AI 작업이 있습니다. 새 요청문으로 바꿀까요?\n이미 외부 AI에 보낸 이전 요청문의 답은 쓸 수 없게 됩니다.'))return;return AutoOrganizer.run(r,'all');},rebuildRead:()=>FullOrganizer.read(state.currentRoom),rebuildRun:()=>FullOrganizer.run(state.currentRoom),rebuildApply:()=>FullOrganizer.apply(state.currentRoom),rebuildStop:()=>FullOrganizer.stop(),rebuildClear:()=>FullOrganizer.clear(state.currentRoom),
+ unifiedAll:()=>{const r=state.currentRoom;try{GptBridge.release(r);}catch(_){}const j=crLoadManualJob(r);if(CrAiConfig.isManualMode()&&j&&!(GptBridge.enabled()&&j.lastError&&!j.answer)&&!confirm('기다리는 외부 AI 작업이 있습니다. 새 요청문으로 바꿀까요?\n이미 외부 AI에 보낸 이전 요청문의 답은 쓸 수 없게 됩니다.'))return;if(j&&GptBridge.enabled()&&j.lastError&&!j.answer)crClearManualJob(r);return AutoOrganizer.run(r,'all');},rebuildRead:()=>FullOrganizer.read(state.currentRoom),rebuildRun:()=>FullOrganizer.run(state.currentRoom),rebuildApply:()=>FullOrganizer.apply(state.currentRoom),rebuildStop:()=>FullOrganizer.stop(),rebuildClear:()=>FullOrganizer.clear(state.currentRoom),
 });
 for(const name of ['delta','index'])STUDIO_ADAPTER.bind['apiEconomy.'+name]=value=>{StudioSettingsDraft()['apiEconomy.'+name]=!!value;};
 STUDIO_ADAPTER.act.economyBackup=()=>CrStudioEconomy.exportBackup(state.currentRoom);
