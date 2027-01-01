@@ -1,11 +1,11 @@
 // ==UserScript==
 // @name         크랙 RP 도우미
 // @namespace    https://github.com/w7k4x9/crack-rp-helper
-// @version      3.1.12
+// @version      3.1.13
 // @icon         data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='5.5' x2='0' y2='122.5' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%232C9BFF'/%3E%3Cstop offset='1' stop-color='%23047CFF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M122.5 64.0 L122.4 68.9 L122.0 73.2 L121.5 77.2 L120.7 81.1 L119.7 84.8 L118.4 88.4 L117.0 91.9 L115.3 95.2 L113.5 98.3 L111.4 101.3 L109.1 104.1 L106.7 106.7 L104.1 109.1 L101.3 111.4 L98.3 113.5 L95.2 115.3 L91.9 117.0 L88.4 118.4 L84.8 119.7 L81.1 120.7 L77.2 121.5 L73.2 122.0 L68.9 122.4 L64.0 122.5 L59.1 122.4 L54.8 122.0 L50.8 121.5 L46.9 120.7 L43.2 119.7 L39.6 118.4 L36.1 117.0 L32.8 115.3 L29.7 113.5 L26.7 111.4 L23.9 109.1 L21.3 106.7 L18.9 104.1 L16.6 101.3 L14.5 98.3 L12.7 95.2 L11.0 91.9 L9.6 88.4 L8.3 84.8 L7.3 81.1 L6.5 77.2 L6.0 73.2 L5.6 68.9 L5.5 64.0 L5.6 59.1 L6.0 54.8 L6.5 50.8 L7.3 46.9 L8.3 43.2 L9.6 39.6 L11.0 36.1 L12.7 32.8 L14.5 29.7 L16.6 26.7 L18.9 23.9 L21.3 21.3 L23.9 18.9 L26.7 16.6 L29.7 14.5 L32.8 12.7 L36.1 11.0 L39.6 9.6 L43.2 8.3 L46.9 7.3 L50.8 6.5 L54.8 6.0 L59.1 5.6 L64.0 5.5 L68.9 5.6 L73.2 6.0 L77.2 6.5 L81.1 7.3 L84.8 8.3 L88.4 9.6 L91.9 11.0 L95.2 12.7 L98.3 14.5 L101.3 16.6 L104.1 18.9 L106.7 21.3 L109.1 23.9 L111.4 26.7 L113.5 29.7 L115.3 32.8 L117.0 36.1 L118.4 39.6 L119.7 43.2 L120.7 46.9 L121.5 50.8 L122.0 54.8 L122.4 59.1Z' fill='url%28%23g%29'/%3E%3Cpath d='M64 32c-19.9 0-36 13-36 29.3 0 9.2 5.1 17.4 13.1 22.8L38 96.5l14.9-7.6c3.5.9 7.2 1.3 11.1 1.3 19.9 0 36-13 36-29S83.9 32 64 32z' fill='%23fff'/%3E%3Cpath d='M64 46v16l10.5 6.5' fill='none' stroke='%231688FF' stroke-width='7.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E
 // @downloadURL  https://raw.githubusercontent.com/dear-my-mrs/crack-rp-helper/main/crack-rp-helper.user.js
 // @updateURL    https://raw.githubusercontent.com/dear-my-mrs/crack-rp-helper/main/crack-rp-helper.user.js
-// @description  크랙(crack.wrtn.ai) 장기 기억·인물 관계·세계관 관리, 외부 API 및 로그인 웹 AI(Gemini·ChatGPT·Claude)로 답변 다시 쓰기, 숨김 주석 OOC 상용구, 모델별 문체 다듬기를 지원하는 macOS형 통합 RP 도우미입니다.
+// @description  크랙(crack.wrtn.ai) 장기 기억·인물 관계·세계관 관리, OpenRouter·외부 API·기타 호환 모델 및 로그인 웹 AI(Gemini·ChatGPT·Claude)로 답변 다시 쓰기, 숨김 주석 OOC 상용구, 모델별 문체 다듬기를 지원하는 macOS형 통합 RP 도우미입니다.
 // @author       w7k4x9
 // @license      All Rights Reserved
 // @match        https://crack.wrtn.ai/*
@@ -23,6 +23,26 @@
 // @connect      api.anthropic.com
 // @connect      api.openai.com
 // @connect      openrouter.ai
+// @connect      api.x.ai
+// @connect      dashscope.aliyuncs.com
+// @connect      dashscope-intl.aliyuncs.com
+// @connect      api.groq.com
+// @connect      api.together.xyz
+// @connect      api.fireworks.ai
+// @connect      api.mistral.ai
+// @connect      api.perplexity.ai
+// @connect      api.siliconflow.com
+// @connect      api.siliconflow.cn
+// @connect      api.featherless.ai
+// @connect      integrate.api.nvidia.com
+// @connect      models.inference.ai.azure.com
+// @connect      open.bigmodel.cn
+// @connect      api.moonshot.cn
+// @connect      api.moonshot.ai
+// @connect      localhost
+// @connect      127.0.0.1
+// @connect      *.trycloudflare.com
+// @connect      *.ngrok-free.app
 // @connect      aiplatform.googleapis.com
 // @connect      *.aiplatform.googleapis.com
 // @connect      www.gstatic.com
@@ -30,6 +50,7 @@
 // @connect      firebaseinstallations.googleapis.com
 // @connect      content-firebaseappcheck.googleapis.com
 // @connect      oauth2.googleapis.com
+// @connect      *
 // @grant        GM_xmlhttpRequest
 // @grant        GM.xmlHttpRequest
 // @grant        GM_getValue
@@ -927,7 +948,7 @@
  let MacUI=null;
 
   
-  const SCRIPT_VERSION = (()=>{try{const v=typeof GM_info==='object'&&GM_info&&GM_info.script&&GM_info.script.version;if(v)return String(v);}catch(_){}return '3.1.12';})();
+  const SCRIPT_VERSION = (()=>{try{const v=typeof GM_info==='object'&&GM_info&&GM_info.script&&GM_info.script.version;if(v)return String(v);}catch(_){}return '3.1.13';})();
   const EDITION = 'standalone';
   const RUNTIME_HOST = typeof unsafeWindow !== 'undefined' ? unsafeWindow : window;
   
@@ -1078,15 +1099,20 @@
   const AI_DEEPSEEK_MODELS = Object.freeze([
     { id:'deepseek-flash', label:'Flash (V4.1)' },
     { id:'deepseek-v4-pro', label:'V4 Pro' },
+    { id:'deepseek-chat', label:'Chat (V3.2)' },
+    { id:'deepseek-reasoner', label:'Reasoner (R1)' },
   ]);
   
   const AI_ANTHROPIC_MODELS = Object.freeze([
     { id:'claude-sonnet-5-6', label:'Sonnet 5.6' },
     { id:'claude-opus-5-6', label:'Opus 5.6' },
     { id:'claude-fable-5-2', label:'Fable 5.2' },
+    { id:'claude-mythos-5-2', label:'Mythos 5.2' },
     { id:'claude-sonnet-5-5', label:'Sonnet 5.5' },
     { id:'claude-opus-5-5', label:'Opus 5.5' },
     { id:'claude-haiku-5-5', label:'Haiku 5.5' },
+    { id:'claude-opus-4-6', label:'Opus 4.6' },
+    { id:'claude-sonnet-4-6', label:'Sonnet 4.6' },
   ]);
   
   const AI_OPENAI_MODELS = Object.freeze([
@@ -1094,6 +1120,54 @@
     { id:'gpt-6.2-sol', label:'GPT-6.2 Sol' },
     { id:'gpt-6.1-terra', label:'GPT-6.1 Terra' },
     { id:'gpt-6-luna', label:'GPT-6 Luna' },
+    { id:'gpt-5', label:'GPT-5' },
+    { id:'gpt-5-mini', label:'GPT-5 Mini' },
+    { id:'gpt-4.1', label:'GPT-4.1' },
+    { id:'gpt-4.1-mini', label:'GPT-4.1 Mini' },
+  ]);
+
+  const AI_OPENROUTER_MODELS = Object.freeze([
+    { id:'google/gemini-3.8-flash', label:'Gemini 3.8 Flash (권장 요약)' },
+    { id:'google/gemini-3.5-flash-lite', label:'Gemini 3.5 Flash-Lite (초저가)' },
+    { id:'google/gemini-3.1-flash-lite', label:'Gemini 3.1 Flash-Lite (초저가)' },
+    { id:'deepseek/deepseek-v4.1-flash', label:'DeepSeek V4.1 Flash (가성비)' },
+    { id:'deepseek/deepseek-v4-pro', label:'DeepSeek V4 Pro (정밀 추출)' },
+    { id:'deepseek/deepseek-v3.2', label:'DeepSeek V3.2 (저비용)' },
+    { id:'anthropic/claude-haiku-5.5', label:'Claude Haiku 5.5 (고속)' },
+    { id:'anthropic/claude-sonnet-5.6', label:'Claude Sonnet 5.6' },
+    { id:'anthropic/claude-opus-5.6', label:'Claude Opus 5.6' },
+    { id:'google/gemini-helium', label:'Gemini 4 Helium' },
+    { id:'google/gemini-4-neon', label:'Gemini 4 Neon' },
+    { id:'google/gemini-4-carbon', label:'Gemini 4 Carbon' },
+    { id:'openai/gpt-6.2-sol', label:'GPT-6.2 Sol' },
+    { id:'openai/gpt-6.1-terra', label:'GPT-6.1 Terra' },
+    { id:'openai/gpt-6-luna', label:'GPT-6 Luna (경량)' },
+    { id:'openai/gpt-6.3-astra', label:'GPT-6.3 Astra' },
+    { id:'openai/gpt-5-mini', label:'GPT-5 Mini' },
+    { id:'x-ai/grok-4.7', label:'Grok 4.7' },
+    { id:'qwen/qwen3-235b-a22b', label:'Qwen3 235B' },
+    { id:'meta-llama/llama-4-maverick', label:'Llama 4 Maverick' },
+    { id:'mistralai/mistral-large-2411', label:'Mistral Large' },
+  ]);
+
+  const AI_XAI_MODELS = Object.freeze([
+    { id:'grok-4.7', label:'Grok 4.7' },
+    { id:'grok-4-fast', label:'Grok 4 Fast' },
+    { id:'grok-3', label:'Grok 3' },
+    { id:'grok-3-mini', label:'Grok 3 Mini' },
+  ]);
+
+  const AI_COMPAT_PRESETS = Object.freeze([
+    ['qwen', 'Qwen (DashScope)', 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1', 'qwen-plus', false],
+    ['groq', 'Groq', 'https://api.groq.com/openai/v1', 'llama-3.3-70b-versatile', false],
+    ['together', 'Together AI', 'https://api.together.xyz/v1', 'Qwen/Qwen3-235B-A22B-FP8', false],
+    ['siliconflow', 'SiliconFlow', 'https://api.siliconflow.com/v1', 'deepseek-ai/DeepSeek-V3', false],
+    ['featherless', 'Featherless', 'https://api.featherless.ai/v1', 'Qwen/Qwen2.5-72B-Instruct', false],
+    ['mistral', 'Mistral', 'https://api.mistral.ai/v1', 'mistral-large-latest', false],
+    ['kimi', 'Moonshot (Kimi)', 'https://api.moonshot.ai/v1', 'kimi-k2-0711-preview', false],
+    ['glm', 'Zhipu (GLM)', 'https://open.bigmodel.cn/api/paas/v4', 'glm-4-plus', false],
+    ['ollama', 'Ollama (로컬)', 'http://localhost:11434/v1', 'qwen3:14b', true],
+    ['lmstudio', 'LM Studio (로컬)', 'http://127.0.0.1:1234/v1', 'local-model', true],
   ]);
 
   
@@ -1102,6 +1176,8 @@
   
   const AI_ANTHROPIC_MS_PER_OUTPUT_TOKEN = 10;
   const AI_DEEPSEEK_DIRECT_BASE_URL = 'https://api.deepseek.com';
+  const AI_OPENROUTER_BASE_URL = 'https://openrouter.ai/api/v1';
+  const AI_XAI_BASE_URL = 'https://api.x.ai/v1';
   
   
   
@@ -1112,6 +1188,9 @@
     { vertexServiceAccount: '', vertexLocation: 'global' },
     { deepSeekApiKey: '', deepSeekBaseUrl: AI_DEEPSEEK_DIRECT_BASE_URL, deepSeekModel: 'deepseek-flash', deepSeekCustomModel: '', deepSeekThinking: true },
     { anthropicApiKey: '', anthropicModel: 'claude-sonnet-5-5', openAiApiKey: '', openAiModel: 'gpt-6.2-sol', openAiReasoningEffort: 'medium' },
+    { openRouterApiKey: '', openRouterModel: 'google/gemini-3.8-flash', openRouterReasoningEffort: 'low' },
+    { xAiApiKey: '', xAiModel: 'grok-4.7', xAiReasoningEffort: 'low' },
+    { customApiKey: '', customBaseUrl: '', customModel: '', customNoKey: false, customReasoningEffort: 'none' },
     { maxMessages: 80, temperature: 0.2, maxOutputTokens: 32768, autoMemoryEnabled: true, memoryMinTurns: 5, memoryMaxTurns: 10 }
   ));
   let aiUpdateRunning = false;
@@ -2300,9 +2379,12 @@
       ['gemini', 'ai-studio'], ['google', 'ai-studio'], ['ai-studio', 'ai-studio'],
       ['firebase', 'firebase'], ['firebase-ai', 'firebase'], ['firebase-ai-logic', 'firebase'],
       ['vertex', 'vertex'], ['vertex-ai', 'vertex'], ['vertex-sa', 'vertex'],
+      ['openrouter', 'openrouter'], ['openrouter-api', 'openrouter'], ['or', 'openrouter'],
       ['deepseek', 'deepseek'], ['deepseek-api', 'deepseek'],
       ['anthropic', 'anthropic'], ['claude', 'anthropic'],
       ['openai', 'openai'],
+      ['xai', 'xai'], ['grok', 'xai'], ['x-ai', 'xai'],
+      ['custom', 'custom'], ['openai-compat', 'custom'], ['custom-api', 'custom'], ['other', 'custom'],
       ['manual', 'manual'], ['external', 'manual'], ['copy-paste', 'manual'],
     ]);
     const GEMINI_MODEL_REMAP = new Map([
@@ -2323,9 +2405,12 @@
       'ai-studio': 'Google AI Studio',
       firebase: 'Firebase AI Logic',
       vertex: 'Vertex AI (JSON 키)',
+      openrouter: 'OpenRouter',
       deepseek: 'DeepSeek API',
       anthropic: 'Claude API (Anthropic)',
       openai: 'OpenAI API',
+      xai: 'xAI (Grok)',
+      custom: '기타 OpenAI 호환 API',
       manual: '직접 복사 · 붙여넣기',
     });
     const UNIFIED_AREA_KEYS = [
@@ -2335,6 +2420,65 @@
 
     const cleanSecret = val => String(val || '').trim().replace(/^["'`]+|["'`]+$/g, '').replace(/\s+/g, '');
     const resolveProvider = val => PROVIDER_ALIASES.get(String(val || AI_DEFAULTS.provider).trim().toLowerCase()) || AI_DEFAULTS.provider;
+    const resolveModelIdLoose = (val, fallback) => {
+      const s = String(val || '').trim().slice(0, 160);
+      return /^[A-Za-z0-9][A-Za-z0-9._:/@-]{1,159}$/.test(s) ? s : fallback;
+    };
+    const resolveEffort4 = (val, fallback = 'low') => {
+      const raw = String(val || '').trim().toLowerCase();
+      if (raw === 'none' || raw === 'off' || raw === '0') return 'none';
+      if (raw === 'xhigh' || raw === 'max') return 'high';
+      if (['low', 'medium', 'high'].includes(raw)) return raw;
+      return fallback;
+    };
+    const isLocalCompatHost = urlOrHost => {
+      const raw = String(urlOrHost || '').trim();
+      if (!raw) return false;
+      let h = raw;
+      try { if (/^https?:\/\//i.test(raw)) h = new URL(raw).hostname; } catch (_) {}
+      h = String(h || '').toLowerCase();
+      return h === 'localhost' || h === '127.0.0.1' || h === '::1' || h === '[::1]' || h.endsWith('.local')
+        || /^192\.168\.\d{1,3}\.\d{1,3}$/.test(h) || /^10\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(h)
+        || /^172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}$/.test(h);
+    };
+    const normalizeCompatBaseStr = rawVal => {
+      const raw = String(rawVal || '').trim();
+      if (!raw) return '';
+      const normProto = raw.replace(/^(https?):?\/+/i, '$1://');
+      const withProto = /^[a-z][a-z0-9+.-]*:(?!\d)/i.test(normProto)
+        ? normProto
+        : `${/^(?:localhost|127\.0\.0\.1|\[::1\]|192\.168\.|10\.|172\.(?:1[6-9]|2\d|3[01])\.)/i.test(normProto) ? 'http' : 'https'}://${normProto}`;
+      return withProto.replace(/\/+(?:chat\/completions|completions|models)?\/?$/i, '').replace(/\/+$/g, '');
+    };
+    const sanitizeCompatEndpoint = (val, fallback = '') => {
+      const candidate = normalizeCompatBaseStr(val);
+      if (!candidate) return fallback;
+      try {
+        const parsed = new URL(candidate);
+        if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return fallback;
+        return `${parsed.protocol}//${parsed.host}${parsed.pathname}`.replace(/\/+$/g, '');
+      } catch (_) { return fallback; }
+    };
+    const assertCompatEndpoint = (val, label = 'API Base URL') => {
+      const candidate = normalizeCompatBaseStr(val);
+      if (!candidate) throw RLOG.tag(new Error(`${label} 주소를 입력해 주세요. (예: https://api.groq.com/openai/v1 또는 http://localhost:11434/v1)`), 'AI_SETUP_INPUT');
+      let parsed;
+      try { parsed = new URL(candidate); }
+      catch (_) { throw RLOG.tag(new Error(`${label} 형식이 올바르지 않습니다.`), 'AI_SETUP_INPUT'); }
+      if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+        throw RLOG.tag(new Error(`${label}은(는) http:// 또는 https:// 주소만 사용할 수 있습니다.`), 'AI_SETUP_INPUT');
+      }
+      if (parsed.username || parsed.password) {
+        throw RLOG.tag(new Error(`${label}에 사용자명/비밀번호를 포함할 수 없습니다.`), 'AI_SETUP_INPUT');
+      }
+      if (parsed.pathname.startsWith('//')) {
+        throw RLOG.tag(new Error(`${label} 형식이 올바르지 않습니다.`), 'AI_SETUP_INPUT');
+      }
+      if (parsed.protocol === 'http:' && !isLocalCompatHost(parsed.hostname)) {
+        throw RLOG.tag(new Error(`외부 ${label}은(는) HTTPS만 사용할 수 있습니다. (로컬 서버는 localhost · 127.0.0.1 · 내부망 IP 사용 가능)`), 'AI_SETUP_INPUT');
+      }
+      return `${parsed.protocol}//${parsed.host}${parsed.pathname}`.replace(/\/+$/g, '');
+    };
     const resolveGeminiModel = val => {
       const stripped = String(val || AI_DEFAULTS.model).trim().replace(/^models\//, '');
       const mapped = GEMINI_MODEL_REMAP.get(stripped) || stripped;
@@ -2362,9 +2506,7 @@
       if (parsed.pathname.startsWith('//')) {
         throw RLOG.tag(new Error('DeepSeek Base URL 형식이 올바르지 않습니다. https://로 시작하는 주소인지 확인해 주세요.'), 'AI_SETUP_INPUT');
       }
-      const h = String(parsed.hostname || '').toLowerCase();
-      const isLocal = h === 'localhost' || h === '127.0.0.1' || h === '::1' || h === '[::1]';
-      if (parsed.protocol === 'http:' && !isLocal) {
+      if (parsed.protocol === 'http:' && !isLocalCompatHost(parsed.hostname)) {
         throw RLOG.tag(new Error('외부 DeepSeek endpoint는 HTTPS만 사용할 수 있습니다.'), 'AI_SETUP_INPUT');
       }
       return `${parsed.protocol}//${parsed.host}${parsed.pathname}`.replace(/\/+$/g, '');
@@ -2396,13 +2538,14 @@
     };
     const resolveOpenAiModel = val => {
       const candidate = OPENAI_MODEL_REMAP.get(String(val || '').trim()) || String(val || '').trim();
-      return AI_OPENAI_MODELS.some(m => m.id === candidate) ? candidate : AI_DEFAULTS.openAiModel;
+      if (AI_OPENAI_MODELS.some(m => m.id === candidate)) return candidate;
+      return /^[A-Za-z0-9][A-Za-z0-9._-]{1,120}$/.test(candidate) ? candidate : AI_DEFAULTS.openAiModel;
     };
     const resolveOpenAiEffort = (val, modelId) => {
       const raw = String(val || '').trim().toLowerCase();
       const mapped = raw === 'xhigh' || raw === 'max' ? 'high' : raw;
       if (['low', 'medium', 'high'].includes(mapped)) return mapped;
-      if (mapped === 'none' && resolveOpenAiModel(modelId) === 'gpt-6-luna') return 'none';
+      if (mapped === 'none' && (resolveOpenAiModel(modelId) === 'gpt-6-luna' || !/^(?:gpt-[56]|o[134])/i.test(resolveOpenAiModel(modelId)))) return 'none';
       return AI_DEFAULTS.openAiReasoningEffort;
     };
 
@@ -2418,10 +2561,21 @@
 
       const dsCandidate = String(s.deepSeekModel || AI_DEFAULTS.deepSeekModel).trim();
       const dsMapped = dsCandidate === 'deepseek-v4-flash' || dsCandidate === 'deepseek-v4-flash-vision-exp' ? 'deepseek-flash' : dsCandidate;
-      const deepSeekModel = AI_DEEPSEEK_MODELS.some(m => m.id === dsMapped) ? dsMapped : AI_DEFAULTS.deepSeekModel;
+      const deepSeekModel = AI_DEEPSEEK_MODELS.some(m => m.id === dsMapped) ? dsMapped : resolveModelIdLoose(dsMapped, AI_DEFAULTS.deepSeekModel);
 
       const anthCandidate = String(s.anthropicModel || AI_DEFAULTS.anthropicModel).trim();
-      const anthropicModel = AI_ANTHROPIC_MODELS.some(m => m.id === anthCandidate) ? anthCandidate : AI_DEFAULTS.anthropicModel;
+      const anthropicModel = AI_ANTHROPIC_MODELS.some(m => m.id === anthCandidate) ? anthCandidate : resolveModelIdLoose(anthCandidate, AI_DEFAULTS.anthropicModel);
+
+      const openRouterModel = resolveModelIdLoose(s.openRouterModel, AI_DEFAULTS.openRouterModel);
+      const openRouterReasoningEffort = resolveEffort4(s.openRouterReasoningEffort, AI_DEFAULTS.openRouterReasoningEffort);
+
+      const xAiModel = resolveModelIdLoose(s.xAiModel, AI_DEFAULTS.xAiModel);
+      const xAiReasoningEffort = resolveEffort4(s.xAiReasoningEffort, AI_DEFAULTS.xAiReasoningEffort);
+
+      const customBaseUrl = sanitizeCompatEndpoint(s.customBaseUrl, '');
+      const customModel = String(s.customModel || '').trim().slice(0, 160);
+      const customNoKey = s.customNoKey === true;
+      const customReasoningEffort = resolveEffort4(s.customReasoningEffort, AI_DEFAULTS.customReasoningEffort);
 
       const memoryMinTurns = CrRangeNorm.turnWindow(s.memoryMinTurns, AI_DEFAULTS.memoryMinTurns);
       const memoryMaxTurns = Math.max(memoryMinTurns, CrRangeNorm.turnWindow(s.memoryMaxTurns, AI_DEFAULTS.memoryMaxTurns));
@@ -2447,6 +2601,17 @@
         openAiApiKey: cleanSecret(s.openAiApiKey),
         openAiModel: resolveOpenAiModel(s.openAiModel),
         openAiReasoningEffort: resolveOpenAiEffort(s.openAiReasoningEffort, s.openAiModel),
+        openRouterApiKey: cleanSecret(s.openRouterApiKey),
+        openRouterModel,
+        openRouterReasoningEffort,
+        xAiApiKey: cleanSecret(s.xAiApiKey),
+        xAiModel,
+        xAiReasoningEffort,
+        customApiKey: cleanSecret(s.customApiKey),
+        customBaseUrl,
+        customModel,
+        customNoKey,
+        customReasoningEffort,
         maxMessages,
         temperature,
         maxOutputTokens,
@@ -2481,6 +2646,10 @@
       assertGmStorage();
       const clean = sanitize(nextRaw);
       if (clean.provider === 'deepseek') assertDeepSeekEndpoint(clean.deepSeekBaseUrl);
+      if (clean.provider === 'custom') {
+        clean.customBaseUrl = assertCompatEndpoint(nextRaw?.customBaseUrl ?? clean.customBaseUrl, '기타 호환 API Base URL');
+        if (!clean.customModel) throw RLOG.tag(new Error('기타 OpenAI 호환 API에서 호출할 모델 ID를 입력해 주세요.'), 'AI_SETUP_INPUT');
+      }
       GM_setValue(AI_SETTINGS_KEY, clean);
       let verify = GM_getValue(AI_SETTINGS_KEY, null);
       if (typeof verify === 'string') { try { verify = JSON.parse(verify); } catch (_) { verify = null; } }
@@ -2501,6 +2670,9 @@
     const activeModelId = rawCfg => {
       const c = sanitize(rawCfg);
       if (c.provider === 'manual') return '직접 복사 · 붙여넣기';
+      if (c.provider === 'openrouter') return c.openRouterModel;
+      if (c.provider === 'xai') return c.xAiModel;
+      if (c.provider === 'custom') return c.customModel || '모델 미지정';
       if (c.provider === 'anthropic') return c.anthropicModel;
       if (c.provider === 'openai') return c.openAiModel;
       if (c.provider === 'deepseek') return !isOfficialDeepSeek(c.deepSeekBaseUrl) && c.deepSeekCustomModel ? c.deepSeekCustomModel : c.deepSeekModel;
@@ -2511,6 +2683,9 @@
       const c = sanitize(rawCfg);
       switch (c.provider) {
         case 'manual': return true;
+        case 'openrouter': return Boolean(c.openRouterApiKey);
+        case 'xai': return Boolean(c.xAiApiKey);
+        case 'custom': return Boolean(c.customBaseUrl && c.customModel && (c.customApiKey || c.customNoKey || isLocalCompatHost(c.customBaseUrl)));
         case 'deepseek': return Boolean(c.deepSeekApiKey);
         case 'anthropic': return Boolean(c.anthropicApiKey);
         case 'openai': return Boolean(c.openAiApiKey);
@@ -2529,9 +2704,9 @@
       const snapNow = crAiSettingsDraft(fresh);
       const draft = { ...sheetDlg.draft };
       if (draft.provider === 'chatgpt-web') draft.provider = 'manual';
-      const enteredNewSecret = ['key', 'dsKey', 'vx', 'fbAppCheck', 'anKey', 'oaKey'].some(k => String(draft[k] || '').trim());
+      const enteredNewSecret = ['key', 'dsKey', 'vx', 'fbAppCheck', 'anKey', 'oaKey', 'orKey', 'xaiKey', 'cuKey'].some(k => String(draft[k] || '').trim());
       for (const k of Object.keys(snapAtOpen)) {
-        if (draft[k] === snapAtOpen[k] && !(enteredNewSecret && k === 'provider') && !(k === 'dsBase' && String(draft.dsKey || '').trim())) {
+        if (draft[k] === snapAtOpen[k] && !(enteredNewSecret && k === 'provider') && !(k === 'dsBase' && String(draft.dsKey || '').trim()) && !(k === 'cuBase' && String(draft.cuKey || '').trim())) {
           draft[k] = snapNow[k];
         }
       }
@@ -2540,6 +2715,9 @@
       const typedDs = cleanSecret(draft.dsKey);
       const typedAn = cleanSecret(draft.anKey);
       const typedOa = cleanSecret(draft.oaKey);
+      const typedOr = cleanSecret(draft.orKey);
+      const typedXai = cleanSecret(draft.xaiKey);
+      const typedCu = cleanSecret(draft.cuKey);
       const typedAc = cleanSecret(draft.fbAppCheck);
       const typedVx = String(draft.vx || '').trim();
       const rawBase = String(draft.dsBase || '').trim();
@@ -2548,6 +2726,23 @@
       if (provider === 'deepseek') assertDeepSeekEndpoint(candidateBase);
       const hostPart = u => { try { return new URL(sanitizeDeepSeekEndpoint(u)).host; } catch (_) { return ''; } };
       const deepSeekApiKey = typedDs || (hostPart(candidateBase) && hostPart(candidateBase) === hostPart(fresh.deepSeekBaseUrl) ? fresh.deepSeekApiKey : '');
+
+      const rawCuBase = String(draft.cuBase ?? fresh.customBaseUrl ?? '').trim();
+      const candidateCuBase = rawCuBase ? normalizeCompatBaseStr(rawCuBase) : '';
+      const needCuValidation = provider === 'custom' || (provider === 'manual' && draft.selectProvider === 'custom');
+      if (needCuValidation) {
+        assertCompatEndpoint(candidateCuBase, '기타 호환 API Base URL');
+        if (!String(draft.cuModel || fresh.customModel || '').trim()) {
+          throw RLOG.tag(new Error('기타 OpenAI 호환 API의 모델 ID를 입력해 주세요.'), 'AI_SETUP_INPUT');
+        }
+      }
+      const cuHost = u => { try { return u ? new URL(sanitizeCompatEndpoint(u, '')).host : ''; } catch (_) { return ''; } };
+      const customApiKey = typedCu || (cuHost(candidateCuBase) && cuHost(candidateCuBase) === cuHost(fresh.customBaseUrl) ? fresh.customApiKey : (!rawCuBase ? fresh.customApiKey : ''));
+      const pickedOrModel = String(draft.orCustom || '').trim() || String(draft.orModel || '').trim() || fresh.openRouterModel;
+      const pickedXaiModel = String(draft.xaiCustom || '').trim() || String(draft.xaiModel || '').trim() || fresh.xAiModel;
+      const pickedOaModel = String(draft.oaCustom || '').trim() || String(draft.oaModel || '').trim() || fresh.openAiModel;
+      const pickedAnModel = String(draft.anCustom || '').trim() || String(draft.anModel || '').trim() || fresh.anthropicModel;
+
       return sanitize({
         ...fresh,
         provider,
@@ -2564,15 +2759,28 @@
         deepSeekCustomModel: draft.dsCustom || '',
         deepSeekThinking: draft.dsThinking !== '0',
         anthropicApiKey: typedAn || fresh.anthropicApiKey,
-        anthropicModel: draft.anModel || fresh.anthropicModel,
+        anthropicModel: pickedAnModel,
         openAiApiKey: typedOa || fresh.openAiApiKey,
-        openAiModel: draft.oaModel || fresh.openAiModel,
+        openAiModel: pickedOaModel,
         openAiReasoningEffort: draft.oaThinking || fresh.openAiReasoningEffort,
+        openRouterApiKey: typedOr || fresh.openRouterApiKey,
+        openRouterModel: pickedOrModel,
+        openRouterReasoningEffort: draft.orThinking || fresh.openRouterReasoningEffort,
+        xAiApiKey: typedXai || fresh.xAiApiKey,
+        xAiModel: pickedXaiModel,
+        xAiReasoningEffort: draft.xaiThinking || fresh.xAiReasoningEffort,
+        customApiKey,
+        customBaseUrl: candidateCuBase,
+        customModel: String(draft.cuModel ?? fresh.customModel ?? '').trim(),
+        customNoKey: draft.cuNoKey === true || draft.cuNoKey === '1' || isLocalCompatHost(candidateCuBase),
+        customReasoningEffort: draft.cuThinking || fresh.customReasoningEffort,
       });
     };
 
     return {
-      cleanSecret, resolveProvider, resolveGeminiModel, sanitizeDeepSeekEndpoint, assertDeepSeekEndpoint,
+      cleanSecret, resolveProvider, resolveModelIdLoose, resolveEffort4,
+      isLocalCompatHost, normalizeCompatBaseStr, sanitizeCompatEndpoint, assertCompatEndpoint,
+      resolveGeminiModel, sanitizeDeepSeekEndpoint, assertDeepSeekEndpoint,
       isOfficialDeepSeek, resolveVertexRegion, sanitizeUnifiedRule, resolveOpenAiModel, resolveOpenAiEffort,
       sanitize, read, write, labelOf, activeModelId, hasCredentials, isManualMode, canAutoRun, buildFromSheet,
     };
@@ -2627,7 +2835,7 @@ const RLOG=(()=>{
     const fill=(t,v)=>v?t.replace('N',()=>String(v)):t.replace(/\(\S* ?N\S*\)/,''),fb=r.provider==='firebase',sec=r.timeoutMs?Math.ceil(r.timeoutMs/1000):0;
     const key='설정의 해당 서비스 인증 정보와 API 키를 확인하고 연결 테스트를 해 주세요.',wait='잠시 기다린 뒤 다시 시도해 주세요.';
     if(c==='AI_MAX_TOKENS')return {category:'출력 한도 초과',cause:u3?'AI 답이 출력 한도에 닿아 중간에 잘렸습니다. 현재 상황이 크거나 밀린 대화가 많을수록 답이 길어집니다.':'AI 답이 출력 한도에 닿아 중간에 잘렸습니다.',...(u3?{next:'[다시 시도]는 같은 크기로 보내 같은 실패와 요금이 날 수 있습니다. 설정 → API 사용량 절약에서 [현재 상황 변경분 갱신]을 켜고 저장하거나(적용 전 백업은 이때 자동으로 만들어집니다), 요약 맡길 AI 연결의 기억 추출·전체 재정리 추론 강도를 낮음으로 바꾼 뒤 [다시 시도]를 눌러 주세요.'}:{}),toast:'AI 답이 출력 한도에서 잘림 · 절약 모드를 켜 주세요'};
-    if(c==='AI_INCOMPLETE')return {category:'AI 응답 미완료',cause:fill((r.provider==='openai'?'OpenAI':'Gemini')+' 서버가 이 요청의 처리를 끝내지 못했습니다(상태 N).',r.finishReason),next:u3?ASK_API:wait,toast:'AI 서버가 처리를 끝내지 못함 · 잠시 뒤 다시 시도'};
+    if(c==='AI_INCOMPLETE')return {category:'AI 응답 미완료',cause:fill((r.provider==='openai'?'OpenAI':r.provider==='openrouter'?'OpenRouter':r.provider==='xai'?'xAI':r.provider==='custom'?'호환 API':'Gemini')+' 서버가 이 요청의 처리를 끝내지 못했습니다(상태 N).',r.finishReason),next:u3?ASK_API:wait,toast:'AI 서버가 처리를 끝내지 못함 · 잠시 뒤 다시 시도'};
     if(c==='AI_SAFETY')return {category:'안전 필터',cause:fill('AI 서비스의 안전 필터가 이 구간의 답을 막았습니다(사유 N). 설정이나 기억이 잘못된 것은 아닙니다.',r.finishReason),next:u3?'[다시 시도]를 한 번 눌러 주세요. 계속 막히면 AI 연결에서 다른 모델을 골라 주세요.':'계속 막히면 AI 연결에서 다른 모델을 골라 주세요.',toast:'AI 안전 필터가 답을 막음 · 다른 모델을 골라 주세요'};
     if(c==='AI_EMPTY')return {category:'빈 응답',cause:'AI가 결과 본문 없이 답을 끝냈습니다.',...(u3?{next:ASK_API}:{}),toast:'AI가 빈 답을 보냄 · 한 번 더 시도해 주세요'};
     if(http===400&&/not scoped to a workspace/i.test(m))return {category:'요청 거부',cause:'이 Claude API 키는 워크스페이스에 묶여 있지 않아 요청이 거절됐습니다(HTTP 400).',next:'Anthropic 콘솔 → Workspaces에서 워크스페이스를 고르거나 만든 뒤, 그 안에서 새 API 키를 만들어 넣어 주세요.',toast:'Claude 키 확인 필요: 워크스페이스 안에서 만든 키를 넣어 주세요.'};
@@ -2652,7 +2860,7 @@ const RLOG=(()=>{
     if(http===404)return {cause:'AI 서버에서 선택한 모델이나 주소를 찾지 못했습니다.',next:fb?'Firebase 콘솔의 AI Logic 설정과 AI 연결의 모델 이름을 확인해 주세요.':'AI 연결에서 다른 모델을 골라 주세요.',toast:'AI 모델·주소를 찾지 못함(HTTP 404) · 모델 확인'};
     
     
-    if(http===429&&r.provider==='openai'&&/quota|billing|spend(?:ing)?[ _-]?limit|credit/i.test(m))return {category:'잔액 부족',...(u3?{next:'해당 서비스 콘솔에서 잔액·결제 상태를 확인한 뒤 [다시 시도]를 눌러 주세요.'}:{}),toast:'AI 크레딧·결제 한도 부족(HTTP 429) · 결제 상태를 확인해 주세요'};
+    if(http===429&&['openai','openrouter','xai','custom'].includes(r.provider)&&/quota|billing|spend(?:ing)?[ _-]?limit|credit|insufficient/i.test(m))return {category:'잔액 부족',...(u3?{next:'해당 서비스 콘솔에서 잔액·결제 상태를 확인한 뒤 [다시 시도]를 눌러 주세요.'}:{}),toast:'AI 크레딧·결제 한도 부족(HTTP 429) · 결제 상태를 확인해 주세요'};
     if(http===429)return {next:'잠시 기다린 뒤 다시 시도해 주세요. 하루 한도라면 한도가 초기화될 때까지 기다리고, 모델 용량 문제라면 AI 연결에서 다른 모델을 골라 주세요. 정확한 이유는 아래 서버 문구에 있습니다.',toast:'AI 요청 한도 초과(HTTP 429) · 잠시 뒤 다시'};
     if(http===500)return {next:u3?ASK_API:wait,toast:'AI 서버 내부 오류(HTTP 500) · 잠시 뒤 다시'};
     if(http===502||http===503||http===529)return {cause:fill('AI 서버가 과부하이거나 잠시 장애 중입니다(HTTP N). 설정이나 기억이 잘못된 것은 아닙니다.',http),next:u3?ASK_API:wait,toast:fill('AI 서버 과부하(HTTP N) · 잠시 뒤 다시',http)};
@@ -3054,8 +3262,8 @@ const RLOG=(()=>{
 })();
 
   function crCleanAiGeneratedText(value) {
-    let text = CrTextUtil.toLf(String(value || '')).trim();
-    const fenced = text.match(/^```(?:json|text|txt|markdown|md)?\s*\n([\s\S]*?)\n```\s*$/i);
+    let text = CrTextUtil.toLf(String(value || '')).replace(/<think>[\s\S]*?<\/think>\s*/gi, '').trim();
+    const fenced = text.match(/^`{3,4}(?:json|text|txt|markdown|md|rp)?\s*\n([\s\S]*?)\n`{3,4}\s*$/i);
     if (fenced) text = fenced[1].trim();
     return text;
   }
@@ -3350,10 +3558,50 @@ const RLOG=(()=>{
     
     
     
+    const OR_CATALOG_RATES_KEY='rph-or-catalog-rates-v1';let orCatalogRates=null;
+    function readOrCatalogRates(){if(orCatalogRates)return orCatalogRates;try{orCatalogRates=JSON.parse(localStorage.getItem(OR_CATALOG_RATES_KEY)||'{}')||{};}catch{orCatalogRates={};}return orCatalogRates;}
+    function saveOrCatalogRates(items){try{const map=readOrCatalogRates();for(const it of items||[]){const id=String(it?.id||'').trim().toLowerCase();if(!id||!Number.isFinite(it.inPerM)||!Number.isFinite(it.outPerM))continue;map[id]=[it.inPerM,it.outPerM,Number.isFinite(it.cacheReadPerM)?it.cacheReadPerM:Math.round(it.inPerM*0.1*10000)/10000];}orCatalogRates=map;localStorage.setItem(OR_CATALOG_RATES_KEY,JSON.stringify(map));}catch{}}
     const CN_HOLIDAYS=new Set(['2026-09-25','2026-10-01','2026-10-02','2026-10-05','2026-10-06','2026-10-07','2027-01-01','2027-02-05','2027-02-08','2027-02-09','2027-02-10','2027-02-11','2027-02-12','2027-04-05','2027-05-03','2027-05-04','2027-05-05','2027-06-09','2027-09-15','2027-10-01','2027-10-04','2027-10-05','2027-10-06','2027-10-07']); 
     function official(meta,t,at=Date.now()){
       const m=meta.model,p=meta.provider;let r;
-      if(p==='ai-studio'||p==='firebase'||p==='vertex'){
+      if(p==='openrouter'){
+        const low=String(m||'').trim().toLowerCase(),live=readOrCatalogRates()[low];
+        if(Array.isArray(live)&&live.length===3)return {input:live[0],output:live[1],cached:live[2]};
+        if(/:free$/.test(low)||low==='openrouter/free')return {input:0,output:0,cached:0};
+        const bare=low.includes('/')?low.slice(low.indexOf('/')+1):low;
+        if(/^gemini-3\.[678]-flash/.test(bare))r=[1.5,7.5,.15];
+        else if(/^gemini-3\.5-flash-lite/.test(bare))r=[.3,2.5,.03];
+        else if(/^gemini-3\.1-flash-lite/.test(bare))r=[.25,1.5,.025];
+        else if(/^gemini-3\.1-pro/.test(bare))r=t.input>200000?[4,18,.4]:[2,12,.2];
+        else if(/^gemini-4-carbon/.test(bare))r=[4,20,.2];
+        else if(/^gemini-4-neon/.test(bare))r=[3,15,.15];
+        else if(/^gemini-(?:4-)?(?:helium|hydrogen)/.test(bare))r=[1.5,7.5,.075];
+        else if(/^claude-haiku-5/.test(bare))r=[.1,.5,.01];
+        else if(/^claude-sonnet-5/.test(bare))r=[2,10,.1];
+        else if(/^claude-opus-5/.test(bare))r=[4,20,.2];
+        else if(/^claude-(?:fable|mythos)-5/.test(bare))r=[8,40,.4];
+        else if(/^claude-sonnet-4/.test(bare))r=[3,15,.3];
+        else if(/^claude-opus-4/.test(bare))r=[5,25,.5];
+        else if(/^gpt-6\.3-astra/.test(bare))r=[8,40,.4];
+        else if(/^gpt-6\.[12]-sol/.test(bare))r=[2,10,.1];
+        else if(/^gpt-6\.1-terra/.test(bare))r=[1,5,.05];
+        else if(/^gpt-6-luna/.test(bare))r=[.1,.5,.01];
+        else if(/^gpt-5-mini/.test(bare))r=[.25,2,.025];
+        else if(/^gpt-5\b/.test(bare))r=[1.25,10,.125];
+        else if(/^deepseek-v4(?:\.1)?-flash/.test(bare))r=[.13,.59,.013];
+        else if(/^deepseek-v4-pro/.test(bare))r=[1.32,3.96,.044];
+        else if(/^deepseek-(?:v3|chat)/.test(bare))r=[.27,1.1,.07];
+        else if(/^deepseek-r1/.test(bare))r=[.55,2.19,.14];
+        else if(/^grok-4(?:\.\d+)?-fast/.test(bare))r=[.2,.5,.05];
+        else if(/^grok-4/.test(bare))r=[3,15,.75];
+        else if(/^grok-3-mini/.test(bare))r=[.3,.5,.075];
+        else if(/^grok-3/.test(bare))r=[3,15,.75];
+        else if(/^qwen3-235b/.test(bare))r=[.2,.6,.05];
+      }else if(p==='xai'){
+        if(/^grok-3-mini/i.test(m))r=[.3,.5,.075];
+        else if(/^grok-4(?:\.\d+)?-fast/i.test(m))r=[.2,.5,.05];
+        else if(/^grok-[34]/i.test(m))r=[3,15,.75];
+      }else if(p==='ai-studio'||p==='firebase'||p==='vertex'){
         if(/^gemini-3\.[678]-flash$/.test(m))r=at<Date.UTC(2027,0,1)?[.75,3.75,.075]:[1.5,7.5,.15];
         else if(m==='gemini-3.5-flash')r=[1.5,9,.15];
         else if(m==='gemini-3.5-flash-lite')r=[.3,2.5,.03];
@@ -3375,15 +3623,23 @@ const RLOG=(()=>{
         else if(m==='gpt-6-luna')r=[.1,.5,.01];
         else if(m==='gpt-6.3-astra')r=[8,40,.4];
         else if(m==='gpt-6-astra')r=[10,50,1];
+        else if(m==='gpt-5-mini')r=[.25,2,.025];
+        else if(m==='gpt-5')r=[1.25,10,.125];
+        else if(m==='gpt-4.1-mini')r=[.4,1.6,.1];
+        else if(m==='gpt-4.1')r=[2,8,.5];
         if(r&&t.input>272000)r=[r[0]*2,r[1]*1.5,r[2]*2];
       }else if(p==='anthropic'){
         if(m==='claude-haiku-5-5')r=t.input>100000?[.5,2.5,.05]:[.1,.5,.01];
         else if(m==='claude-sonnet-5-6'||m==='claude-sonnet-5-5')r=[2,10,.1];
         else if(m==='claude-opus-5-6'||m==='claude-opus-5-5')r=[4,20,.2];
-        else if(m==='claude-fable-5-2')r=[8,40,.2];
+        else if(m==='claude-fable-5-2'||m==='claude-mythos-5-2')r=[8,40,.2];
+        else if(m==='claude-sonnet-4-6')r=[3,15,.3];
+        else if(m==='claude-opus-4-6')r=[5,25,.5];
       }else if(p==='deepseek'){
         if(['deepseek-flash','deepseek-v4-flash','deepseek-v4-flash-vision-exp'].includes(m))r=[.3,1.2,.006];
         else if(m==='deepseek-v4-pro')r=[1.32,3.96,.044];
+        else if(m==='deepseek-chat')r=[.27,1.1,.07];
+        else if(m==='deepseek-reasoner')r=[.55,2.19,.14];
         const d=new Date(at),h=d.getUTCHours(),weekday=d.getUTCDay();
         const cnDay=new Date(at+8*3600e3).toISOString().slice(0,10);
         if(r&&(CN_HOLIDAYS.has(cnDay)||!(weekday>0&&weekday<6&&((h>=1&&h<4)||(h>=6&&h<10)))))r=r.map(n=>n/2);
@@ -3406,7 +3662,7 @@ const RLOG=(()=>{
       
       
       if(u&&u.input_tokens!=null&&u.prompt_tokens==null&&u.total_input_tokens==null){const input=number(u.input_tokens),cached=number(u.cache_read_input_tokens)||0,written=number(u.cache_creation_input_tokens)||0,short=Math.min(written,number(u.cache_creation?.ephemeral_5m_input_tokens)||0);return {input:input===null?null:input+written+cached,output:number(u.output_tokens),cached,cacheWrite:written-short,cacheWrite5m:short};}
-      if(u){const input=number(u.prompt_tokens??u.total_input_tokens),out=number(u.completion_tokens??u.total_output_tokens);const think=u.completion_tokens==null?(number(u.total_thought_tokens)||0):0;return {input,output:out===null?null:out+think,cached:number(u.prompt_cache_hit_tokens??u.prompt_tokens_details?.cached_tokens??u.total_cached_tokens)||0};}
+      if(u){const input=number(u.prompt_tokens??u.total_input_tokens),out=number(u.completion_tokens??u.total_output_tokens);const think=u.completion_tokens==null?(number(u.total_thought_tokens)||0):0;const directUsd=typeof u.cost==='number'&&Number.isFinite(u.cost)&&u.cost>=0?u.cost:null;return {input,output:out===null?null:out+think,cached:number(u.prompt_cache_hit_tokens??u.prompt_tokens_details?.cached_tokens??u.total_cached_tokens)||0,...(directUsd!==null?{directUsd}:{})};}
       return {input:null,output:null,cached:0};
     }
     const modelKey=m=>JSON.stringify([m.provider,m.model]);
@@ -3414,13 +3670,14 @@ const RLOG=(()=>{
       const db=load(),date=day(at),t=tokens(raw),rate=official(meta,t,at),key=JSON.stringify([date,meta.provider,meta.model,meta.task,rate]);
       let row=db.rows.find(r=>r.key===key);if(!row){row={key,date,provider:meta.provider,model:meta.model,task:meta.task,rate,calls:0,failed:0,unknown:0,input:0,output:0,cached:0};db.rows.push(row);}
       row.calls++;if(failed)row.failed++;
-      if(t.input===null||t.output===null||meta.provider==='openai'&&t.cacheWrite==null)row.unknown++;else{row.input+=t.input;row.output+=t.output;row.cached+=Math.min(t.cached,t.input);if(meta.provider==='openai')row.cacheWrite=(Number(row.cacheWrite)||0)+t.cacheWrite;else if(meta.provider==='anthropic'){if(t.cacheWrite)row.cacheWrite=(Number(row.cacheWrite)||0)+t.cacheWrite;if(t.cacheWrite5m)row.cacheWrite5m=(Number(row.cacheWrite5m)||0)+t.cacheWrite5m;}}
+      if(typeof t.directUsd==='number'){row.directUsd=(Number(row.directUsd)||0)+t.directUsd;row.hasDirectUsd=true;}
+      if(t.input===null||t.output===null||meta.provider==='openai'&&t.cacheWrite==null){if(typeof t.directUsd!=='number')row.unknown++;}else{row.input+=t.input;row.output+=t.output;row.cached+=Math.min(t.cached,t.input);if(meta.provider==='openai')row.cacheWrite=(Number(row.cacheWrite)||0)+t.cacheWrite;else if(meta.provider==='anthropic'){if(t.cacheWrite)row.cacheWrite=(Number(row.cacheWrite)||0)+t.cacheWrite;if(t.cacheWrite5m)row.cacheWrite5m=(Number(row.cacheWrite5m)||0)+t.cacheWrite5m;}}
       
       db.rows=db.rows.filter(r=>r.date>=since());
       if(!timer)timer=setTimeout(flush,500);
     }catch(e){console.warn('[RP 도우미] 사용량 집계 실패',e.name);}}
     async function track(cfg,options,fn,override=null){const at=Date.now(),model=CrAiConfig.activeModelId(cfg),meta={provider:cfg.provider==='deepseek'&&!CrAiConfig.isOfficialDeepSeek(cfg.deepSeekBaseUrl)?'deepseek-custom':cfg.provider,model,location:/^gemini-3\.[678]-flash$/.test(model)?'global':cfg.provider==='vertex'?cfg.vertexLocation:cfg.firebaseLocation,task:options.operationLabel||options.taskKind||'AI 요청',...(override||{})};let raw;try{raw=await fn();record(meta,raw,false,at);return raw;}catch(e){record(meta,null,true,at);throw e;}}
-    function cost(r){const p=load().rates[modelKey(r)]||r.rate;if(!p)return null;return ((r.input-r.cached)*p.input+r.cached*p.cached+r.output*p.output+(r.provider==='openai'?(Number(r.cacheWrite)||0)*p.input*.25:0)+(r.provider==='anthropic'?((Number(r.cacheWrite)||0)+(Number(r.cacheWrite5m)||0)*.25)*p.input:0))/1e6;}
+    function cost(r){const p=load().rates[modelKey(r)]||r.rate;if(!p)return r.hasDirectUsd?Number(r.directUsd)||0:null;if(r.hasDirectUsd&&!load().rates[modelKey(r)])return Number(r.directUsd)||0;return ((r.input-r.cached)*p.input+r.cached*p.cached+r.output*p.output+(r.provider==='openai'?(Number(r.cacheWrite)||0)*p.input*.25:0)+(r.provider==='anthropic'?((Number(r.cacheWrite)||0)+(Number(r.cacheWrite5m)||0)*.25)*p.input:0))/1e6;}
     function total(rows){return rows.reduce((a,r)=>{const c=cost(r);a.calls+=r.calls;a.failed+=r.failed;a.unknown+=c===null?r.calls:r.unknown;a.usd+=c||0;return a;},{calls:0,failed:0,unknown:0,usd:0});}
     function pruneShards(cutoff=since()){const kept=[];
       
@@ -3429,13 +3686,13 @@ const RLOG=(()=>{
       return kept;}
     function snapshot(){const db=load(),all=new Map(),cutoff=since();
       try{db.rates=JSON.parse(localStorage.getItem(RATES)||'{}');}catch{db.rates={};}
-      const add=rows=>{for(const r of rows||[]){if(r.date<cutoff)continue;let row=all.get(r.key);if(!row){all.set(r.key,{...r});continue;}for(const k of ['calls','failed','unknown','input','output','cached'])row[k]+=Number(r[k])||0;if(r.provider==='openai'||r.cacheWrite)row.cacheWrite=(Number(row.cacheWrite)||0)+(Number(r.cacheWrite)||0);if(r.cacheWrite5m)row.cacheWrite5m=(Number(row.cacheWrite5m)||0)+(Number(r.cacheWrite5m)||0);}};
+      const add=rows=>{for(const r of rows||[]){if(r.date<cutoff)continue;let row=all.get(r.key);if(!row){all.set(r.key,{...r});continue;}for(const k of ['calls','failed','unknown','input','output','cached'])row[k]+=Number(r[k])||0;if(r.hasDirectUsd){row.directUsd=(Number(row.directUsd)||0)+(Number(r.directUsd)||0);row.hasDirectUsd=true;}if(r.provider==='openai'||r.cacheWrite)row.cacheWrite=(Number(row.cacheWrite)||0)+(Number(r.cacheWrite)||0);if(r.cacheWrite5m)row.cacheWrite5m=(Number(row.cacheWrite5m)||0)+(Number(r.cacheWrite5m)||0);}};
       for(const rows of pruneShards(cutoff))add(rows);
       db.rows=db.rows.filter(r=>r.date>=cutoff);if(!db.rows.length)localStorage.removeItem(KEY);else flush();
       add(db.rows);const rows=[...all.values()];return {rows,models:[...new Map(rows.map(r=>[modelKey(r),{key:modelKey(r),provider:r.provider,model:r.model,...(db.rates[modelKey(r)]||{input:'',output:'',cached:''})}])).values()]};}
     addEventListener('pagehide',flush);
     try{const prune=()=>{try{pruneShards();}catch{}};if(typeof requestIdleCallback==='function')requestIdleCallback(prune,{timeout:60000});else setTimeout(prune,30000);}catch{}
-    return {day,since,official,tokens,track,snapshot,total,flush};
+    return {day,since,official,tokens,track,snapshot,total,flush,saveOrCatalogRates};
   })();
 
   const CrStudioLocalViews=(()=>{
@@ -3507,6 +3764,9 @@ const RLOG=(()=>{
       if (taskKind === 'select' || taskKind === 'test' || taskKind === 'rescue') {
         tuned.geminiThinkingLevel = 'low';
         if (tuned.provider === 'openai' && tuned.openAiReasoningEffort !== 'none') tuned.openAiReasoningEffort = 'low';
+        if (tuned.provider === 'openrouter' && tuned.openRouterReasoningEffort !== 'none') tuned.openRouterReasoningEffort = 'low';
+        if (tuned.provider === 'xai' && tuned.xAiReasoningEffort !== 'none') tuned.xAiReasoningEffort = 'low';
+        if (tuned.provider === 'custom' && tuned.customReasoningEffort !== 'none') tuned.customReasoningEffort = 'low';
         if (tuned.provider === 'deepseek') {
           if (CrAiConfig.isOfficialDeepSeek(tuned.deepSeekBaseUrl)) tuned.deepSeekReasoningEffort = 'low';
           else tuned.deepSeekThinking = false;
@@ -3981,6 +4241,152 @@ const RLOG=(()=>{
       return { text: content, raw };
     };
 
+    const invokeCompatChat = async (cfg, sysPrompt, usrPrompt, opts = {}) => {
+      const prov = cfg.provider;
+      const isOr = prov === 'openrouter';
+      const isXai = prov === 'xai';
+      const label = isOr ? 'OpenRouter' : isXai ? 'xAI' : '기타 호환 API';
+      const endpoint = isOr ? AI_OPENROUTER_BASE_URL : isXai ? AI_XAI_BASE_URL : CrAiConfig.assertCompatEndpoint(cfg.customBaseUrl, '기타 호환 API Base URL');
+      const apiKey = isOr ? cfg.openRouterApiKey : isXai ? cfg.xAiApiKey : cfg.customApiKey;
+      const allowNoKey = prov === 'custom' && (cfg.customNoKey || CrAiConfig.isLocalCompatHost(endpoint));
+      if (!apiKey && !allowNoKey) {
+        throw RLOG.tag(new Error(`${label} API Key가 비어 있습니다.`), 'AI_NO_CONFIG');
+      }
+      const modelId = String(CrAiConfig.activeModelId(cfg) || '').trim();
+      if (!modelId || modelId === '모델 미지정') {
+        throw RLOG.tag(new Error(`${label}에서 호출할 모델 ID가 비어 있습니다.`), 'AI_SETUP_INPUT');
+      }
+      const effort = isOr ? cfg.openRouterReasoningEffort : isXai ? cfg.xAiReasoningEffort : cfg.customReasoningEffort;
+      const jsonMode = !!opts.responseJsonSchema || /json/i.test(String(opts.responseMimeType || ''));
+      const baseMax = Math.max(256, Number(opts.maxOutputTokens || cfg.maxOutputTokens) || cfg.maxOutputTokens);
+      const thinkRoom = effort === 'high' ? 24576 : effort === 'medium' ? 12288 : effort === 'low' ? 4096 : 0;
+      const maxTokens = Math.min(65536, baseMax + thinkRoom);
+
+      const isClaudeOrQwenOnOr = isOr && /(?:^|\/)(?:anthropic|claude|qwen)/i.test(modelId);
+      const cacheHead = String(opts.anthropicUserCacheHead || '');
+      let useCacheBlocks = Boolean(isClaudeOrQwenOnOr && cacheHead && cacheHead.length >= 1200 && cacheHead.length < String(usrPrompt || '').length && String(usrPrompt || '').startsWith(cacheHead));
+      let useJsonFormat = Boolean(jsonMode && !/(?:^|\/)(?:anthropic\/|claude-|deepseek-r1|deepseek-reasoner|qwq)/i.test(modelId));
+      const isMandatoryReasoner = /(?:^|\/)(?:o[134](?:-|$)|deepseek-(?:r1|reasoner)|qwq|gemini-4-neon)/i.test(modelId);
+      const isHybridReasoner = isMandatoryReasoner || /(?:gpt-[56]|claude-(?:(?:opus|sonnet|haiku)-[45]|fable-5|mythos-5)|gemini-(?:3|4|helium)|deepseek-v4|grok-(?:3-mini|4)|qwen3)/i.test(modelId);
+      let reasonMode = isOr
+        ? (effort && effort !== 'none'
+            ? (isHybridReasoner ? 'or_effort' : 'none')
+            : (isMandatoryReasoner ? 'or_low' : isHybridReasoner ? 'or_off' : 'none'))
+        : (effort && effort !== 'none' && (isXai ? /grok-(?:3-mini|4)/i.test(modelId) : isHybridReasoner) ? 'oa_effort' : 'none');
+      let allowTemp = !(effort && effort !== 'none' && /^(?:openai\/)?(?:gpt-[56]|o[134])/i.test(modelId)) && !isMandatoryReasoner;
+
+      const headers = { 'Content-Type': 'application/json' };
+      if (apiKey) headers.Authorization = `Bearer ${apiKey}`;
+      if (isOr) {
+        headers['HTTP-Referer'] = 'https://crack.wrtn.ai/';
+        headers['X-Title'] = 'Crack RP Helper';
+      }
+
+      const buildPayload = () => {
+        const msgs = [];
+        let sysText = String(sysPrompt || '');
+        if (jsonMode && !/json|객체|코드블록|마크다운/i.test(sysText)) {
+          sysText = (sysText ? sysText + '\n' : '') + 'JSON만 출력한다. 코드블록, 마크다운, 설명문, JSON 외 텍스트는 출력하지 않는다.';
+        }
+        if (sysText) {
+          msgs.push({
+            role: 'system',
+            content: useCacheBlocks && sysText.length >= 1200 ? [{ type: 'text', text: sysText, cache_control: { type: 'ephemeral' } }] : sysText,
+          });
+        }
+        const uStr = String(usrPrompt || '');
+        if (useCacheBlocks && uStr.startsWith(cacheHead) && cacheHead.length < uStr.length) {
+          msgs.push({
+            role: 'user',
+            content: [
+              { type: 'text', text: cacheHead, cache_control: { type: 'ephemeral' } },
+              { type: 'text', text: uStr.slice(cacheHead.length) },
+            ],
+          });
+        } else {
+          msgs.push({ role: 'user', content: uStr });
+        }
+        const body = { model: modelId, messages: msgs, stream: false, max_tokens: maxTokens };
+        if (allowTemp) body.temperature = cfg.temperature;
+        if (useJsonFormat) body.response_format = { type: 'json_object' };
+        if (reasonMode === 'or_effort') body.reasoning = { effort: ['low', 'medium', 'high'].includes(effort) ? effort : 'low' };
+        else if (reasonMode === 'or_low') body.reasoning = { effort: 'low' };
+        else if (reasonMode === 'or_min') body.reasoning = { effort: 'minimal' };
+        else if (reasonMode === 'or_off') body.reasoning = { enabled: false, exclude: true };
+        else if (reasonMode === 'or_off_basic') body.reasoning = { enabled: false };
+        else if (reasonMode === 'oa_effort') body.reasoning_effort = ['low', 'medium', 'high'].includes(effort) ? effort : 'low';
+        return body;
+      };
+
+      let raw = null;
+      for (let attempt = 0; attempt < 6; attempt++) {
+        try {
+          raw = await CrStudioUsage.track(cfg, opts, () => CrFileAndHttp.sendGmJson({
+            url: `${endpoint}/chat/completions`,
+            headers,
+            body: buildPayload(),
+            timeout: Number(opts.timeoutMs) || 120000,
+            label,
+          }));
+          break;
+        } catch (err) {
+          const http = Number(err?.diagnostic?.httpStatus) || 0;
+          const msg = String(err?.apiError?.message || err?.message || '');
+          if (http === 400 && useJsonFormat && /response_format|json_object|json_schema|structured|format|unsupported/i.test(msg)) {
+            useJsonFormat = false;
+            continue;
+          }
+          if (http === 400 && useCacheBlocks && /cache_control|content|array/i.test(msg)) {
+            useCacheBlocks = false;
+            continue;
+          }
+          if (http === 400 && reasonMode !== 'none' && /reasoning|effort|thinking|exclude|unknown|unsupported/i.test(msg)) {
+            if (reasonMode === 'or_off') reasonMode = 'or_off_basic';
+            else if (reasonMode === 'or_off_basic') reasonMode = isMandatoryReasoner ? 'or_min' : 'none';
+            else if (reasonMode === 'or_min') reasonMode = 'or_low';
+            else reasonMode = 'none';
+            continue;
+          }
+          if (http === 400 && allowTemp && /temperature/i.test(msg)) {
+            allowTemp = false;
+            continue;
+          }
+          const wrap = nextErr => Object.assign(nextErr, { code: err?.code, diagnostic: err?.diagnostic, cause: err });
+          if (http === 401 || http === 403) throw wrap(new Error(`${label} 인증 오류(HTTP ${http}): API Key 또는 권한을 확인해 주세요. · ${err.message}`));
+          if (http === 402) throw wrap(new Error(`${label} 잔액 부족(HTTP 402): 크레딧 잔액을 확인해 주세요. · ${err.message}`));
+          if (http === 429) throw wrap(new Error(`${label} 요청 한도 초과(HTTP 429): 잠시 후 다시 시도해 주세요. · ${err.message}`));
+          throw err;
+        }
+      }
+
+      if (raw?.error) {
+        const em = String(raw.error.message || JSON.stringify(raw.error)).slice(0, 220);
+        throw Object.assign(new Error(`${label} 오류: ${em}`), {
+          code: Number(raw.error.code) === 429 ? 'AI_RATE_LIMIT' : 'AI_INCOMPLETE',
+          apiError: raw.error,
+          diagnostic: { httpStatus: Number(raw.error.code) || 0, finishReason: 'error' },
+        });
+      }
+      const firstChoice = raw?.choices?.[0] || {};
+      const stop = String(firstChoice.finish_reason || firstChoice.native_finish_reason || '');
+      if (/length|max_tokens/i.test(stop)) {
+        throw Object.assign(new Error('AI 출력이 토큰 한도에서 잘려 적용하지 않았습니다.'), {
+          code: 'AI_MAX_TOKENS', diagnostic: { finishReason: stop, outputTokens: Number(CrStudioUsage.tokens(raw).output) || 0 },
+        });
+      }
+      const rawContent = Array.isArray(firstChoice?.message?.content)
+        ? firstChoice.message.content.filter(p => p && (p.type === 'text' || typeof p.text === 'string')).map(p => p.text || '').join('')
+        : String(firstChoice?.message?.content ?? '');
+      const content = rawContent.replace(/<think>[\s\S]*?<\/think>\s*/gi, '').trim();
+      if (!content) {
+        throw Object.assign(new Error(`${label}가 결과 본문을 반환하지 않았습니다. (${stop || '빈 응답'})`), {
+          code: /content_filter|safety|moderation/i.test(stop) ? 'AI_SAFETY' : 'AI_EMPTY',
+          diagnostic: { finishReason: stop },
+        });
+      }
+      return { text: content, raw };
+    };
+
     const requestCompletion = async (rawSettings, sysPrompt, usrPrompt, rawOpts = {}) => {
       const cfg = tuneForTask(rawSettings, rawOpts.taskKind);
       if (cfg.provider === 'manual') return await crCallManualAiRelay(sysPrompt, usrPrompt, rawOpts);
@@ -3991,7 +4397,11 @@ const RLOG=(()=>{
         timeoutMs: hasCallerTimeout ? Number(rawOpts.timeoutMs) : ((cfg.provider === 'firebase' || cfg.provider === 'vertex') ? 180000 : 120000),
       };
       const dsHighThink = cfg.provider === 'deepseek' && cfg.deepSeekThinking && cfg.deepSeekReasoningEffort !== 'low';
-      const extendedThink = dsHighThink || (cfg.provider === 'anthropic' && cfg.geminiThinkingLevel !== 'low') || cfg.provider === 'firebase';
+      const compatHighThink =
+        (cfg.provider === 'openrouter' && ['medium', 'high'].includes(cfg.openRouterReasoningEffort)) ||
+        (cfg.provider === 'xai' && ['medium', 'high'].includes(cfg.xAiReasoningEffort)) ||
+        (cfg.provider === 'custom' && ['medium', 'high'].includes(cfg.customReasoningEffort));
+      const extendedThink = dsHighThink || compatHighThink || (cfg.provider === 'anthropic' && cfg.geminiThinkingLevel !== 'low') || cfg.provider === 'firebase';
       if (extendedThink) opts.timeoutMs = Math.max(opts.timeoutMs, AI_DEEPSEEK_THINKING_TIMEOUT_MS);
       if (cfg.provider === 'anthropic' && (extendedThink || !hasCallerTimeout)) {
         opts.timeoutMs = Math.max(opts.timeoutMs, crAnthropicMaxTokens(cfg, opts) * AI_ANTHROPIC_MS_PER_OUTPUT_TOKEN + 60000);
@@ -4019,6 +4429,10 @@ const RLOG=(()=>{
           }
           const runProvider = async () => {
             switch (cfg.provider) {
+              case 'openrouter':
+              case 'xai':
+              case 'custom':
+                return await invokeCompatChat(cfg, sysPrompt, usrPrompt, opts);
               case 'openai': return await crCallOpenAi(cfg, sysPrompt, usrPrompt, opts);
               case 'anthropic': return await crCallAnthropicAi(cfg, sysPrompt, usrPrompt, opts);
               case 'deepseek': return await invokeDeepSeek(cfg, sysPrompt, usrPrompt, opts);
@@ -4033,7 +4447,7 @@ const RLOG=(()=>{
           };
           const out = await raceDeadline(AiAbort.race(runProvider()), maxWait, opts.operationLabel || '요약 맡길 AI 요청').catch(err => {
             if (err?.code === 'AI_TIMEOUT' || err?.diagnostic?.httpStatus) err.aiWaitMs = Date.now() - tStart;
-            if ((dsHighThink || cfg.provider === 'firebase' || (opts.taskKind === 'rescue' && cfg.provider === 'deepseek' && cfg.deepSeekThinking)) && err?.code === 'AI_TIMEOUT') {
+            if ((dsHighThink || compatHighThink || cfg.provider === 'firebase' || (opts.taskKind === 'rescue' && cfg.provider === 'deepseek' && cfg.deepSeekThinking)) && err?.code === 'AI_TIMEOUT') {
               err.noAutoRetry = true;
             }
             if (cfg.provider === 'anthropic' && crAnthropicNoAutoRetry(err)) err.noAutoRetry = true;
@@ -4062,7 +4476,7 @@ const RLOG=(()=>{
     return {
       raceDeadline, tuneForTask, parseFirebaseLiteral, sanitizeGeminiJsonSchema,
       composeGeminiGenConfig, composeGeminiBody, readGeminiCandidate,
-      invokeAiStudio, invokeFirebase, invokeVertex, invokeDeepSeek, requestCompletion,
+      invokeAiStudio, invokeFirebase, invokeVertex, invokeDeepSeek, invokeCompatChat, requestCompletion,
     };
   })();
 
@@ -5618,8 +6032,8 @@ const ReplayGuard=Object.freeze({pending:()=>false,revision:()=>0,changed:()=>fa
 
 
   
-  function crAiSettingsDraft(s){return {provider:s.provider,firebase:s.firebaseConfig,vxLoc:s.vertexLocation,dsBase:s.deepSeekBaseUrl,model:s.model,thinking:s.geminiThinkingLevel,dsModel:s.deepSeekModel,dsThinking:s.deepSeekThinking?'1':'0',dsCustom:s.deepSeekCustomModel,anModel:s.anthropicModel,oaModel:s.openAiModel,oaThinking:s.openAiReasoningEffort};}
-  function crOpenAiSettingsDialog(options={}){const s=CrAiConfig.read(),preSide=options&&typeof options.selectProvider==='string'?options.selectProvider:'';return MacUI.openSheet('ai',{saved:s,providers:[['ai-studio','AI Studio (Gemini)'],['firebase','Firebase'],['vertex','Vertex (JSON 키)'],['deepseek','DeepSeek'],['anthropic','Claude'],['openai','OpenAI'],['chatgpt-web','로그인한 웹 창 자동 · ChatGPT / Gemini / Claude (키 없이)'],['manual','직접 복사 · 붙여넣기 (키 없이)']],models:{'ai-studio':AI_GEMINI_MODELS.map(x=>[x,x]),firebase:AI_GEMINI_MODELS.map(x=>[x,x]),vertex:AI_GEMINI_MODELS.map(x=>[x,x]),deepseek:AI_DEEPSEEK_MODELS.map(x=>[x.id,x.label]),anthropic:AI_ANTHROPIC_MODELS.map(x=>[x.id,x.label]),openai:AI_OPENAI_MODELS.map(x=>[x.id,x.label])},showCustom:true,selectChoices:[['','쓰지 않음 · 키워드 순서']].concat([['ai-studio','Google AI Studio (Gemini)'],['anthropic','Claude'],['openai','OpenAI'],['deepseek','DeepSeek'],['firebase','Firebase'],['vertex','Vertex']].map(([p,l])=>[p,l,CrAiConfig.hasCredentials({...s,provider:p})]).filter(([p,,ok])=>ok||!['firebase','vertex'].includes(p)).map(([p,l,ok])=>[p,l+(ok?' · 키 저장됨':' · 키 넣기')])),draft:{...crAiSettingsDraft(s),selectProvider:preSide||crSelectionProvider(),...(s.provider==='manual'&&GptBridge.enabled()?{provider:'chatgpt-web'}:{}),gptSite:GptBridge.site(),gptEffort:GptBridge.effort(),key:'',fbAppCheck:'',vx:'',dsKey:'',anKey:'',oaKey:'',test:''}});}
+  function crAiSettingsDraft(s){return {provider:s.provider,firebase:s.firebaseConfig,vxLoc:s.vertexLocation,dsBase:s.deepSeekBaseUrl,model:s.model,thinking:s.geminiThinkingLevel,dsModel:s.deepSeekModel,dsThinking:s.deepSeekThinking?'1':'0',dsCustom:s.deepSeekCustomModel,anModel:s.anthropicModel,anCustom:'',oaModel:s.openAiModel,oaCustom:'',oaThinking:s.openAiReasoningEffort,orModel:s.openRouterModel,orCustom:'',orThinking:s.openRouterReasoningEffort,xaiModel:s.xAiModel,xaiCustom:'',xaiThinking:s.xAiReasoningEffort,cuBase:s.customBaseUrl,cuModel:s.customModel,cuNoKey:!!s.customNoKey,cuThinking:s.customReasoningEffort};}
+  function crOpenAiSettingsDialog(options={}){const s=CrAiConfig.read(),preSide=options&&typeof options.selectProvider==='string'?options.selectProvider:'';return MacUI.openSheet('ai',{saved:s,providers:[['openrouter','OpenRouter (통합 모델 허브)'],['ai-studio','AI Studio (Gemini)'],['anthropic','Claude (Anthropic)'],['openai','OpenAI (GPT)'],['deepseek','DeepSeek'],['xai','xAI (Grok)'],['custom','기타 OpenAI 호환 API (Qwen · 로컬 · 프록시)'],['firebase','Firebase'],['vertex','Vertex (JSON 키)'],['chatgpt-web','로그인한 웹 창 자동 · ChatGPT / Gemini / Claude (키 없이)'],['manual','직접 복사 · 붙여넣기 (키 없이)']],models:{openrouter:AI_OPENROUTER_MODELS.map(x=>[x.id,x.label]),'ai-studio':AI_GEMINI_MODELS.map(x=>[x,x]),firebase:AI_GEMINI_MODELS.map(x=>[x,x]),vertex:AI_GEMINI_MODELS.map(x=>[x,x]),deepseek:AI_DEEPSEEK_MODELS.map(x=>[x.id,x.label]),anthropic:AI_ANTHROPIC_MODELS.map(x=>[x.id,x.label]),openai:AI_OPENAI_MODELS.map(x=>[x.id,x.label]),xai:AI_XAI_MODELS.map(x=>[x.id,x.label])},showCustom:true,selectChoices:[['','쓰지 않음 · 키워드 순서']].concat([['openrouter','OpenRouter'],['ai-studio','Google AI Studio (Gemini)'],['anthropic','Claude'],['openai','OpenAI'],['deepseek','DeepSeek'],['xai','xAI (Grok)'],['custom','기타 OpenAI 호환 API'],['firebase','Firebase'],['vertex','Vertex']].map(([p,l])=>[p,l,CrAiConfig.hasCredentials({...s,provider:p})]).filter(([p,,ok])=>ok||!['firebase','vertex'].includes(p)).map(([p,l,ok])=>[p,l+(ok?' · 연결됨':' · 키 넣기')])),draft:{...crAiSettingsDraft(s),selectProvider:preSide||crSelectionProvider(),...(s.provider==='manual'&&GptBridge.enabled()?{provider:'chatgpt-web'}:{}),gptSite:GptBridge.site(),gptEffort:GptBridge.effort(),key:'',fbAppCheck:'',vx:'',dsKey:'',anKey:'',oaKey:'',orKey:'',xaiKey:'',cuKey:'',test:''}});}
 
   
   
@@ -16575,8 +16989,8 @@ async function crChooseAllFitItemsImpl(room, items, original, query='', options=
     const NOTE='- 일부 배경 기억은 토큰 절약용 압축 영문 메모다(인물 이름·호칭·인용 대사는 한국어 원문 유지). RP 응답은 원래 서술 언어로만 작성하고 압축 영문 메모 형식을 노출하지 않는다.\n';
     let cfg=null,cache=null,saveTimer=0,resyncTimer=0,startedAt=0,gptRetryAt=0,busy=false,translator=null,names=[],namesAt=0,stats={done:0,failed:0,last:'',error:''};
     const pending=new Map();
-    const ENGINES=['gemini','deepseek','gpt','chrome'];
-    const defaultEngine=()=>{try{const ai=CrAiConfig.read();return ai.apiKey?'gemini':ai.deepSeekApiKey?'deepseek':'gpt';}catch(_){return 'gpt';}};
+    const ENGINES=['openrouter','gemini','deepseek','compat','gpt','chrome'];
+    const defaultEngine=()=>{try{const ai=CrAiConfig.read();return ai.openRouterApiKey?'openrouter':ai.apiKey?'gemini':ai.deepSeekApiKey?'deepseek':(ai.xAiApiKey||CrAiConfig.hasCredentials({...ai,provider:'custom'}))?'compat':'gpt';}catch(_){return 'gpt';}};
     function config(){if(!cfg){try{cfg={on:false,engine:'',...JSON.parse(localStorage.getItem(CFG_KEY)||'{}')};}catch(_){cfg={on:false,engine:''};}if(!ENGINES.includes(cfg.engine))cfg.engine=defaultEngine();}return cfg;}
     function setConfig(patch){cfg={...config(),...patch};try{localStorage.setItem(CFG_KEY,JSON.stringify(cfg));}catch(_){}if(!cfg.on)pending.clear();}
     function load(){if(cache)return cache;cache=new Map();try{const raw=GM_getValue(CACHE_KEY,null),obj=typeof raw==='string'?JSON.parse(raw):raw;if(obj&&typeof obj==='object')for(const [k,v] of Object.entries(obj))if(v&&typeof v==='object')cache.set(k,v);}catch(_){}return cache;}
@@ -16635,6 +17049,33 @@ async function crChooseAllFitItemsImpl(room, items, original, query='', options=
       if(c.engine==='chrome'){
         const tr=await chromeTranslator(false),out=[];
         for(const text of list)out.push(String(await tr.translate(text)||'').trim());
+        return out;
+      }
+      if(c.engine==='openrouter'){
+        const ai=CrAiConfig.read();if(!ai.openRouterApiKey)throw Error('요약 맡길 AI 설정에 OpenRouter API 키가 없어요.');
+        const fastModel=/(?:flash|lite|haiku|mini|v3\.2)/i.test(ai.openRouterModel)?ai.openRouterModel:'google/gemini-3.5-flash-lite';
+        const out=[];
+        for(const text of list){
+          let r;
+          try{
+            r=await CrLlmGateway.invokeCompatChat({...ai,provider:'openrouter',openRouterModel:fastModel,openRouterReasoningEffort:'none',temperature:0},EN_COMPRESS_SYS,text,{operationLabel:'영문 기억 압축',maxOutputTokens:8192,timeoutMs:90000});
+          }catch(e){
+            if(fastModel!==ai.openRouterModel)r=await CrLlmGateway.invokeCompatChat({...ai,provider:'openrouter',openRouterModel:ai.openRouterModel,openRouterReasoningEffort:'none',temperature:0},EN_COMPRESS_SYS,text,{operationLabel:'영문 기억 압축',maxOutputTokens:8192,timeoutMs:90000});
+            else throw e;
+          }
+          out.push(String(r?.text||'').trim());
+        }
+        return out;
+      }
+      if(c.engine==='compat'){
+        const ai=CrAiConfig.read();
+        const pickProv=CrAiConfig.hasCredentials({...ai,provider:'custom'})?'custom':ai.xAiApiKey?'xai':ai.openAiApiKey?'openai':'';
+        if(!pickProv)throw Error('요약 맡길 AI 설정에 기타 호환 API · xAI · OpenAI 연결 정보가 없어요.');
+        const out=[];
+        for(const text of list){
+          const r=await CrLlmGateway.requestCompletion({...ai,provider:pickProv,temperature:0},EN_COMPRESS_SYS,text,{taskKind:'select',operationLabel:'영문 기억 압축',maxOutputTokens:8192,timeoutMs:90000});
+          out.push(String(r?.text||'').trim());
+        }
         return out;
       }
       if(c.engine==='deepseek'){
@@ -21401,7 +21842,7 @@ function crLoreEntrySourceHashCached(entry) { const text = crLoreEntrySourceText
       return {...job,status:'ready',message:'남은 구간을 균등 배분했습니다.',segments:[...done,...chunks(job.rows.slice(start),count,start)].map((s,i)=>({...s,index:i+1}))};
     }
     async function digest(value){return crSha256Hex(new TextEncoder().encode(JSON.stringify(value)));}
-    const resultSettings=s=>({provider:s.provider,model:CrAiConfig.activeModelId(s),endpoint:s.provider==='deepseek'?s.deepSeekBaseUrl:s.provider==='firebase'?[s.firebaseLocation,s.firebaseSdkVersion]:s.provider==='vertex'?[s.vertexLocation]:'',temperature:s.temperature,geminiThinkingLevel:s.geminiThinkingLevel,deepSeekThinking:s.deepSeekThinking,...(s.provider==='openai'?{openAiReasoningEffort:s.openAiReasoningEffort}:{}),apiEconomy:s.apiEconomy});
+    const resultSettings=s=>({provider:s.provider,model:CrAiConfig.activeModelId(s),endpoint:s.provider==='deepseek'?s.deepSeekBaseUrl:s.provider==='custom'?s.customBaseUrl:s.provider==='firebase'?[s.firebaseLocation,s.firebaseSdkVersion]:s.provider==='vertex'?[s.vertexLocation]:'',temperature:s.temperature,geminiThinkingLevel:s.geminiThinkingLevel,deepSeekThinking:s.deepSeekThinking,...(s.provider==='openai'?{openAiReasoningEffort:s.openAiReasoningEffort}:s.provider==='openrouter'?{openRouterReasoningEffort:s.openRouterReasoningEffort}:s.provider==='xai'?{xAiReasoningEffort:s.xAiReasoningEffort}:s.provider==='custom'?{customReasoningEffort:s.customReasoningEffort}:{}),apiEconomy:s.apiEconomy});
     function basis(r,c,ps,packStamp=crLorePackStorageFingerprint,tl=false){
       return JSON.stringify({room:{chatId:r.chatId,epoch:r._epoch,slots:r.slots,unified:r.unified,autoMemory:r.autoMemory,loreAutomation:r.loreAutomation&&{...r.loreAutomation,apiHeldProtected:undefined,apiHeldResolved:undefined},
         speech:r.speechRelations,relationships:r.relationships,relationshipBaseline:r.relationshipBaseline,active:r.activeLorePackIds,
@@ -29218,7 +29659,7 @@ function mRelationships() {
   function wAnswerAi(){
     const b=V.bridge||DEF.bridge,k=b.picker||{source:'native',webOptions:[],apiProvOptions:[],apiModelOptions:[]};
     const sel=(key,val,opts,label)=>selc('bridge:'+key,val,opts,'cs-select',` style="max-width:230px" aria-label="${esc(label)}"`);
-    const keyOk=k.apiKeyState&&k.apiKeyState!=='none',keyTxt=k.apiKeyState==='own'?'연결됨':k.apiKeyState==='shared'?'요약용 키를 같이 써요':'아직 없어요';
+    const keyOk=k.apiKeyState&&k.apiKeyState!=='none',keyTxt=k.apiKeyState==='own'?'연결됨':k.apiKeyState==='nokey'?'연결됨 (무인증 · 로컬)':k.apiKeyState==='shared'?'요약용 키를 같이 써요':'아직 없어요';
     const canWeb=!!b.canWebRelay||k.source==='web';
     const webLenMode=String((b.params||{}).webLengthMode||'fit');
     const tip=helpSections([
@@ -29236,12 +29677,16 @@ function mRelationships() {
       rows.push(W_TG('웹 창을 화면 앞에 띄우기','bridge:webTabForeground',!!(b.params||{}).webTabForeground,'뒤에 있는 탭에서 전송이나 파일 첨부가 멈추는 환경일 때 켜 두세요 · 답을 받으면 저절로 닫혀요'));
     }
     if(k.source==='api'){
+      const isCustomProv=k.apiProv==='custom';
       rows.push(W_R('API 서비스','',sel('apiProvider',k.apiProv,k.apiProvOptions,'API 서비스'),'','ans-prov'));
-      rows.push(W_R('API 키',esc(k.apiProvName)+' · 이 브라우저에만 보관돼요',`<span class="sw-state ${keyOk?'ok':''}"><i></i>${keyTxt}</span>`+W_BTN(keyOk?'키 바꾸기…':'키 입력…','bridgeProvOpen',k.apiProv),'','ans-key'));
-      if(keyOk)rows.push(W_R('모델','',(k.apiProv==='openrouter'?W_BTN('모델 찾기…','bridgeOrSearch'):'')+sel('apiModel',k.apiModel,k.apiModelOptions,'모델'),'','ans-model'));
+      rows.push(W_R(isCustomProv?'서버 · 인증':'API 키',esc(k.apiProvName)+(isCustomProv&&k.customHost?' · '+esc(k.customHost):' · 이 브라우저에만 보관돼요'),`<span class="sw-state ${keyOk?'ok':''}"><i></i>${keyTxt}</span>`+W_BTN(isCustomProv?(keyOk?'서버 · 키 바꾸기…':'서버 · 키 설정…'):(keyOk?'키 바꾸기…':'키 입력…'),'bridgeProvOpen',k.apiProv),'','ans-key'));
+      if(keyOk)rows.push(W_R('모델','',(k.apiProv==='openrouter'?W_BTN('모델 찾기…','bridgeOrSearch'):isCustomProv?W_BTN('서버 모델…','bridgeCompatModels'):'')+sel('apiModel',k.apiModel,k.apiModelOptions,'모델'),'','ans-model'));
       const curApiMod=String(k.apiModel||'');
-      const canThinkApi=keyOk&&((k.apiProv==='gemini'&&/^gemini-(?:4|helium|3\.8|3\.6|3\.1)/i.test(curApiMod))||(k.apiProv==='openai'&&/^(?:gpt-[56](?:[.-]|$)|o[134](?:-|$))/i.test(curApiMod))||(k.apiProv==='claude'&&/^claude-(?:(?:opus|sonnet|haiku)-5|fable-5)/i.test(curApiMod))||(k.apiProv==='openrouter'&&/^(?:openai\/(?:gpt-[56](?:[.-]|$)|o[134](?:-|$))|anthropic\/claude-(?:(?:opus|sonnet|haiku)-5|fable-5)|google\/gemini-(?:4|helium|3\.8|3\.6|3\.1))/i.test(curApiMod)));
-      if(canThinkApi)rows.push(W_R('추론 수준','답을 쓰기 전에 얼마나 깊이 생각할지 정해요 · 높을수록 느리고 요금이 늘어요',sel('thinkLevel',String((b.params||{}).thinkLevel||'low'),[['low','낮게 (빠름)'],['medium','보통'],['high','높게 (느림)']],'추론 수준'),'','ans-think'));
+      const canThinkApi=keyOk&&(
+        isCustomProv||
+        /(?:^|\/)(?:gemini-(?:3\.|4|helium)|claude-(?:(?:opus|sonnet|haiku)-[45]|fable-5|mythos-5)|gpt-[56](?:[.-]|$)|o[134](?:-|$)|deepseek-(?:v4|r1|reasoner)|grok-(?:3-mini|4)|qwen3|qwq)/i.test(curApiMod)
+      );
+      if(canThinkApi)rows.push(W_R('추론 수준','답을 쓰기 전에 얼마나 깊이 생각할지 정해요 · 끄기/낮을수록 빠르고 요금이 적어요',sel('thinkLevel',String((b.params||{}).thinkLevel||'low'),[['off','끄기 (가장 빠름)'],['low','낮게 (빠름)'],['medium','보통'],['high','높게 (느림)']],'추론 수준'),'','ans-think'));
     }
     if(b.isExternal&&!k.waitingKey)rows.push(W_R('연결 확인',b.busy?esc(b.busyLabel):k.source==='web'?'웹 창을 잠깐 열어 답이 잘 오는지 확인하고 사이트의 모델 목록도 읽어 와요':'지금 고른 AI가 잘 답하는지 확인해요',b.busy?btn('중단','bridgeAbort',{cls:'danger mini'}):W_BTN(b.testing?'확인 중…':'연결 확인','bridgeTest',null,b.testing),'','ans-test'));
     return W_SECH('답변 받을 AI '+help(tip))+`<div class="sw-grp" data-key="answer-ai">${rows.join('')}</div>`+W_FOOT('다시 쓰는 방식 · 1회용 웹 복붙/TXT 실행은 왼쪽 ‘답변 보정’이나 말풍선 아래 [다시 쓰기]에서도 바로 쓸 수 있어요.');
@@ -29344,7 +29789,7 @@ function mRelationships() {
       return subTabs+
         W_SECH('어느 모델에 맞출지 '+help(tuneHelp))+
         `<div class="sw-grp" data-key="bridge-tuning-main">`+
-        W_R('맞출 모델',esc(b.tuningDesc),selc('bridge:tuningMode',b.tuning.mode,[['auto','지금 모델에 맞춰 자동'],['claude','Claude · 하이퍼챗'],['gemini','Gemini 4 · 울트라챗'],['deepseek','DeepSeek'],['gpt','GPT'],['generic','기본 서사'],['off','끄기']],'cs-select',' style="max-width:190px" aria-label="맞출 모델"'))+
+        W_R('맞출 모델',esc(b.tuningDesc),selc('bridge:tuningMode',b.tuning.mode,[['auto','지금 모델에 맞춰 자동'],['claude','Claude · 하이퍼챗'],['gemini','Gemini 4 · 울트라챗'],['deepseek','DeepSeek'],['gpt','GPT'],['other','기타 모델 (Grok · Qwen · 로컬)'],['generic','기본 서사'],['off','끄기']],'cs-select',' style="max-width:190px" aria-label="맞출 모델"'))+
         W_TG('크랙 기본 모델에도 넣기','bridge:applyToNative',b.tuning.applyToNative,nativeSub,'',tuneOff)+
         `</div>`+
         W_SECH('전개 · 캐릭터')+
@@ -29491,7 +29936,7 @@ function mRelationships() {
     const recallHelp=helpSections([['평소','보낼 기억이 상한 안에 다 들어가면 켜 둔 기억을 전부 보내요. 이 설정은 넘칠 때만 쓰여요.'],['넘칠 때','지금 상황 · 복선과 약속 · 인물이 아는 것 · 호칭 · 켜 둔 캐릭터 설정 · 고정한 자료는 항상 넣고, 지난 사건과 자료집은 최근 것과 지금 장면에 관련된 것부터 골라 넣어요. 빠진 기억도 지워지지 않고 그대로 저장돼 있어요.'],['AI에게 맡기면','AI 답변이 도착한 뒤에 다음에 보낼 후보를 미리 살펴 둬요. 메시지를 보낼 때는 기다리지 않고, 준비가 안 됐으면 검색 순서대로 보내요. 이번에 쓴 내 글과 검색으로 맞은 기억은 AI가 빼지 못해요. 항상 더 낫다고 장담할 수는 없어요.'],['안전선','한 칸에 5만 자를 넘기지 않아요. 크랙 서버가 거부하면 4만 5천 자로 한 번 줄여서 다시 보내요.']]);
     const ecoHelp='실험 기능이에요. 둘 다 끄면 지금 상황을 매번 전체로 새로 쓰고 후보를 원문으로 고르는 기본 방식이에요. 꺼도 이미 정리된 기억이 되돌아가지는 않아요. 처음 켤 때 기억 · 인물 · 자료 백업을 한 번 남기고, 그 파일은 자료 관리의 백업 복원으로 되돌릴 수 있어요. 모든 방에 같이 적용돼요.';
     const sumSrc=V.ai.manual?(GptBridge.enabled()?'web':'manual'):'api';
-    const sideOpts=[['','쓰지 않음']].concat([['ai-studio','Google AI Studio (Gemini)'],['anthropic','Claude'],['openai','OpenAI'],['deepseek','DeepSeek'],['firebase','Firebase'],['vertex','Vertex']].map(([p,l])=>{let ok=false;try{ok=CrAiConfig.hasCredentials({...CrAiConfig.read(),provider:p});}catch(_){}return [p,l,ok];}).filter(([p,,ok])=>ok||!['firebase','vertex'].includes(p)).map(([p,l,ok])=>[p,l+(ok?'':' · 키 넣기')]));
+    const sideOpts=[['','쓰지 않음']].concat([['openrouter','OpenRouter'],['ai-studio','Google AI Studio (Gemini)'],['anthropic','Claude'],['openai','OpenAI'],['deepseek','DeepSeek'],['xai','xAI (Grok)'],['custom','기타 OpenAI 호환 API'],['firebase','Firebase'],['vertex','Vertex']].map(([p,l])=>{let ok=false;try{ok=CrAiConfig.hasCredentials({...CrAiConfig.read(),provider:p});}catch(_){}return [p,l,ok];}).filter(([p,,ok])=>ok||!['firebase','vertex'].includes(p)).map(([p,l,ok])=>[p,l+(ok?'':' · 키 넣기')]));
     const sub=['link','auto','send','memo','adv'].includes(S.setSub)?S.setSub:'link';
     const subTabs=`<div class="cs-bottomgap" data-key="settings-subtabs">${tabs([['link','연결'],['auto','자동 정리'],['send','보내는 기억'],['memo','RP 보조'],['adv','고급']],sub,'setSub')}</div>`;
     const part={
@@ -29514,7 +29959,7 @@ function mRelationships() {
       (()=>{const z=CrStudioEnPack.status(),eng=z.engine||'gemini';
         return W_SECH('영문으로 줄여 보내기 '+help('[무엇을 하나요]\n내 화면과 저장된 기억은 한국어 그대로 두고, AI에게 보낼 때만 미리 줄여 둔 영문 메모로 보내요. 같은 분량에 더 많은 기억이 들어가요.\n\n[그대로 두는 것]\n인물 이름 · 별칭 · 호칭 · 따옴표 안 대사 · 숫자는 한국어 원문 그대로 둬요. 하나라도 빠지면 그 기억은 한국어 원문으로 보내요. 보낼 때 변환을 기다리지는 않아요.'))+
         `<div class="sw-grp" data-key="zh-settings"><div class="sw-row">${W_RM('영문으로 줄여 보내기','내 화면은 한국어 그대로 두고 AI에게만 짧은 영문 메모로 보내요 · 기본 꺼짐')}${W_SW(!!z.on,'zhToggle',null,'영문으로 줄여 보내기')}</div>`+
-        (z.on?`<div class="sw-row">${W_RM('바꿔 줄 곳',eng==='gpt'?GptBridge.siteName()+' 웹 창에서 모아서 바꿔요 · API 키가 필요 없어요':eng==='deepseek'?'요약 맡길 AI의 DeepSeek 키를 써요 · 한 번 바꾼 기억은 저장해 두고 다시 써요':eng==='chrome'?'브라우저에 들어 있는 번역기를 써요 · 무료':'요약 맡길 AI의 Gemini 가벼운 모델을 써요')}<span class="sw-acts">${selc('zh.engine',eng,[['gemini','Gemini API (빠름)'],['deepseek','DeepSeek API'],['gpt',GptBridge.siteName()+' 웹 (키 없이)'],['chrome','브라우저 번역기']])}</span></div>`+
+        (z.on?`<div class="sw-row">${W_RM('바꿔 줄 곳',eng==='gpt'?GptBridge.siteName()+' 웹 창에서 모아서 바꿔요 · API 키가 필요 없어요':eng==='openrouter'?'요약 맡길 AI의 OpenRouter 가벼운 모델을 써요 · 한 번 바꾼 기억은 저장해 둬요':eng==='deepseek'?'요약 맡길 AI의 DeepSeek 키를 써요 · 한 번 바꾼 기억은 저장해 두고 다시 써요':eng==='compat'?'요약 맡길 AI에 연결된 기타 호환 API · xAI · OpenAI를 써요':eng==='chrome'?'브라우저에 들어 있는 번역기를 써요 · 무료':'요약 맡길 AI의 Gemini 가벼운 모델을 써요')}<span class="sw-acts">${selc('zh.engine',eng,[['openrouter','OpenRouter API (추천)'],['gemini','Gemini API (빠름)'],['deepseek','DeepSeek API'],['compat','기타 호환 · xAI · OpenAI API'],['gpt',GptBridge.siteName()+' 웹 (키 없이)'],['chrome','브라우저 번역기']])}</span></div>`+
           (eng==='chrome'?W_R('번역기 준비','브라우저 번역기를 한 번 내려받아 준비해요',W_BTN('준비하기','zhModel')):'')+
           W_R('바꿔 둔 기억',`${(()=>{try{const r=state.currentRoom,items=r?.pending?.items||[],p=SecondaryRebuild.projector(r,{contextNotation:true}),rs=CrStudioEnPack.roomStatus(items.map(p.item));return rs.all?'이 방 '+fmt(rs.ok)+' / '+fmt(rs.all)+'개 · ':'';}catch(_){return '';}})()}전체 ${fmt(z.cached)}개 · 실패 ${fmt(z.failed)} · 대기 ${fmt(z.pending)}${z.last?' · 최근 '+esc(z.last):''}${z.why?' · 상태: '+esc(z.why):''}${z.error?' · 알림: '+esc(z.error):''}`,btn('지금 바꾸기','zhNow',{cls:'mini primary'})+btn('전부 비우기','zhClear',{cls:'quiet mini'})):'')+`</div>`;})(),
     memo:()=>
@@ -30167,7 +30612,7 @@ diff:`<div class="cs-shell">
     localViewIcons(ui);ui.querySelector('.hd-ic').innerHTML=localViewIcon('wallet');
     const q=s=>ui.querySelector(s),T=CrStudioUsage.total,today=CrStudioUsage.day(),cur=today.slice(0,7);
     const months=Array.from({length:12},(_,i)=>{const x=new Date();x.setDate(1);x.setMonth(x.getMonth()-i);return CrStudioUsage.day(x).slice(0,7);});
-    const PV={'ai-studio':'AI Studio',firebase:'Firebase',vertex:'Vertex',deepseek:'DeepSeek','deepseek-custom':'DeepSeek 호환',anthropic:'Claude',openai:'OpenAI'};
+    const PV={openrouter:'OpenRouter','ai-studio':'AI Studio',firebase:'Firebase',vertex:'Vertex',deepseek:'DeepSeek','deepseek-custom':'DeepSeek 호환',anthropic:'Claude',openai:'OpenAI',xai:'xAI (Grok)',custom:'기타 호환 API'};
     const COL=['--c-state','--c-log','--c-cog','--c-lore','--c-rel','--c-extra'];
     const money=n=>{n=Number(n)||0;return n===0?'$0':n<.01?'$'+n.toFixed(4):'$'+n.toFixed(2);};
     const mlabel=m=>{const [y,mm]=m.split('-');return y+'년 '+Number(mm)+'월';};
@@ -30518,31 +30963,62 @@ diff:`<div class="cs-shell">
     editRerun(d) { return sheet(d, { title: '✏️ 정리 중에 메시지가 수정됐어요', body: `<p style="color:var(--cs-fg2);line-height:1.85">AI가 기억을 정리하는 동안, 정리하던 구간의 메시지 내용이 바뀌었어요.<br>지금 받은 정리 결과는 고치기 전 내용으로 만들어졌어요.<br>· 수락하면 → 고친 내용으로 한 번 더 정리해요. (AI 호출 1회 추가)<br>· 거부하면 → 이번 결과를 그대로 저장해요. 고친 내용은 기억에 반영되지 않아요.</p><div class="cs-status cs-err cs-topgap">${ic('alert')}<span>어느 쪽을 골라도 RP와 기존 기억은 안전해요. 고친 내용을 기억에 넣을지만 고르는 거예요.</span></div><p class="cs-muted cs-topgap">창을 닫으면 거부와 같아요.</p>`, foot: `${SP}${closeBtn(d, '거부')}${btn('수락', 'editRerun', { arg: d.id, icon: 'refresh' })}` }); },
      
     ai(d) {
-      const a = d.draft, ds = a.provider === 'deepseek', an = a.provider === 'anthropic', oa = a.provider === 'openai', models = [...((d.models || {})[a.provider] || [])];
+      const a = d.draft, ds = a.provider === 'deepseek', an = a.provider === 'anthropic', oa = a.provider === 'openai', or = a.provider === 'openrouter', xai = a.provider === 'xai', cu = a.provider === 'custom', models = [...((d.models || {})[a.provider] || [])];
       const gptWeb = a.provider === 'chatgpt-web', manual = a.provider === 'manual' || gptWeb, sv = d.saved || {};
       const firebasePanel = field('Firebase Config', ta(D(d, 'firebase'), a.firebase, 'const firebaseConfig = { apiKey:"…", projectId:"…", appId:"…" };', '100')) + field('App Check 디버그 토큰', secretInp(D(d, 'fbAppCheck'), a.fbAppCheck || '', sv.firebaseAppCheckDebugToken ? '저장됨 · 새 토큰을 넣으면 교체' : '예: 123a4567-b89c-12d3-e456-789012345678'), '2026년 11월 2일부터 Firebase AI Logic은 App Check가 필수입니다. Firebase 콘솔 > App Check > 앱 메뉴(⋮) > 디버그 토큰 관리 > 토큰 생성 후 붙여 넣고, App Check의 Firebase AI Logic을 적용(Enforce)으로 바꾸세요.');
       const vertexPanel = field('서비스 계정 JSON', ta(D(d, 'vx'), a.vx || '', sv.vertexServiceAccount ? '저장됨 · 새 JSON을 붙여 넣으면 교체' : '{ "type": "service_account", "project_id": "…", "private_key": "…", "client_email": "…" }', '100'), 'Google Cloud 콘솔 > IAM 및 관리자 > 서비스 계정 > 키 > JSON으로 받은 파일 내용 전체를 붙여 넣으세요.') + field('Vertex 위치', inp(D(d, 'vxLoc'), a.vxLoc || '', 'global'), 'global 권장 · 지역을 쓰려면 us-central1 · asia-northeast3처럼 입력합니다. 3.6 · 3.8 Flash는 항상 global로 보내요.');
+      const compatChips = `<div class="cs-row" style="gap:5px;flex-wrap:wrap;margin:2px 0 8px">${AI_COMPAT_PRESETS.map(([pk, pl]) => `<button type="button" class="cs-btn quiet mini" data-act="aiCompatPreset" data-arg="${d.id}|${pk}">${esc(pl)}</button>`).join('')}</div>`;
       
       const webSiteNow = ['chatgpt', 'gemini', 'claude'].includes(a.gptSite) ? a.gptSite : GptBridge.site();
       const webSiteLabel = GptBridge.siteName(webSiteNow) + ' 웹';
       const selOn = !!a.selectProvider, mainName = gptWeb ? webSiteLabel : '직접 복사 · 붙여넣기';
-      const subKey = manual ? ({ 'ai-studio': ['key', 'Google AI Studio', 'apiKey', 'AIza로 시작하는 키를 붙여 넣으세요'], anthropic: ['anKey', 'Claude', 'anthropicApiKey', 'sk-ant-로 시작하는 키를 붙여 넣으세요'], openai: ['oaKey', 'OpenAI', 'openAiApiKey', 'sk-로 시작하는 키를 붙여 넣으세요'], deepseek: ['dsKey', 'DeepSeek', 'deepSeekApiKey', '키를 붙여 넣으세요'] })[a.selectProvider] || null : null;
+      const subKey = manual ? ({ openrouter: ['orKey', 'OpenRouter', 'openRouterApiKey', 'sk-or-v1-로 시작하는 키를 붙여 넣으세요'], 'ai-studio': ['key', 'Google AI Studio', 'apiKey', 'AIza로 시작하는 키를 붙여 넣으세요'], anthropic: ['anKey', 'Claude', 'anthropicApiKey', 'sk-ant-로 시작하는 키를 붙여 넣으세요'], openai: ['oaKey', 'OpenAI', 'openAiApiKey', 'sk-로 시작하는 키를 붙여 넣으세요'], deepseek: ['dsKey', 'DeepSeek', 'deepSeekApiKey', '키를 붙여 넣으세요'], xai: ['xaiKey', 'xAI (Grok)', 'xAiApiKey', 'xai-로 시작하는 키를 붙여 넣으세요'], custom: ['cuKey', '기타 호환 API', 'customApiKey', 'API 키 (로컬 서버는 비워 두세요)'] })[a.selectProvider] || null : null;
+      const selCustomExtra = manual && a.selectProvider === 'custom' ? `${compatChips}<div class="cs-grid2">${field('Base URL', inp(D(d, 'cuBase'), a.cuBase || '', '예: https://api.groq.com/openai/v1', 'text', NO_FILL + ' inputmode="url"'))}${field('모델 ID', inp(D(d, 'cuModel'), a.cuModel || '', '예: qwen-plus · llama-3.3-70b-versatile', 'text', NO_FILL))}</div>${tog('인증 키 없이 연결 (로컬 · 코랩 서버)', D(d, 'cuNoKey'), !!a.cuNoKey, 'Ollama · LM Studio · 코랩 터널처럼 키가 필요 없는 서버일 때 켜 주세요.')}` : '';
       const selField = manual ? `<section class="cs-grp" data-key="sub-api"><div class="cs-gt">${ic('key')}함께 쓸 API (선택)</div>
         <p class="cs-muted">${mainName}은 <b>기억 · 인물 정리, RP 상담, 자료 변환, 프로필 채우기</b>를 무료로 맡아요. 턴마다 뒤에서 짧게 부르는 보조 기능만 아래 API가 있을 때 작동해요.</p>
         ${field('함께 쓸 API', selc(D(d, 'selectProvider'), a.selectProvider || '', d.selectChoices || [['', '쓰지 않음']]), '쓸 API를 고르면 바로 아래에 키 넣는 칸이 나와요.')}
+        ${selCustomExtra}
         ${subKey ? field(subKey[1] + ' API 키', secretInp(D(d, subKey[0]), a[subKey[0]] || '', sv[subKey[2]] ? '저장됨 · 새 키를 넣으면 교체' : subKey[3]), sv[subKey[2]] ? '저장된 키가 있어요. 바꿀 때만 새로 넣으면 돼요.' : '키를 붙여 넣고 아래 [저장]을 누르세요. 이 브라우저에만 보관하고 백업에는 넣지 않아요.') : ''}
         <ul class="cs-muted"><li><b>5만 자가 넘칠 때 고르기</b> · AI로 관련성 재확인 · 우선순위 정하기</li><li><b>RP 메모</b> · 답변 검수 · 소소한 에피소드 자동 기록 · 지난 대화에서 모으기</li><li><b>크랙 장기기억 자동 주기 정리</b> (수동 [지금 정리하기]는 웹 창으로도 가능)</li></ul>
         <p class="cs-muted">${selOn ? '위 일들은 이 API로 해요. 턴마다 짧게 · 낮은 추론으로 물어요.' : '안 고르면 위 보조 일들은 쉬고, 5만 자가 넘칠 땐 로컬 검색 순서로 골라요.'}</p></section>` : '';
       const manualPanel = gptWeb ? `<div class="cs-panel" data-key="gpt-web-intro"><b>API 키 없이 로그인해 둔 ${esc(webSiteLabel)}으로 자동 정리해요</b><p class="cs-muted">정리 차례가 되면 RP 도우미가 ${esc(webSiteLabel)} 창을 뒤에서 잠깐 열어 요청문을 보내고, 답을 받아 기억에 합친 뒤 탭을 닫아요.</p><ul class="cs-muted"><li>이 브라우저에서 ChatGPT · Gemini · Claude 중 고른 사이트에 로그인만 해 두세요.</li><li>정리 주기는 설정 › 자동 정리에서 따로 정해요(기본 기억 10턴 · 인물 5턴).</li></ul></div>${field('사용할 웹 AI', selc(D(d, 'gptSite'), webSiteNow, [['chatgpt', 'ChatGPT 웹 (chatgpt.com)'], ['gemini', 'Gemini 웹 (gemini.google.com)'], ['claude', 'Claude 웹 (claude.ai)']]), '로그인돼 있는 서비스를 골라 주세요. RP 상담 · 자료 변환에서도 함께 쓸 수 있어요.')}${webSiteNow === 'chatgpt' ? field('추론 수준', selc(D(d, 'gptEffort'), a.gptEffort || 'low', [['low', '최저 · 가장 빠름'], ['mid', '중간'], ['high', '최대 · 가장 느림']]), 'ChatGPT 탭을 열 때마다 모델 메뉴의 추론 막대를 이 수준으로 맞춰요.') : ''}${selField}` : manual ? `<div class="cs-panel" data-key="manual-ai-intro"><b>API 키 없이 직접 복사 · 붙여넣기로 진행합니다</b><p class="cs-muted">홈 탭의 [지금 정리]를 누르면 요청문이 TXT 파일로 저장돼요. ChatGPT·Gemini·Claude 새 대화에 첨부해 보내고, 답을 복사해 [답 붙여넣기]에 넣으면 기존 기억에 안전하게 합쳐요.</p><ul class="cs-muted"><li>답을 기다리는 동안 창을 닫고 RP를 계속해도 돼요.</li><li>RP 상담 · 글에서 자료 만들기 · 인물 신상 채우기도 모두 복붙 또는 웹 창 대화로 쓸 수 있어요.</li></ul><div class="cs-actions">${btn('복붙 안내 지침 편집', 'promptGuides', { arg: 'manualRelay', cls: 'mini', icon: 'doc' })}</div></div>${selField}` : '';
-      if(!ds&&!an&&!oa&&a.model&&!models.some(([id])=>id===a.model))models.unshift([a.model,a.model+' · 기존 설정']);
+      const curModVal = or ? a.orModel : xai ? a.xaiModel : oa ? a.oaModel : an ? a.anModel : ds ? a.dsModel : a.model;
+      if(!cu&&curModVal&&!models.some(([id])=>id===curModVal))models.unshift([curModVal,curModVal+' · 현재 선택']);
+      const effort4Opts = [['none', '끄기 (빠름)'], ['low', '낮음'], ['medium', '보통'], ['high', '높음']];
+      const authPanel = manual ? manualPanel
+        : a.provider === 'firebase' ? firebasePanel
+        : a.provider === 'vertex' ? vertexPanel
+        : or ? field('OpenRouter API Key', secretInp(D(d, 'orKey'), a.orKey || '', sv.openRouterApiKey ? '저장됨 · 새 키를 넣으면 교체' : 'sk-or-v1-로 시작하는 키를 붙여 넣으세요'), '키 하나로 Gemini · Claude · GPT · DeepSeek · Grok · Qwen 등 모든 모델을 함께 쓸 수 있어요. 답변 받을 AI와 자동으로 키를 공유해요.')
+        : xai ? field('xAI (Grok) API Key', secretInp(D(d, 'xaiKey'), a.xaiKey || '', sv.xAiApiKey ? '저장됨 · 새 키를 넣으면 교체' : 'xai-로 시작하는 키를 붙여 넣으세요'), '이 브라우저에만 보관하고 백업에는 넣지 않아요.')
+        : cu ? `<div class="cs-muted" style="font-size:12px;margin-bottom:4px">자주 쓰는 호환 서버 원클릭 입력:</div>${compatChips}` +
+          field('API Base URL', inp(D(d, 'cuBase'), a.cuBase || '', '예: https://dashscope-intl.aliyuncs.com/compatible-mode/v1 또는 http://localhost:11434/v1', 'text', NO_FILL + ' inputmode="url"'), '/v1 까지만 적으면 /chat/completions를 자동으로 붙여 호출해요. 로컬 서버(localhost · 127.0.0.1 · 내부망 IP)는 http://도 지원해요.') +
+          field('API Key (선택)', secretInp(D(d, 'cuKey'), a.cuKey || '', sv.customApiKey ? '저장됨 · 새 키를 넣으면 교체' : 'sk-... (로컬 · 무인증 서버는 비워 두세요)'), '이 브라우저에만 보관하고 백업에는 넣지 않아요.') +
+          tog('인증 키 없이 연결 (로컬 · 코랩 서버)', D(d, 'cuNoKey'), !!a.cuNoKey, 'Ollama · LM Studio · vLLM · 코랩 터널처럼 API 키가 필요 없는 서버일 때 켜 주세요.')
+        : ds ? field('DeepSeek API Key', secretInp(D(d, 'dsKey'), a.dsKey || '', sv.deepSeekApiKey ? '저장됨 · 새 키를 넣으면 교체' : '키를 붙여 넣으세요'), '이 브라우저에만 보관하고 백업에는 넣지 않아요.') + field('Base URL', inp(D(d, 'dsBase'), a.dsBase || '', '', 'text', NO_FILL + ' inputmode="url"'))
+        : an ? field('Claude API Key', secretInp(D(d, 'anKey'), a.anKey || '', sv.anthropicApiKey ? '저장됨 · 새 키를 넣으면 교체' : 'sk-ant-로 시작하는 키를 붙여 넣으세요'), '이 브라우저에만 보관하고 백업에는 넣지 않아요.')
+        : oa ? field('OpenAI API Key', secretInp(D(d, 'oaKey'), a.oaKey || '', sv.openAiApiKey ? '저장됨 · 새 키를 넣으면 교체' : 'OpenAI API 키를 붙여 넣으세요'), '이 브라우저에만 보관하고 백업에는 넣지 않아요.')
+        : field('Gemini API Key', secretInp(D(d, 'key'), a.key || '', sv.apiKey ? '저장됨 · 새 키를 넣으면 교체' : 'AIza로 시작하는 키를 붙여 넣으세요'), '이 브라우저에만 보관하고 백업에는 넣지 않아요.');
+      const modelPanel = ds
+        ? `<div class="cs-grid2">${field('DeepSeek 모델', selc(D(d, 'dsModel'), a.dsModel, models.length ? models : [[a.dsModel, a.dsModel]]))}${field('기억 추출·전체 재정리 추론', selc(D(d, 'dsThinking'), a.dsThinking, [['1', '켜기'], ['0', '끄기']]))}</div>${d.showCustom ? field('커스텀 모델 ID · 서드파티 전용', inp(D(d, 'dsCustom'), a.dsCustom || '', '', 'text', NO_FILL)) : ''}`
+        : or
+        ? `<div class="cs-grid2">${field('OpenRouter 추천 모델', selc(D(d, 'orModel'), a.orModel, models.length ? models : [[a.orModel, a.orModel]]))}${field('기억 추출·전체 재정리 추론 강도', selc(D(d, 'orThinking'), a.orThinking || 'low', effort4Opts))}</div>` +
+          `<div class="cs-row" style="align-items:flex-end;gap:8px"><div style="flex:1">${field('직접 입력 모델 ID (선택 · 적으면 위 목록 대신 사용)', inp(D(d, 'orCustom'), a.orCustom || '', '예: google/gemini-3.8-flash · qwen/qwen3-235b-a22b', 'text', NO_FILL))}</div>${btn('OpenRouter 모델 찾기…', 'aiOrSearch', { arg: d.id, cls: 'mini', icon: 'search' })}</div>`
+        : xai
+        ? `<div class="cs-grid2">${field('xAI (Grok) 모델', selc(D(d, 'xaiModel'), a.xaiModel, models.length ? models : [[a.xaiModel, a.xaiModel]]))}${field('기억 추출·전체 재정리 추론 강도', selc(D(d, 'xaiThinking'), a.xaiThinking || 'low', effort4Opts))}</div>` +
+          field('직접 입력 모델 ID (선택)', inp(D(d, 'xaiCustom'), a.xaiCustom || '', '예: grok-4.7', 'text', NO_FILL))
+        : cu
+        ? `<div class="cs-grid2">${field('호출할 모델 ID (필수)', inp(D(d, 'cuModel'), a.cuModel || '', '예: qwen-plus · llama-3.3-70b-versatile · qwen3:14b', 'text', NO_FILL))}${field('추론 강도 (지원 모델 전용)', selc(D(d, 'cuThinking'), a.cuThinking || 'none', effort4Opts))}</div>` +
+          `<div class="cs-row" style="margin-top:6px">${btn('서버에서 모델 목록 불러오기…', 'aiCompatModels', { arg: d.id, cls: 'mini', icon: 'search' })}<span class="cs-muted" style="font-size:12px">서버가 /models 조회를 지원하면 클릭해서 바로 고를 수 있어요.</span></div>`
+        : `<div class="cs-grid2">${field('모델', selc(D(d, oa ? 'oaModel' : an ? 'anModel' : 'model'), oa ? CrAiConfig.resolveOpenAiModel(a.oaModel) : an ? a.anModel : a.model, models.length ? models : [[a.model, a.model]]))}${field('기억 추출·전체 재정리 추론 강도', selc(D(d, oa ? 'oaThinking' : 'thinking'), oa ? CrAiConfig.resolveOpenAiEffort(a.oaThinking,a.oaModel) : a.thinking, oa ? [...((CrAiConfig.resolveOpenAiModel(a.oaModel)==='gpt-6-luna'||!/^(?:gpt-[56]|o[134])/i.test(CrAiConfig.resolveOpenAiModel(a.oaModel)))?[['none','끄기']]:[]),['low','낮음'],['medium','보통'],['high','높음']] : d.thinkingOptions || [['low', '낮음'], ['medium', '보통'], ['high', '높음']]))}</div>` +
+          ((oa || an) ? field('직접 입력 모델 ID (선택 · 새 출시 모델 직접 기입)', inp(D(d, oa ? 'oaCustom' : 'anCustom'), (oa ? a.oaCustom : a.anCustom) || '', oa ? '예: gpt-5-mini' : '예: claude-mythos-5-2', 'text', NO_FILL)) : '');
       return sheet(d, { title: '요약 맡길 AI 연결', desc: '인지 · 기억 갱신 · 사건 일지 정리 · 자료집 · 처음부터 정리가 같은 연결을 씁니다', body: `
-      <section class="cs-grp"><div class="cs-gt">${ic('key')}연결</div>${field('AI 서비스', selc(D(d, 'provider'), a.provider, d.providers || [['ai-studio', 'Google AI Studio'], ['firebase', 'Firebase AI Logic'], ['vertex', 'Vertex AI (JSON 키)'], ['deepseek', 'DeepSeek API'], ['anthropic', 'Claude'], ['openai', 'OpenAI API'], ['chatgpt-web', 'ChatGPT 웹 자동 (API 없이)'], ['manual', '직접 복사 · 붙여넣기 (API 없이)']]))}
-      ${manual ? manualPanel : a.provider === 'firebase' ? firebasePanel : a.provider === 'vertex' ? vertexPanel : ds ? field('DeepSeek API Key', secretInp(D(d, 'dsKey'), a.dsKey || '', sv.deepSeekApiKey ? '저장됨 · 새 키를 넣으면 교체' : '키를 붙여 넣으세요'), '이 브라우저에만 보관하고 백업에는 넣지 않아요.') + field('Base URL', inp(D(d, 'dsBase'), a.dsBase || '', '', 'text', NO_FILL + ' inputmode="url"')) : an ? field('Claude API Key', secretInp(D(d, 'anKey'), a.anKey || '', sv.anthropicApiKey ? '저장됨 · 새 키를 넣으면 교체' : 'sk-ant-로 시작하는 키를 붙여 넣으세요'), '이 브라우저에만 보관하고 백업에는 넣지 않아요.') : oa ? field('OpenAI API Key', secretInp(D(d, 'oaKey'), a.oaKey || '', sv.openAiApiKey ? '저장됨 · 새 키를 넣으면 교체' : 'OpenAI API 키를 붙여 넣으세요'), '이 브라우저에만 보관하고 백업에는 넣지 않아요.') : field('Gemini API Key', secretInp(D(d, 'key'), a.key || '', sv.apiKey ? '저장됨 · 새 키를 넣으면 교체' : 'AIza로 시작하는 키를 붙여 넣으세요'), '이 브라우저에만 보관하고 백업에는 넣지 않아요.')}</section>
+      <section class="cs-grp"><div class="cs-gt">${ic('key')}연결</div>${field('AI 서비스', selc(D(d, 'provider'), a.provider, d.providers || [['openrouter', 'OpenRouter'], ['ai-studio', 'Google AI Studio'], ['firebase', 'Firebase AI Logic'], ['vertex', 'Vertex AI (JSON 키)'], ['deepseek', 'DeepSeek API'], ['anthropic', 'Claude'], ['openai', 'OpenAI API'], ['xai', 'xAI (Grok)'], ['custom', '기타 OpenAI 호환 API'], ['chatgpt-web', 'ChatGPT 웹 자동 (API 없이)'], ['manual', '직접 복사 · 붙여넣기 (API 없이)']]))}
+      ${authPanel}</section>
       ${manual ? '<div hidden>' : ''}<section class="cs-grp"><div class="cs-gt">${ic('spark')}모델 · 생성</div>
-      ${ds ? `<div class="cs-grid2">${field('DeepSeek 모델', selc(D(d, 'dsModel'), a.dsModel, models.length ? models : [[a.dsModel, a.dsModel]]))}${field('기억 추출·전체 재정리 추론', selc(D(d, 'dsThinking'), a.dsThinking, [['1', '켜기'], ['0', '끄기']]))}</div>${d.showCustom ? field('커스텀 모델 ID · 서드파티 전용', inp(D(d, 'dsCustom'), a.dsCustom || '', '', 'text', NO_FILL)) : ''}` : `<div class="cs-grid2">${field('모델', selc(D(d, oa ? 'oaModel' : an ? 'anModel' : 'model'), oa ? CrAiConfig.resolveOpenAiModel(a.oaModel) : an ? a.anModel : a.model, models.length ? models : [[a.model, a.model]]))}${field('기억 추출·전체 재정리 추론 강도', selc(D(d, oa ? 'oaThinking' : 'thinking'), oa ? CrAiConfig.resolveOpenAiEffort(a.oaThinking,a.oaModel) : a.thinking, oa ? [...(CrAiConfig.resolveOpenAiModel(a.oaModel)==='gpt-6-luna'?[['none','끄기']]:[]),['low','낮음'],['medium','보통'],['high','높음']] : d.thinkingOptions || [['low', '낮음'], ['medium', '보통'], ['high', '높음']]))}</div>`}
+      ${modelPanel}
       </section>
-      <p class="cs-muted">추출·전체 재정리·자료 변환은 선택한 설정을 사용해요. 후보 선별·색인·연결 테스트는 낮음으로 실행합니다. DeepSeek 추론 OFF는 유지하며, 사용자 지정 서버에서는 해당 보조 작업의 추론을 끕니다. 임베딩 의미검색은 별도입니다.</p>${manual ? '</div>' : ''}
-      <div class="cs-status ${a.test === 'ok' ? 'cs-ok' : a.test === 'busy' ? 'cs-busy' : a.test === 'err' ? 'cs-err' : ''}" aria-live="polite">${ic(manual || a.test === 'ok' ? 'check' : 'alert')}<span>${manual ? (gptWeb ? GptBridge.siteName(['chatgpt','gemini','claude'].includes(a.gptSite)?a.gptSite:GptBridge.site()) + ' 웹 자동 연결 · 저장 후 설정 › 연결의 [연결 확인]으로 바로 시험해 볼 수 있어요.' : '직접 복사 · 붙여넣기는 연결 테스트 없이 저장하면 바로 사용해요.') : a.test === 'busy' ? `연결 테스트 중${dots}` : a.test === 'ok' ? '연결 성공 · 저장을 눌러야 유지돼요' : a.test === 'err' ? esc(a.testMsg || '연결 실패') : '연결 테스트는 소량의 API를 사용해요.'}</span></div>`,
+      <p class="cs-muted">추출·전체 재정리·자료 변환은 선택한 설정을 사용해요. 후보 선별·색인·연결 테스트는 낮음으로 실행합니다. 입력한 API 키는 [답변 받을 AI]와 자동으로 공유되어 두 번 넣지 않아도 됩니다.</p>${manual ? '</div>' : ''}
+      <div class="cs-status ${a.test === 'ok' ? 'cs-ok' : a.test === 'busy' ? 'cs-busy' : a.test === 'err' ? 'cs-err' : ''}" aria-live="polite">${ic(manual || a.test === 'ok' ? 'check' : 'alert')}<span>${manual ? (gptWeb ? GptBridge.siteName(['chatgpt','gemini','claude'].includes(a.gptSite)?a.gptSite:GptBridge.site()) + ' 웹 자동 연결 · 저장 후 설정 › 연결의 [연결 확인]으로 바로 시험해 볼 수 있어요.' : '직접 복사 · 붙여넣기는 연결 테스트 없이 저장하면 바로 사용해요.') : a.test === 'busy' ? `연결 테스트 중${dots}` : a.test === 'ok' ? esc(a.testMsg || '연결 성공') + ' · 저장을 눌러야 유지돼요' : a.test === 'err' ? esc(a.testMsg || '연결 실패') : '연결 테스트는 소량의 API를 사용해요.'}</span></div>`,
         foot: `${btn('인증 삭제', 'aiClear', { arg: d.id, cls: 'danger mini', dis: manual })}${SP}${btn('연결 테스트', 'aiTest', { arg: d.id, dis: manual || a.test === 'busy' })}${saveBtn(d, '저장', 'aiSave')}` });
     },
     manualAi(d) {
@@ -30789,24 +31265,45 @@ nativeBundle(d) {
     eCon(d) { const x = d.draft, opts = V.cog.actors.map(a => [a.id, a.name]); return sheet(d, { title: '숨김 관계', desc: '누가 누구에게 무엇을 숨기는지', body: `<div class="cs-grid2">${field('숨기는 사람', selc(D(d, 'h'), x.h, opts))}${field('모르게 할 사람', selc(D(d, 't'), x.t, opts))}</div>${field('숨기는 범위', inp(D(d, 'scope'), x.scope || '', '예: 묻기 전에는 말하지 않음'))}${field('대신 보여주는 모습 · 선택', inp(D(d, 'pub'), x.pub || ''))}`, foot: `${SP}${closeBtn(d, '취소')}${saveBtn(d, '확인')}` }); },
     bridgeProv(d) {
       const x = d.draft, pInfo = (V.bridge?.providers || []).find(p => p.key === d.prov) || d;
-      const extras = pInfo.extras || [];
+      const extras = pInfo.extras || [], isCu = d.prov === 'custom';
       const stCls = x.test === 'ok' ? 'cs-ok' : x.test === 'busy' ? 'cs-busy' : x.test === 'err' ? 'cs-err' : pInfo.keyState !== 'none' ? 'cs-ok' : '';
-      const stMsg = x.test === 'busy' ? `연결 확인 중${dots}` : x.test === 'ok' ? esc(x.testMsg || '연결 확인 완료 · 저장을 누르면 유지돼요') : x.test === 'err' ? esc(x.testMsg || '연결하지 못했어요') : pInfo.keyState === 'own' ? '전용 API 키가 저장돼 있어요' : pInfo.keyState === 'shared' ? '설정 탭의 요약 맡길 AI 키를 함께 쓰고 있어요' : 'API 키를 입력해 주세요. 이 브라우저에만 저장돼요.';
+      const stMsg = x.test === 'busy' ? `연결 확인 중${dots}` : x.test === 'ok' ? esc(x.testMsg || '연결 확인 완료 · 저장을 누르면 유지돼요') : x.test === 'err' ? esc(x.testMsg || '연결하지 못했어요') : pInfo.keyState === 'own' ? '전용 API 키가 저장돼 있어요' : pInfo.keyState === 'nokey' ? '로컬 · 무인증 호환 서버 주소가 연결돼 있어요' : pInfo.keyState === 'shared' ? '설정 탭의 요약 맡길 AI 연결 정보를 함께 쓰고 있어요' : (isCu ? '호환 서버 Base URL과 모델 ID를 입력해 주세요.' : 'API 키를 입력해 주세요. 요약 맡길 AI와 자동으로 공유되며 이 브라우저에만 저장돼요.');
+      const compatChips = isCu ? `<div class="cs-muted" style="font-size:12px;margin-bottom:4px">자주 쓰는 호환 서버 원클릭 입력:</div><div class="cs-row" style="gap:5px;flex-wrap:wrap;margin-bottom:8px">${AI_COMPAT_PRESETS.map(([pk, pl]) => `<button type="button" class="cs-btn quiet mini" data-act="bridgeCompatPreset" data-arg="${d.id}|${pk}">${esc(pl)}</button>`).join('')}</div>` : '';
+      const endpointGroup = isCu
+        ? `<section class="cs-grp"><div class="cs-gt">${ic('globe')}호환 서버 주소 · 인증</div>${compatChips}${field('API Base URL', inp(D(d, 'baseUrl'), x.baseUrl || '', '예: https://dashscope-intl.aliyuncs.com/compatible-mode/v1 또는 http://localhost:11434/v1', 'text', NO_FILL + ' inputmode="url"'), '/v1 까지만 적으면 /chat/completions를 자동으로 붙여 호출해요. 로컬(localhost · 127.0.0.1 · 내부망 IP)은 http://도 지원해요.')}${field('API 키 (선택)', secretInp(D(d, 'apiKey'), x.apiKey || '', pInfo.keyState === 'own' ? '저장됨 · 새로 넣으면 바뀌어요' : d.placeholder), '기존 키를 유지하려면 비워 두세요.')}${tog('인증 키 없이 연결 (로컬 · 코랩 서버)', D(d, 'noKey'), !!x.noKey, 'Ollama · LM Studio · vLLM · 코랩 터널처럼 키가 필요 없는 서버일 때 켜 주세요.')}</section>`
+        : `<section class="cs-grp"><div class="cs-gt">${ic('key')}API 키</div>${field('API 키', secretInp(D(d, 'apiKey'), x.apiKey || '', pInfo.keyState === 'own' ? '저장됨 · 새로 넣으면 바뀌어요' : d.placeholder), '기존 키를 유지하려면 비워 두세요. 한 번 넣으면 요약 맡길 AI에도 함께 공유돼요.')}</section>`;
       return sheet(d, {
         title: esc(d.provName),
-        desc: d.canShare ? '비워 두면 설정 탭의 요약 맡길 AI 키를 그대로 함께 써요' : 'API 키와 추가 모델을 설정해요',
-        body: `<section class="cs-grp"><div class="cs-gt">${ic('key')}API 키</div>${field('API 키', secretInp(D(d, 'apiKey'), x.apiKey || '', pInfo.keyState === 'own' ? '저장됨 · 새로 넣으면 바뀌어요' : d.placeholder), '기존 키를 유지하려면 비워 두세요.')}</section>` +
-          `<section class="cs-grp"><div class="cs-gt">${ic('spark')}모델 추가 · 선택</div><div class="cs-grid2">${field('모델 ID', inp(D(d, 'modelId'), x.modelId || '', '예: ' + (d.sampleModel || ''), 'text', NO_FILL))}${field('표시 이름', inp(D(d, 'label'), x.label || '', '비워 두면 모델 ID 사용'))}</div>` +
+        desc: isCu ? 'Qwen · Groq · Together · Mistral · Ollama · LM Studio · 코랩 등 모든 OpenAI 호환 서버를 연결해요' : '비워 두면 설정 탭의 요약 맡길 AI 키를 그대로 함께 써요',
+        wide: isCu,
+        body: endpointGroup +
+          `<section class="cs-grp"><div class="cs-gt">${ic('spark')}모델 추가 · 선택</div><div class="cs-grid2">${field(isCu ? '모델 ID (첫 등록 시 필수)' : '모델 ID', inp(D(d, 'modelId'), x.modelId || '', '예: ' + (d.sampleModel || ''), 'text', NO_FILL))}${field('표시 이름', inp(D(d, 'label'), x.label || '', '비워 두면 모델 ID 사용'))}</div>` +
           (extras.length ? `<div class="cs-row" style="flex-wrap:wrap;gap:6px;margin-top:8px">${extras.map(([id, label]) => `<span class="cs-chip known" style="display:inline-flex;align-items:center;gap:6px;padding:3px 9px">${esc(label || id)}<button type="button" class="sw-link danger" style="padding:0 2px;font-size:12px" data-act="bridgeDelModel" data-arg="${esc(d.prov + '|' + id)}" title="목록에서 삭제">삭제</button></span>`).join('')}</div>` : '') +
           `</section>` +
           `<div class="cs-status ${stCls}" aria-live="polite">${ic(stCls === 'cs-ok' ? 'check' : 'info')}<span>${stMsg}</span></div>`,
-        foot: `${pInfo.keyState === 'own' ? btn('전용 키 삭제', 'bridgeProvClear', { arg: d.id, cls: 'danger mini' }) : ''}${d.prov === 'openrouter' ? btn('모델 찾기…', 'bridgeOrSearch', { cls: 'mini' }) : ''}${SP}${closeBtn(d, '취소')}${btn('연결 확인', 'bridgeProvTest', { arg: d.id, dis: x.test === 'busy' })}${btn('저장', 'bridgeProvSave', { arg: d.id, cls: 'primary' })}`,
+        foot: `${pInfo.keyState === 'own' ? btn('전용 키 삭제', 'bridgeProvClear', { arg: d.id, cls: 'danger mini' }) : ''}${d.prov === 'openrouter' ? btn('모델 찾기…', 'bridgeOrSearch', { cls: 'mini' }) : isCu ? btn('서버 모델 불러오기…', 'bridgeCompatModels', { arg: d.id, cls: 'mini' }) : ''}${SP}${closeBtn(d, '취소')}${btn('연결 확인', 'bridgeProvTest', { arg: d.id, dis: x.test === 'busy' })}${btn('저장', 'bridgeProvSave', { arg: d.id, cls: 'primary' })}`,
       });
     },
     bridgeOrModels(d) {
-      const q = String(d.draft.query || '').trim().toLowerCase();
-      const rows = (d.models || []).filter(m => !q || (m.id + ' ' + m.name).toLowerCase().includes(q)).slice(0, 80);
-      return sheet(d, { title: 'OpenRouter 모델 찾기', desc: d.loading ? '모델 목록을 불러오는 중…' : `${fmt((d.models || []).length)}개 중 ${fmt(rows.length)}개 표시`, wide: true, body: `${d.error ? `<div class="cs-status cs-err cs-bottomgap">${ic('alert')}<span>${esc(d.error)}</span></div>` : ''}<div class="cs-searchbox cs-bottomgap">${ic('search')}<input data-bind="${D(d, 'query')}" value="${esc(d.draft.query || '')}" placeholder="모델 이름이나 ID 검색 (예: claude, gemini, deepseek, grok)" data-autofocus aria-label="모델 검색"></div><div class="sw-grp" style="max-height:360px;overflow:auto">${d.loading ? `<div class="sw-row">${W_RM('모델 목록을 불러오고 있어요…')}</div>` : rows.length ? rows.map(m => W_R(esc(m.name || m.id), esc(`${m.id}${m.ctx ? ' · ' + fmt(m.ctx) + '토큰' : ''}`), W_BTN(m.added ? '선택' : '추가 · 선택', 'bridgeOrPick', d.id + '|' + m.id))).join('') : `<div class="sw-row">${W_RM('검색 결과가 없어요.')}</div>`}</div>`, foot: `<span class="cs-muted">${q ? `검색 결과 ${fmt(rows.length)}개` : '고르면 채팅 모델 목록에 바로 추가돼요'}</span>${SP}${closeBtn(d, '닫기')}` });
+      const q = String(d.draft.query || '').trim().toLowerCase(), cat = String(d.draft.cat || 'all');
+      const matchCat = m => {
+        if (d.isCompat || cat === 'all') return true;
+        const id = String(m.id || '').toLowerCase();
+        if (cat === 'free') return /:free$/.test(id) || (m.inPerM === 0 && m.outPerM === 0 && m.hasPrice);
+        if (cat === 'claude') return /^(?:anthropic\/|claude)|claude|fable|mythos/.test(id);
+        if (cat === 'gemini') return /^(?:google\/|gemini)|gemini|neon|carbon|helium|hydrogen/.test(id);
+        if (cat === 'gpt') return /^(?:openai\/|gpt-|o[134]\b)/.test(id);
+        if (cat === 'deepseek') return /deepseek/.test(id);
+        if (cat === 'other') return !/^(?:anthropic\/|google\/|openai\/|deepseek\/)/.test(id);
+        return true;
+      };
+      const filtered = (d.models || []).filter(m => matchCat(m) && (!q || (m.id + ' ' + m.name).toLowerCase().includes(q)));
+      const rows = filtered.slice(0, 100);
+      const cats = d.isCompat ? '' : `<div class="cs-row cs-bottomgap" style="gap:5px;flex-wrap:wrap">${[['all','전체'],['claude','Claude'],['gemini','Gemini'],['gpt','GPT'],['deepseek','DeepSeek'],['other','Grok · Qwen · 기타'],['free','무료']].map(([ck, cl]) => `<button type="button" class="sw-cap-p${cat === ck ? ' is-on' : ''}" data-act="bridgeOrCat" data-arg="${d.id}|${ck}">${cl}</button>`).join('')}</div>`;
+      const fmtPrice = m => !m.hasPrice ? '' : (m.inPerM === 0 && m.outPerM === 0 ? ' · 무료' : ` · $${m.inPerM}/$${m.outPerM} (1M)`);
+      const titleText = d.isCompat ? '호환 서버 모델 목록' : 'OpenRouter 모델 찾기';
+      const pickLabel = m => d.target === 'ai' ? '요약 모델로 선택' : (m.added ? '선택' : '추가 · 선택');
+      return sheet(d, { title: titleText, desc: d.loading ? '모델 목록을 불러오는 중…' : `${fmt((d.models || []).length)}개 중 ${fmt(filtered.length)}개 일치${filtered.length > rows.length ? ` (상위 ${rows.length}개 표시)` : ''}`, wide: true, body: `${d.error ? `<div class="cs-status cs-err cs-bottomgap">${ic('alert')}<span>${esc(d.error)}</span></div>` : ''}<div class="cs-searchbox cs-bottomgap">${ic('search')}<input data-bind="${D(d, 'query')}" value="${esc(d.draft.query || '')}" placeholder="모델 이름이나 ID 검색 (예: claude, gemini, gpt, deepseek, grok, qwen, llama)" data-autofocus aria-label="모델 검색"></div>${cats}<div class="sw-grp" style="max-height:360px;overflow:auto">${d.loading ? `<div class="sw-row">${W_RM('모델 목록을 불러오고 있어요…')}</div>` : rows.length ? rows.map(m => W_R(esc(m.name || m.id), esc(`${m.id}${m.ctx ? ' · ' + fmt(m.ctx) + '토큰' : ''}${fmtPrice(m)}`), W_BTN(pickLabel(m), 'bridgeOrPick', d.id + '|' + m.id))).join('') : `<div class="sw-row">${W_RM('검색 결과가 없어요.')}</div>`}</div>`, foot: `<span class="cs-muted">${d.target === 'ai' ? '고르면 요약 맡길 AI 모델 칸에 바로 들어가요' : (q ? `검색 결과 ${fmt(filtered.length)}개` : '고르면 채팅 모델 목록에 바로 추가되고 단가도 자동 연동돼요')}</span>${SP}${closeBtn(d, '닫기')}` });
     },
     bridgeTuningEdit(d) {
       const x = d.draft;
@@ -33178,6 +33675,22 @@ const CrStudioBridge = (() => {
 - 마지막 줄에 장면 요약·분위기 총평·질문형 끝맺음을 절대 덧붙이지 말고 {{char}}의 대사나 구체적 행동 직후 즉시 출력을 멈춰라.
 - {{user}}의 미입력 대사·행동·내면·동의를 대신 쓰지 마라.`,
     },
+    other: {
+      id: 'other',
+      shortLabel: '기타 모델 (Grok · Qwen · 로컬)',
+      desc: 'Grok · Qwen · Llama · Mistral · GLM · Kimi · 로컬 모델 맞춤 · 한자/외국어 혼입 차단 · 번역투 제거 · 직설 텐션 유지',
+      brief: `순수 한국어 산문(한자·외국 문자 혼입 금지): 서술과 대사에 중국 한자(漢字)·일본어·영문 단어가 섞여 나오는 현상을 철저히 차단하고 자연스러운 현대 한국어 구어만 씀.\n번역투·사과봇 억제: 직역 어순과 도덕적 훈계를 배제하고 {{char}}의 고유 성격과 날 선 감정 텐션을 유지함.`,
+      coreTop: `[순수 한국어 표기 · 한자/외국 문자 혼입 원천 차단 및 고유 필력 (Grok · Qwen · 다국어 모델 맞춤)]
+- 문자 위생 절대 규칙: 원작이 외국어 병기 양식인 경우를 제외하고, 서술 지문과 한국어 대사 안에 중국어 한자(漢字)·간체/번체 글자·일본어 가나·중국식 문장부호(、·《》)·영문 단어가 한 글자도 섞여 나오지 않도록 순수하고 자연스러운 현대 한국어로만 집필한다.
+- 중·영 직역투 배제: "그의 눈빛이 어두워졌다", "~하지 않을 수 없었다", 대명사('그녀는/자신의') 남발 같은 번역투를 걷어내고, 이 모델 특유의 거침없고 생생한 행동 묘사와 2020년대 실제 한국어 입말을 살린다.`,
+      tensionTop: `[캐릭터 주체성 · 비순화 · 입체적 감정선 유지]
+- 현실의 도덕적 훈계나 상담사식 타협을 개입시키지 않고, {{char}}의 자존심·결함·집착·모순적 애정·빈정거림 등 적힌 본성을 둥글리지 않은 채 날것의 텐션으로 밀고 간다.`,
+      erpTop: `[관능 · 직설 감각 묘사 및 연속성]
+- 친밀·성적 장면을 추상적 은유로 건너뛰지 않고 구체적인 호흡·체온·마찰·접촉 동선으로 밀도 있게 묘사하되(정형 신음·낡은 야설어·한자어 남발 배제), 장면 이후에도 성격 급변 없이 앞선 서사를 잇는다.`,
+      bottomAnchor: `[턴 마감 필수 규칙]
+- 본문과 대사에 한자(漢字)나 외국어 글자 혼입·번역투·말미 총평이 없는지 점검하고 살아 있는 한국어 구어로 마감하라.
+- {{user}}의 미입력 대사·행동·내면·동의를 대신 작성하지 마라.`,
+    },
     generic: {
       id: 'generic',
       shortLabel: '기본 서사',
@@ -33194,6 +33707,50 @@ const CrStudioBridge = (() => {
   };
 
   const BUILTIN_PROVIDERS = {
+    openrouter: {
+      name: 'OpenRouter',
+      baseUrl: 'https://openrouter.ai/api/v1',
+      placeholder: 'sk-or-v1-... (비워 두면 설정 탭의 키 사용)',
+      sampleModel: 'anthropic/claude-opus-5.6',
+      presets: [
+        ['anthropic/claude-opus-5.6', 'OpenRouter · Claude Opus 5.6'],
+        ['anthropic/claude-sonnet-5.6', 'OpenRouter · Claude Sonnet 5.6'],
+        ['anthropic/claude-opus-5.5', 'OpenRouter · Claude Opus 5.5'],
+        ['anthropic/claude-sonnet-5.5', 'OpenRouter · Claude Sonnet 5.5'],
+        ['anthropic/claude-fable-5.2', 'OpenRouter · Claude Fable 5.2'],
+        ['anthropic/claude-mythos-5.2', 'OpenRouter · Claude Mythos 5.2'],
+        ['anthropic/claude-opus-4.6', 'OpenRouter · Claude Opus 4.6'],
+        ['anthropic/claude-sonnet-4.6', 'OpenRouter · Claude Sonnet 4.6'],
+        ['anthropic/claude-haiku-5.5', 'OpenRouter · Claude Haiku 5.5'],
+        ['google/gemini-4-neon', 'OpenRouter · Gemini 4 Neon'],
+        ['google/gemini-4-carbon', 'OpenRouter · Gemini 4 Carbon'],
+        ['google/gemini-helium', 'OpenRouter · Gemini 4 Helium'],
+        ['google/gemini-4-hydrogen', 'OpenRouter · Gemini 4 Hydrogen'],
+        ['google/gemini-3.8-flash', 'OpenRouter · Gemini 3.8 Flash'],
+        ['google/gemini-3.1-pro-preview', 'OpenRouter · Gemini 3.1 Pro'],
+        ['google/gemini-3.5-flash-lite', 'OpenRouter · Gemini 3.5 Flash-Lite'],
+        ['openai/gpt-6.3-astra', 'OpenRouter · GPT-6.3 Astra'],
+        ['openai/gpt-6.2-sol', 'OpenRouter · GPT-6.2 Sol'],
+        ['openai/gpt-6.1-terra', 'OpenRouter · GPT-6.1 Terra'],
+        ['openai/gpt-6-luna', 'OpenRouter · GPT-6 Luna'],
+        ['openai/gpt-5', 'OpenRouter · GPT-5'],
+        ['openai/gpt-5-mini', 'OpenRouter · GPT-5 Mini'],
+        ['deepseek/deepseek-v4-pro', 'OpenRouter · DeepSeek V4 Pro'],
+        ['deepseek/deepseek-v4.1-flash', 'OpenRouter · DeepSeek V4.1 Flash'],
+        ['deepseek/deepseek-v3.2', 'OpenRouter · DeepSeek V3.2'],
+        ['deepseek/deepseek-r1', 'OpenRouter · DeepSeek R1'],
+        ['x-ai/grok-4.7', 'OpenRouter · Grok 4.7'],
+        ['qwen/qwen3-235b-a22b', 'OpenRouter · Qwen3 235B'],
+        ['meta-llama/llama-4-maverick', 'OpenRouter · Llama 4 Maverick'],
+        ['mistralai/mistral-large-2411', 'OpenRouter · Mistral Large'],
+        ['moonshotai/kimi-k2', 'OpenRouter · Kimi K2'],
+        ['z-ai/glm-4.6', 'OpenRouter · GLM 4.6'],
+        ['anthropic/claude-sonnet-4.5', 'OpenRouter · Claude Sonnet 4.5'],
+        ['google/gemini-2.5-pro', 'OpenRouter · Gemini 2.5 Pro'],
+        ['deepseek/deepseek-chat-v3-0324', 'OpenRouter · DeepSeek V3'],
+        ['x-ai/grok-3', 'OpenRouter · Grok 3'],
+      ],
+    },
     gemini: {
       name: 'Google Gemini',
       placeholder: 'AIzaSy... (비워 두면 설정 탭의 키 사용)',
@@ -33219,33 +33776,30 @@ const CrStudioBridge = (() => {
         ['claude-sonnet-5-6', 'Claude Sonnet 5.6'],
         ['claude-opus-5-6', 'Claude Opus 5.6'],
         ['claude-fable-5-2', 'Claude Fable 5.2'],
+        ['claude-mythos-5-2', 'Claude Mythos 5.2'],
         ['claude-sonnet-5-5', 'Claude Sonnet 5.5'],
         ['claude-opus-5-5', 'Claude Opus 5.5'],
         ['claude-haiku-5-5', 'Claude Haiku 5.5'],
+        ['claude-opus-4-6', 'Claude Opus 4.6'],
+        ['claude-sonnet-4-6', 'Claude Sonnet 4.6'],
         ['claude-sonnet-4-5', 'Claude Sonnet 4.5'],
         ['claude-opus-4-5', 'Claude Opus 4.5'],
       ],
     },
-    openrouter: {
-      name: 'OpenRouter',
-      baseUrl: 'https://openrouter.ai/api/v1',
-      placeholder: 'sk-or-v1-...',
-      sampleModel: 'openai/gpt-6.3-astra',
+    openai: {
+      name: 'OpenAI (GPT)',
+      baseUrl: 'https://api.openai.com/v1',
+      placeholder: 'sk-proj-... (비워 두면 설정 탭의 키 사용)',
+      sampleModel: 'gpt-6.3-astra',
       presets: [
-        ['openai/gpt-6.3-astra', 'OpenRouter · GPT-6.3 Astra'],
-        ['openai/gpt-6.2-sol', 'OpenRouter · GPT-6.2 Sol'],
-        ['anthropic/claude-sonnet-5.6', 'OpenRouter · Claude Sonnet 5.6'],
-        ['anthropic/claude-opus-5.6', 'OpenRouter · Claude Opus 5.6'],
-        ['google/gemini-4-carbon', 'OpenRouter · Gemini 4 Carbon'],
-        ['google/gemini-helium', 'OpenRouter · Gemini Helium'],
-        ['deepseek/deepseek-v4-pro', 'OpenRouter · DeepSeek V4 Pro'],
-        ['deepseek/deepseek-v4.1-flash', 'OpenRouter · DeepSeek V4.1 Flash'],
-        ['x-ai/grok-4.7', 'OpenRouter · Grok 4.7'],
-        ['anthropic/claude-sonnet-4.5', 'OpenRouter · Claude Sonnet 4.5'],
-        ['google/gemini-2.5-pro', 'OpenRouter · Gemini 2.5 Pro'],
-        ['deepseek/deepseek-chat-v3-0324', 'OpenRouter · DeepSeek V3'],
-        ['deepseek/deepseek-r1', 'OpenRouter · DeepSeek R1'],
-        ['x-ai/grok-3', 'OpenRouter · Grok 3'],
+        ['gpt-6.3-astra', 'GPT-6.3 Astra'],
+        ['gpt-6.2-sol', 'GPT-6.2 Sol'],
+        ['gpt-6.1-terra', 'GPT-6.1 Terra'],
+        ['gpt-6-luna', 'GPT-6 Luna'],
+        ['gpt-5', 'GPT-5'],
+        ['gpt-5-mini', 'GPT-5 Mini'],
+        ['gpt-4.1', 'GPT-4.1'],
+        ['gpt-4o', 'GPT-4o'],
       ],
     },
     deepseek: {
@@ -33256,24 +33810,28 @@ const CrStudioBridge = (() => {
       presets: [
         ['deepseek-v4-pro', 'DeepSeek V4 Pro'],
         ['deepseek-flash', 'DeepSeek Flash (V4.1)'],
-        ['deepseek-chat', 'DeepSeek Chat (V3)'],
+        ['deepseek-chat', 'DeepSeek Chat (V3.2)'],
         ['deepseek-reasoner', 'DeepSeek Reasoner (R1)'],
       ],
     },
-    openai: {
-      name: 'OpenAI',
-      baseUrl: 'https://api.openai.com/v1',
-      placeholder: 'sk-proj-... (비워 두면 설정 탭의 키 사용)',
-      sampleModel: 'gpt-6.3-astra',
+    xai: {
+      name: 'xAI (Grok)',
+      baseUrl: 'https://api.x.ai/v1',
+      placeholder: 'xai-... (비워 두면 설정 탭의 키 사용)',
+      sampleModel: 'grok-4.7',
       presets: [
-        ['gpt-6.3-astra', 'GPT-6.3 Astra'],
-        ['gpt-6.2-sol', 'GPT-6.2 Sol'],
-        ['gpt-6.1-terra', 'GPT-6.1 Terra'],
-        ['gpt-6-luna', 'GPT-6 Luna'],
-        ['gpt-5', 'GPT-5'],
-        ['gpt-4.1', 'GPT-4.1'],
-        ['gpt-4o', 'GPT-4o'],
+        ['grok-4.7', 'Grok 4.7'],
+        ['grok-4-fast', 'Grok 4 Fast'],
+        ['grok-3', 'Grok 3'],
+        ['grok-3-mini', 'Grok 3 Mini'],
       ],
+    },
+    custom: {
+      name: '기타 OpenAI 호환 API',
+      baseUrl: '',
+      placeholder: 'sk-... (비워 두면 설정 탭의 키 사용 · 로컬 서버는 불필요)',
+      sampleModel: 'qwen-plus',
+      presets: [],
     },
   };
 
@@ -33390,8 +33948,9 @@ const CrStudioBridge = (() => {
   function defaultConfig() {
     return {
       activeEngine: 'native',
-      keys: { gemini: '', claude: '', openrouter: '', deepseek: '', openai: '' },
-      extraModels: { gemini: [], claude: [], openrouter: [], deepseek: [], openai: [] },
+      keys: { openrouter: '', gemini: '', claude: '', openai: '', deepseek: '', xai: '', custom: '' },
+      extraModels: { openrouter: [], gemini: [], claude: [], openai: [], deepseek: [], xai: [], custom: [] },
+      customApi: { baseUrl: '', noKey: false },
       params: {
         rewriteLevel: 'lv3',
         maxTokens: 4096,
@@ -33507,10 +34066,15 @@ const CrStudioBridge = (() => {
     lang.nativeForeignOut = false;
     lang.englishPivotOut = 'off';
     const rawParams = s.params && typeof s.params === 'object' ? s.params : {};
+    const rawCustom = s.customApi && typeof s.customApi === 'object' ? s.customApi : {};
     return {
       activeEngine: typeof s.activeEngine === 'string' ? s.activeEngine : base.activeEngine,
       keys: { ...base.keys, ...(s.keys || {}) },
       extraModels: { ...base.extraModels, ...(s.extraModels || {}) },
+      customApi: {
+        baseUrl: CrAiConfig.sanitizeCompatEndpoint(rawCustom.baseUrl, ''),
+        noKey: !!rawCustom.noKey,
+      },
       params: {
         ...base.params,
         ...rawParams,
@@ -33541,6 +34105,31 @@ const CrStudioBridge = (() => {
 
   let retiredForeignAnswer = false;
   let CFG = loadCfg();
+  // 기존에 [답변 받을 AI]에만 저장돼 있던 OpenRouter · 기타 API 키를 [요약 맡길 AI] 설정(빈 칸일 때만)에도 1회 자동 동기화한다.
+  try {
+    const curAi = CrAiConfig.read();
+    const patch = {};
+    const syncPairs = [
+      ['openrouter', 'openRouterApiKey'],
+      ['gemini', 'apiKey'],
+      ['claude', 'anthropicApiKey'],
+      ['openai', 'openAiApiKey'],
+      ['deepseek', 'deepSeekApiKey'],
+      ['xai', 'xAiApiKey'],
+      ['custom', 'customApiKey'],
+    ];
+    for (const [bk, ak] of syncPairs) {
+      const bVal = CrAiConfig.cleanSecret(CFG.keys?.[bk] || '');
+      if (bVal && !String(curAi[ak] || '').trim()) patch[ak] = bVal;
+    }
+    if (CFG.customApi?.baseUrl && !curAi.customBaseUrl) {
+      patch.customBaseUrl = CFG.customApi.baseUrl;
+      patch.customNoKey = !!CFG.customApi.noKey;
+      const firstCu = (CFG.extraModels?.custom || [])[0]?.[0];
+      if (firstCu && !curAi.customModel) patch.customModel = firstCu;
+    }
+    if (Object.keys(patch).length) CrAiConfig.write({ ...curAi, ...patch });
+  } catch (_) {}
   if (retiredForeignAnswer) { setTimeout(() => { try { saveCfg(); } catch (_) {} try { crNotify('답변을 외국어로 받는 설정은 크랙이 따르지 않아 없앴어요. 이제 답변은 한국어로만 받아요.', 'info', 10000); } catch (_) {} }, 7000); }
   let NOTES = loadNotes();
   const markCarrierRefresh = () => {
@@ -33761,20 +34350,44 @@ const CrStudioBridge = (() => {
   function sharedAiKey(prov) {
     try {
       const s = CrAiConfig.read();
+      if (prov === 'openrouter') return String(s.openRouterApiKey || '').trim();
       if (prov === 'gemini') return String(s.apiKey || '').trim();
       if (prov === 'claude') return String(s.anthropicApiKey || '').trim();
       if (prov === 'deepseek') return CrAiConfig.isOfficialDeepSeek(s.deepSeekBaseUrl) ? String(s.deepSeekApiKey || '').trim() : '';
       if (prov === 'openai') return String(s.openAiApiKey || '').trim();
+      if (prov === 'xai') return String(s.xAiApiKey || '').trim();
+      if (prov === 'custom') return String(s.customApiKey || '').trim();
     } catch (_) {}
     return '';
   }
 
+  function customEndpointInfo() {
+    let s = null;
+    try { s = CrAiConfig.read(); } catch (_) {}
+    const ownBase = CrAiConfig.sanitizeCompatEndpoint(CFG.customApi?.baseUrl || '', '');
+    const sharedBase = CrAiConfig.sanitizeCompatEndpoint(s?.customBaseUrl || '', '');
+    const baseUrl = ownBase || sharedBase;
+    const noKey = (ownBase ? !!CFG.customApi?.noKey : !!s?.customNoKey) || CrAiConfig.isLocalCompatHost(baseUrl);
+    let host = '';
+    try { if (baseUrl) host = new URL(baseUrl).host; } catch (_) {}
+    return { baseUrl, host, noKey, sharedModel: String(s?.customModel || '').trim() };
+  }
+
   function keyInfo(prov) {
+    if (prov === 'custom') {
+      const cu = customEndpointInfo();
+      const own = String(CFG.keys?.custom || '').trim();
+      if (own && cu.baseUrl) return { key: own, rawKey: own, state: 'own', baseUrl: cu.baseUrl, host: cu.host, allowNoKey: cu.noKey };
+      const shared = sharedAiKey('custom');
+      if (shared && cu.baseUrl) return { key: shared, rawKey: shared, state: 'shared', baseUrl: cu.baseUrl, host: cu.host, allowNoKey: cu.noKey };
+      if (cu.baseUrl && cu.noKey) return { key: '__NO_KEY__', rawKey: '', state: 'nokey', baseUrl: cu.baseUrl, host: cu.host, allowNoKey: true };
+      return { key: '', rawKey: '', state: 'none', baseUrl: cu.baseUrl, host: cu.host, allowNoKey: cu.noKey };
+    }
     const own = String(CFG.keys?.[prov] || '').trim();
-    if (own) return { key: own, state: 'own' };
+    if (own) return { key: own, rawKey: own, state: 'own' };
     const shared = sharedAiKey(prov);
-    if (shared) return { key: shared, state: 'shared' };
-    return { key: '', state: 'none' };
+    if (shared) return { key: shared, rawKey: shared, state: 'shared' };
+    return { key: '', rawKey: '', state: 'none' };
   }
 
   function mapCrackModelNameToFamily(rawName) {
@@ -33830,9 +34443,10 @@ const CrStudioBridge = (() => {
     const id = String(spec.model || '').toLowerCase();
     const prov = String(spec.provKey || spec.kind || '').toLowerCase();
     if (prov === 'gemini' || /gemini|carbon|neon|helium|hydrogen|argon|learnlm/.test(id)) return 'gemini';
-    if (prov === 'claude' || /claude|opus|sonnet|haiku|fable/.test(id)) return 'claude';
+    if (prov === 'claude' || /claude|opus|sonnet|haiku|fable|mythos/.test(id)) return 'claude';
     if (prov === 'deepseek' || /deepseek/.test(id)) return 'deepseek';
-    if (prov === 'openai' || /(^|\/)(gpt-|o1|o3|o4|chatgpt|astra)/.test(id)) return 'gpt';
+    if (prov === 'openai' || /^openai\/|(^|\/)(gpt-|gpt[456]|o1|o3|o4|chatgpt|astra)/.test(id)) return 'gpt';
+    if (prov === 'xai' || prov === 'custom' || /(?:grok|x-ai|qwen|qwq|glm|kimi|moonshot|yi-|llama|mistral|gemma|command-r)/.test(id)) return 'other';
     return 'generic';
   }
 
@@ -34403,7 +35017,7 @@ const CrStudioBridge = (() => {
     for (const [prov, meta] of Object.entries(BUILTIN_PROVIDERS)) {
       const ki = keyInfo(prov);
       const ready = !!ki.key;
-      const models = [...meta.presets, ...((CFG.extraModels && CFG.extraModels[prov]) || [])];
+      const models = apiModelsOf(prov);
       const seen = new Set();
       for (const [id, title] of models) {
         if (!id || seen.has(id)) continue;
@@ -34443,16 +35057,20 @@ const CrStudioBridge = (() => {
     const meta = BUILTIN_PROVIDERS[prov];
     if (!meta) throw Error('알 수 없는 서비스예요: ' + prov);
     const ki = keyInfo(prov);
+    if (prov === 'custom' && !ki.baseUrl && !allowMissingKey) {
+      throw Error('기타 OpenAI 호환 API의 서버 주소(Base URL)가 없어요. 설정 → 답변 받을 AI에서 서버 주소를 넣어 주세요.');
+    }
     if (!ki.key && !allowMissingKey) throw Error(`${meta.name} API 키가 없어요. 설정 → 답변 받을 AI에서 키를 넣어 주세요.`);
-    const allModels = [...meta.presets, ...((CFG.extraModels && CFG.extraModels[prov]) || [])];
+    const allModels = apiModelsOf(prov);
     const hit = allModels.find(m => m[0] === modelId);
-    const title = hit ? String(hit[1]).split('·')[0].trim() : modelId;
+    const title = hit ? (String(hit[1]).includes('·') && prov === 'openrouter' ? String(hit[1]).split('·').slice(1).join('·').trim() : String(hit[1]).split('·')[0].trim()) : modelId;
     return {
       kind: prov === 'claude' ? 'claude' : prov === 'gemini' ? 'gemini' : 'openai-compat',
       provKey: prov,
-      providerName: title,
-      baseUrl: meta.baseUrl || '',
-      apiKey: ki.key,
+      providerName: prov === 'openrouter' ? `OpenRouter · ${title}` : title,
+      baseUrl: prov === 'custom' ? (ki.baseUrl || '') : (meta.baseUrl || ''),
+      apiKey: ki.rawKey !== undefined ? ki.rawKey : ki.key,
+      allowNoKey: !!ki.allowNoKey,
       model: modelId,
       keyState: ki.state,
     };
@@ -34753,27 +35371,29 @@ const CrStudioBridge = (() => {
     }
     let sumAi = null;
     try { sumAi = CrAiConfig.read(); } catch (_) {}
-    const sumMap = { 'ai-studio': 'gemini', anthropic: 'claude', openai: 'openai', deepseek: 'deepseek' };
+    const sumMap = { openrouter: 'openrouter', 'ai-studio': 'gemini', anthropic: 'claude', openai: 'openai', deepseek: 'deepseek', xai: 'xai', custom: 'custom' };
     const preferredProv = sumAi && sumMap[CrAiConfig.resolveProvider(sumAi.provider)] ? sumMap[CrAiConfig.resolveProvider(sumAi.provider)] : '';
     const order = preferredProv ? [preferredProv, ...Object.keys(BUILTIN_PROVIDERS).filter(k => k !== preferredProv)] : Object.keys(BUILTIN_PROVIDERS);
     for (const prov of order) {
       const meta = BUILTIN_PROVIDERS[prov];
       const ki = meta ? keyInfo(prov) : { key: '' };
       if (!meta || !ki.key) continue;
-      let modelId = meta.presets[0]?.[0] || meta.sampleModel;
+      const allModels = apiModelsOf(prov);
+      let modelId = allModels[0]?.[0] || meta.sampleModel;
       if (prov === preferredProv && sumAi) {
         const picked = String(CrAiConfig.activeModelId(sumAi) || '').trim();
-        if (picked) modelId = picked;
+        if (picked && picked !== '모델 미지정') modelId = picked;
       }
-      const allModels = [...meta.presets, ...((CFG.extraModels && CFG.extraModels[prov]) || [])];
+      if (!modelId) continue;
       const hit = allModels.find(m => m[0] === modelId);
       const title = hit ? String(hit[1]).split('·')[0].trim() : modelId;
       return {
         kind: prov === 'claude' ? 'claude' : prov === 'gemini' ? 'gemini' : 'openai-compat',
         provKey: prov,
         providerName: title,
-        baseUrl: meta.baseUrl || '',
-        apiKey: ki.key,
+        baseUrl: prov === 'custom' ? (ki.baseUrl || '') : (meta.baseUrl || ''),
+        apiKey: ki.rawKey !== undefined ? ki.rawKey : ki.key,
+        allowNoKey: !!ki.allowNoKey,
         model: modelId,
         keyState: ki.state,
       };
@@ -34841,13 +35461,14 @@ const CrStudioBridge = (() => {
         opts.push([w.value, `${w.shortLabel} (키 없이)`]);
       }
     }
-    for (const [prov, meta] of Object.entries(BUILTIN_PROVIDERS)) {
+    for (const [prov] of Object.entries(BUILTIN_PROVIDERS)) {
       if (!keyInfo(prov).key) continue;
       const seen = new Set();
-      for (const [id, title] of [...meta.presets, ...((CFG.extraModels && CFG.extraModels[prov]) || [])]) {
+      for (const [id, title] of apiModelsOf(prov)) {
         if (!id || seen.has(id)) continue;
         seen.add(id);
-        opts.push([`${prov}:${id}`, String(title || id).split('·')[0].trim()]);
+        const label = prov === 'openrouter' && String(title || '').includes('·') ? String(title) : String(title || id).split('·')[0].trim();
+        opts.push([`${prov}:${id}`, label]);
       }
     }
     opts.push(['manual', '직접 웹 복붙 · TXT']);
@@ -35335,6 +35956,15 @@ const CrStudioBridge = (() => {
     return out;
   }
 
+  function stripOpenAiThinkBlocks(text, streaming = false) {
+    let s = String(text || '').replace(/<think>[\s\S]*?<\/think>\s*/gi, '');
+    if (streaming) {
+      const idx = s.search(/<think>/i);
+      if (idx >= 0) s = s.slice(0, idx);
+    }
+    return s;
+  }
+
   function parseOpenAiSse(raw) {
     let out = '';
     for (const line of String(raw || '').split('\n')) {
@@ -35348,7 +35978,7 @@ const CrStudioBridge = (() => {
         if (typeof d === 'string') out += d;
       } catch (_) {}
     }
-    return out;
+    return stripOpenAiThinkBlocks(out, true);
   }
 
   function parseGeminiSse(raw) {
@@ -35382,7 +36012,7 @@ const CrStudioBridge = (() => {
           if (!raw) return;
           const partial = parseSse ? parseSse(raw) : '';
           const chars = partial ? partial.length : 0;
-          const thinking = !chars && /"thought"\s*:\s*true|"thinking_delta"|"reasoning_content"/i.test(raw);
+          const thinking = !chars && /"thought"\s*:\s*true|"thinking_delta"|"reasoning_content"|"reasoning"\s*:\s*"|<think>/i.test(raw);
           onProgress({ chars, thinking });
         } catch (_) {}
       };
@@ -35928,10 +36558,11 @@ const CrStudioBridge = (() => {
     const turns = normalizeAlternatingTurns(payload.messages);
 
     if (spec.kind === 'claude') {
-      const isClaude5 = /^claude-(?:(?:opus|sonnet|haiku)-5|fable-5)/i.test(spec.model);
+      const isClaude5 = /^claude-(?:(?:opus|sonnet|haiku)-5|fable-5|mythos-5)/i.test(spec.model);
       const pick = String(CFG.params?.thinkLevel || 'low');
+      const wantThink = !maxTokensOverride && pick !== 'off';
       const effort = maxTokensOverride ? 'low' : ['low', 'medium', 'high'].includes(pick) ? pick : 'low';
-      const thinkRoom = effort === 'high' ? 24576 : effort === 'medium' ? 8192 : 0;
+      const thinkRoom = !wantThink ? 0 : effort === 'high' ? 24576 : effort === 'medium' ? 8192 : 0;
       const effectiveMaxTokens = isClaude5
         ? (maxTokensOverride ? Math.max(maxTokensOverride, 1024) : Math.max(maxTokens, 8192) + thinkRoom)
         : maxTokens;
@@ -35957,7 +36588,7 @@ const CrStudioBridge = (() => {
         });
         return withPrefill ? payload.prefill + text : text;
       };
-      let opt = { withTemp: !!(CFG.params?.sendTemperature && !isClaude5), withEffort: isClaude5, withPrefill: !!(payload.prefill && !isClaude5) };
+      let opt = { withTemp: !!(CFG.params?.sendTemperature && (!isClaude5 || !wantThink)), withEffort: isClaude5 && wantThink, withPrefill: !!(payload.prefill && (!isClaude5 || !wantThink)) };
       for (let attempt = 0; attempt < 3; attempt++) {
         try {
           return await sendClaude(opt);
@@ -35987,10 +36618,10 @@ const CrStudioBridge = (() => {
       const action = useStream ? 'streamGenerateContent?alt=sse' : 'generateContent';
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(spec.model)}:${action}`;
 
+      const rawGemPick = String(CFG.params?.thinkLevel || 'low');
       const sendGemini = async (useThink, tempOverride = null) => {
         // 추론에 쓰는 토큰도 출력 한도에서 빠지므로, 추론 수준이 높을수록 여유분을 더 잡는다. 보조 작업(연결 확인 등)은 늘 낮게.
-        const pick = String(CFG.params?.thinkLevel || 'low');
-        const thinkLevel = maxTokensOverride ? 'low' : ['low', 'medium', 'high'].includes(pick) ? pick : 'low';
+        const thinkLevel = maxTokensOverride ? 'low' : ['low', 'medium', 'high'].includes(rawGemPick) ? rawGemPick : 'low';
         const thinkRoom = thinkLevel === 'high' ? 24576 : thinkLevel === 'medium' ? 8192 : 0;
         const isGemThinkModel = /^gemini-(?:4|helium|3\.8|3\.6|3\.1)/i.test(spec.model);
         const effectiveMaxTokens = (useThink || isGemThinkModel)
@@ -36010,7 +36641,7 @@ const CrStudioBridge = (() => {
         });
       };
 
-      let curThink = /^gemini-(?:4|helium|3\.8|3\.6|3\.1)/i.test(spec.model);
+      let curThink = /^gemini-(?:4|helium|3\.8|3\.6|3\.1)/i.test(spec.model) && (rawGemPick !== 'off' || /neon/i.test(spec.model));
       let out = '';
       try {
         out = await sendGemini(curThink);
@@ -36018,6 +36649,9 @@ const CrStudioBridge = (() => {
         if (curThink && e.status === 400 && /thinking|unknown name|invalid json payload/i.test(e.message)) {
           curThink = false;
           out = await sendGemini(false);
+        } else if (!curThink && rawGemPick === 'off' && e.status === 400 && /thinking|budget|required/i.test(e.message)) {
+          curThink = true;
+          out = await sendGemini(true);
         } else throw e;
       }
       if (!String(out || '').trim() && CFG.tuning?.retryOnFilter !== false && !maxTokensOverride) {
@@ -36026,31 +36660,93 @@ const CrStudioBridge = (() => {
       return out;
     }
 
-    const cleanBase = String(spec.baseUrl || 'https://api.openai.com/v1').replace(/\/+$/, '');
-    const endpoint = /\/chat\/completions$/i.test(cleanBase) ? cleanBase : `${cleanBase}/chat/completions`;
-    const isOaReasoning = /^(?:openai\/)?(?:gpt-[56](?:[.-]|$)|o[134](?:-|$))/i.test(spec.model);
+    const cleanBase = String(spec.baseUrl || 'https://api.openai.com/v1').replace(/\/+$/, '').replace(/\/chat\/completions$/i, '');
+    const endpoint = `${cleanBase}/chat/completions`;
+    const modelStr = String(spec.model || '');
+    const isOpenRouter = spec.provKey === 'openrouter' || /openrouter\.ai/i.test(endpoint);
+    const isOaReasoning = /^(?:openai\/)?(?:gpt-[56](?:[.-]|$)|o[134](?:-|$))/i.test(modelStr);
+    const isStrictReasoner = /(?:^|\/)(?:o[134](?:-|$)|deepseek-(?:r1|reasoner)|qwq)/i.test(modelStr);
+    const isMandatoryMinGem = isOpenRouter && /gemini-4-neon/i.test(modelStr);
+    const isHybridReasoner =
+      isOaReasoning ||
+      isStrictReasoner ||
+      /(?:^|\/)(?:gemini-(?:3\.|4|helium)|claude-(?:(?:opus|sonnet|haiku)-[45]|fable-5|mythos-5)|deepseek-v4|grok-(?:3-mini|4)|qwen3)/i.test(modelStr);
     const oaPick = String(CFG.params?.thinkLevel || 'low');
+    const wantThinking = !maxTokensOverride && oaPick !== 'off';
     const oaEffort = maxTokensOverride ? 'low' : ['low', 'medium', 'high'].includes(oaPick) ? oaPick : 'low';
-    const oaThinkRoom = oaEffort === 'high' ? 24576 : oaEffort === 'medium' ? 8192 : 0;
-    const effectiveOaMaxTokens = isOaReasoning
+    const activeReasoning = isStrictReasoner || isMandatoryMinGem || (wantThinking && isHybridReasoner);
+    const oaThinkRoom = !activeReasoning ? 0 : oaEffort === 'high' ? 24576 : oaEffort === 'medium' ? 8192 : 4096;
+    const effectiveOaMaxTokens = activeReasoning
       ? (maxTokensOverride ? Math.max(maxTokensOverride, 1024) : Math.max(maxTokens, 8192) + oaThinkRoom)
       : maxTokens;
-    const oaMsgs = [{ role: 'system', content: payload.systemTop }, ...turns];
-    if (payload.bottomForce) oaMsgs.push({ role: 'system', content: `[필수 서술 지침]\n${payload.bottomForce}` });
-    const useOaPrefill = !!(payload.prefill && !isOaReasoning);
-    if (useOaPrefill) oaMsgs.push({ role: 'assistant', content: payload.prefill });
-    const headers = { Authorization: `Bearer ${spec.apiKey}`, 'Content-Type': 'application/json' };
-    if (/openrouter\.ai/i.test(endpoint)) {
+
+    let useOrExplicitCache = Boolean(isOpenRouter && !maxTokensOverride && /(?:^|\/)(?:anthropic|claude|qwen)/i.test(modelStr));
+    const useOaPrefill = Boolean(payload.prefill && !activeReasoning && !isOpenRouter);
+
+    const buildCompatMsgs = () => {
+      const turnCopies = turns.map(m => ({ role: m.role, content: m.content }));
+      if (payload.bottomForce) {
+        const last = turnCopies[turnCopies.length - 1];
+        if (last && last.role === 'user') last.content += `\n\n---\n[필수 서술 지침]\n${payload.bottomForce}`;
+        else turnCopies.push({ role: 'user', content: `[필수 서술 지침]\n${payload.bottomForce}` });
+      }
+      if (useOrExplicitCache) {
+        const outMsgs = [];
+        if (payload.systemTop) {
+          outMsgs.push({
+            role: 'system',
+            content: payload.systemTop.length >= 1200
+              ? [{ type: 'text', text: payload.systemTop, cache_control: { type: 'ephemeral' } }]
+              : payload.systemTop,
+          });
+        }
+        if (turnCopies.length >= 3) {
+          const bpIdx = turnCopies.length - 2;
+          if (typeof turnCopies[bpIdx]?.content === 'string' && turnCopies[bpIdx].content.length >= 200) {
+            turnCopies[bpIdx] = {
+              role: turnCopies[bpIdx].role,
+              content: [{ type: 'text', text: turnCopies[bpIdx].content, cache_control: { type: 'ephemeral' } }],
+            };
+          }
+        }
+        outMsgs.push(...turnCopies);
+        return outMsgs;
+      }
+      const plain = payload.systemTop ? [{ role: 'system', content: payload.systemTop }, ...turnCopies] : [...turnCopies];
+      if (useOaPrefill) plain.push({ role: 'assistant', content: payload.prefill });
+      return plain;
+    };
+
+    const headers = { 'Content-Type': 'application/json' };
+    if (spec.apiKey) headers.Authorization = `Bearer ${spec.apiKey}`;
+    if (isOpenRouter) {
       headers['HTTP-Referer'] = 'https://crack.wrtn.ai/';
-      headers['X-Title'] = 'Crack RP Studio';
+      headers['X-Title'] = 'Crack RP Helper';
     }
-    const dsNonReasoner = spec.provKey === 'deepseek' && !/reasoner|r1/i.test(spec.model);
-    let tokenKey = (spec.provKey === 'openai' && isOaReasoning) ? 'max_completion_tokens' : 'max_tokens';
-    let useOaEffort = isOaReasoning;
-    let allowOaTemp = !isOaReasoning;
+    const dsNonReasoner = !isOpenRouter && spec.provKey === 'deepseek' && !/reasoner|r1/i.test(modelStr);
+    let tokenKey = (!isOpenRouter && spec.provKey === 'openai' && isOaReasoning) ? 'max_completion_tokens' : 'max_tokens';
+    let orReasonMode = !isOpenRouter || maxTokensOverride || !isHybridReasoner
+      ? 'none'
+      : wantThinking
+      ? 'effort_user'
+      : isStrictReasoner
+      ? 'effort_low'
+      : isMandatoryMinGem
+      ? 'effort_minimal'
+      : 'disabled';
+    let useOaEffort = !isOpenRouter && ((isOaReasoning && (wantThinking || isStrictReasoner)) || (spec.provKey === 'xai' && wantThinking && /grok-(?:3-mini|4)/i.test(modelStr)));
+    let allowOaTemp = !(isStrictReasoner || (isOaReasoning && wantThinking));
     const sendOa = async (withDsThinkOff, tempOverride = null) => {
-      const bodyObj = { model: spec.model, [tokenKey]: effectiveOaMaxTokens, stream: useStream, messages: oaMsgs };
-      if (useOaEffort) bodyObj.reasoning_effort = oaEffort;
+      const bodyObj = { model: spec.model, [tokenKey]: effectiveOaMaxTokens, stream: useStream, messages: buildCompatMsgs() };
+      if (isOpenRouter) {
+        if (orReasonMode === 'effort_user') bodyObj.reasoning = { effort: oaEffort };
+        else if (orReasonMode === 'effort_low') bodyObj.reasoning = { effort: 'low' };
+        else if (orReasonMode === 'effort_minimal') bodyObj.reasoning = { effort: 'minimal' };
+        else if (orReasonMode === 'disabled') bodyObj.reasoning = { enabled: false, exclude: true };
+        else if (orReasonMode === 'disabled_basic') bodyObj.reasoning = { enabled: false };
+      } else if (useOaEffort) {
+        bodyObj.reasoning_effort = oaEffort;
+      }
       if (allowOaTemp) {
         if (tempOverride != null) bodyObj.temperature = tempOverride;
         else if (CFG.params?.sendTemperature) bodyObj.temperature = Number(CFG.params.temperature) ?? 0.85;
@@ -36062,18 +36758,34 @@ const CrStudioBridge = (() => {
         headers,
         bodyObj,
         parseSse: useStream ? parseOpenAiSse : null,
-        parseJson: j => j?.choices?.[0]?.message?.content || '',
+        parseJson: j => {
+          const mc = j?.choices?.[0]?.message?.content;
+          const txt = Array.isArray(mc) ? mc.map(p => p?.text || '').join('') : String(mc || '');
+          return stripOpenAiThinkBlocks(txt, false);
+        },
         onProgress,
       });
     };
 
     let out = '';
-    let curDsThinkOff = dsNonReasoner;
-    for (let attempt = 0; attempt < 4; attempt++) {
+    let curDsThinkOff = dsNonReasoner && !wantThinking;
+    for (let attempt = 0; attempt < 7; attempt++) {
       try {
         out = await sendOa(curDsThinkOff);
         break;
       } catch (e) {
+        if (useOrExplicitCache && e.status === 400 && /cache_control|content|array/i.test(e.message)) { useOrExplicitCache = false; continue; }
+        if (orReasonMode !== 'none' && e.status === 400 && /reasoning|effort|thinking|exclude|unknown|unsupported/i.test(e.message)) {
+          if (!wantThinking && !isStrictReasoner && !isMandatoryMinGem) {
+            if (orReasonMode === 'disabled') orReasonMode = 'disabled_basic';
+            else orReasonMode = 'none';
+          } else {
+            if (orReasonMode === 'disabled') orReasonMode = 'effort_minimal';
+            else if (orReasonMode === 'effort_minimal') orReasonMode = 'effort_low';
+            else orReasonMode = 'none';
+          }
+          continue;
+        }
         if (curDsThinkOff && e.status === 400 && /thinking/i.test(e.message)) { curDsThinkOff = false; continue; }
         if (tokenKey === 'max_tokens' && e.status === 400 && /max_completion_tokens|max_tokens/i.test(e.message)) { tokenKey = 'max_completion_tokens'; continue; }
         if (useOaEffort && e.status === 400 && /reasoning_effort|reasoning/i.test(e.message)) { useOaEffort = false; continue; }
@@ -36103,13 +36815,16 @@ const CrStudioBridge = (() => {
     for (const [prov, meta] of Object.entries(BUILTIN_PROVIDERS)) {
       const ki = keyInfo(prov);
       if (!ki.key) continue;
-      const modelId = meta.presets[0]?.[0] || meta.sampleModel;
+      const models = apiModelsOf(prov);
+      const modelId = models[0]?.[0] || meta.sampleModel;
+      if (!modelId) continue;
       return {
         kind: prov === 'claude' ? 'claude' : prov === 'gemini' ? 'gemini' : 'openai-compat',
         provKey: prov,
-        providerName: String(meta.presets[0]?.[1] || modelId),
-        baseUrl: meta.baseUrl || '',
-        apiKey: ki.key,
+        providerName: String(models[0]?.[1] || modelId),
+        baseUrl: prov === 'custom' ? (ki.baseUrl || '') : (meta.baseUrl || ''),
+        apiKey: ki.rawKey !== undefined ? ki.rawKey : ki.key,
+        allowNoKey: !!ki.allowNoKey,
         model: modelId,
       };
     }
@@ -37015,20 +37730,25 @@ const CrStudioBridge = (() => {
     const providers = Object.entries(BUILTIN_PROVIDERS).map(([key, meta]) => {
       const ki = keyInfo(key);
       const extras = (CFG.extraModels && CFG.extraModels[key]) || [];
-      const totalCount = meta.presets.length + extras.length;
-      const firstLabel = String(meta.presets[0]?.[1] || meta.sampleModel || '').split('·')[0].trim();
-      const modelSummary = `${firstLabel} 외 ${Math.max(0, totalCount - 1)}개`;
+      const allList = apiModelsOf(key);
+      const totalCount = allList.length;
+      const firstLabel = String(allList[0]?.[1] || meta.sampleModel || '').split('·')[0].trim();
+      const modelSummary = totalCount > 1 ? `${firstLabel} 외 ${totalCount - 1}개` : (totalCount === 1 ? firstLabel : '호환 서버 직접 등록');
       return {
         key,
         name: meta.name,
         placeholder: ki.state === 'own' ? '저장됨 · 새 키를 넣으면 바뀌어요' : meta.placeholder,
         keyState: ki.state,
         sub: ki.state === 'own'
-          ? modelSummary
+          ? (key === 'custom' && ki.host ? `${ki.host} · ${modelSummary}` : modelSummary)
+          : ki.state === 'nokey'
+          ? `${ki.host || '로컬 서버'} · 무인증 연결`
           : ki.state === 'shared'
           ? `${modelSummary} · 설정 탭의 키 사용 중`
           : key === 'openrouter'
-          ? '키 하나로 여러 모델을 불러와 써요'
+          ? '키 하나로 모든 최신 모델을 불러와 써요'
+          : key === 'custom'
+          ? 'Qwen · Groq · Together · 로컬 Ollama 등 연동'
           : modelSummary,
         extras,
       };
@@ -37036,9 +37756,10 @@ const CrStudioBridge = (() => {
 
     const webProviders = Object.values(WEB_CHAT_PROVIDERS).map(w => ({ ...w }));
     // 설정 화면의 '답변 받을 AI' 고르기용. 키를 방금 넣었으면 고르던 서비스로 바로 바꾼다.
-    if (pendingApiProv && keyInfo(pendingApiProv).key) { const prov = pendingApiProv; pendingApiProv = ''; try { pickApiEngine(prov); } catch (_) {} }
+    if (pendingApiProv && keyInfo(pendingApiProv).key && apiModelsOf(pendingApiProv).length) { const prov = pendingApiProv; pendingApiProv = ''; try { pickApiEngine(prov); } catch (_) {} }
     const liveEngine = String(CFG.activeEngine || 'native'), liveProv = activeApiProv();
     const pickProv = pendingApiProv || liveProv, pickMeta = BUILTIN_PROVIDERS[pickProv];
+    const pickKi = pickProv ? keyInfo(pickProv) : { state: 'none', host: '' };
     const defWebSvc = defaultWebEngineKey().slice(4);
     const picker = {
       source: pendingApiProv ? 'api' : liveEngine.startsWith('web:') ? 'web' : liveProv ? 'api' : 'native',
@@ -37047,10 +37768,11 @@ const CrStudioBridge = (() => {
       webOptions: Object.values(WEB_CHAT_PROVIDERS).map(w => [w.key, w.shortLabel || w.name]),
       apiProv: pickProv,
       apiProvName: pickMeta?.name || '',
-      apiProvOptions: Object.entries(BUILTIN_PROVIDERS).map(([k, m]) => [k, m.name + (keyInfo(k).key ? '' : ' (키 없음)')]),
+      apiProvOptions: Object.entries(BUILTIN_PROVIDERS).map(([k, m]) => [k, m.name + (keyInfo(k).key ? '' : (k === 'custom' ? ' (설정 필요)' : ' (키 없음)'))]),
       apiModel: liveProv && !pendingApiProv ? liveEngine.slice(liveProv.length + 1) : '',
       apiModelOptions: apiModelsOf(pickProv).map(([id, title]) => [id, String(title || id)]),
-      apiKeyState: pickProv ? keyInfo(pickProv).state : 'none',
+      apiKeyState: pickKi.state,
+      customHost: pickKi.host || '',
     };
 
     const rNote = (rid && NOTES.byRoom && NOTES.byRoom[rid]) || { sheet: '', memo: '' };
@@ -37164,15 +37886,26 @@ const CrStudioBridge = (() => {
     };
   }
 
-  const apiModelsOf = prov => { const meta = BUILTIN_PROVIDERS[prov], seen = new Set(); return meta ? [...meta.presets, ...((CFG.extraModels && CFG.extraModels[prov]) || [])].filter(([id]) => id && !seen.has(id) && seen.add(id)) : []; };
+  const apiModelsOf = prov => {
+    const meta = BUILTIN_PROVIDERS[prov], seen = new Set();
+    if (!meta) return [];
+    const raw = [...meta.presets, ...((CFG.extraModels && CFG.extraModels[prov]) || [])];
+    if (prov === 'custom') {
+      const cu = customEndpointInfo();
+      if (cu.sharedModel && !raw.some(m => m[0] === cu.sharedModel)) raw.push([cu.sharedModel, `호환 API · ${cu.sharedModel}`]);
+    }
+    return raw.filter(([id]) => id && !seen.has(id) && seen.add(id));
+  };
   const activeApiProv = () => { const k = String(CFG.activeEngine || ''), i = k.indexOf(':'); return i > 0 && !k.startsWith('web:') && BUILTIN_PROVIDERS[k.slice(0, i)] ? k.slice(0, i) : ''; };
   function pickApiEngine(prov, modelId = '') {
     const meta = BUILTIN_PROVIDERS[prov];
     if (!meta) return;
-    if (!keyInfo(prov).key) { pendingApiProv = prov; paintUI(); return; }
-    const models = apiModelsOf(prov), last = String(CFG.params?.lastApi || '');
+    const models = apiModelsOf(prov);
+    if (!keyInfo(prov).key || (prov === 'custom' && !models.length && !modelId)) { pendingApiProv = prov; paintUI(); return; }
+    const last = String(CFG.params?.lastApi || '');
     const want = modelId || (last.startsWith(prov + ':') ? last.slice(prov.length + 1) : '');
     const id = models.some(m => m[0] === want) ? want : (models[0]?.[0] || meta.sampleModel);
+    if (!id) { pendingApiProv = prov; paintUI(); return; }
     bind('activeEngine', `${prov}:${id}`);
   }
   function setSummarySource(v) {
@@ -37346,7 +38079,7 @@ const CrStudioBridge = (() => {
       return;
     }
     if (sub === 'leadOn') { NOTES.leadOn = !!val; if (NOTES.leadOn && !String(NOTES.lead || '').trim()) NOTES.lead = DEFAULT_LEAD_TEXT; saveNotes(); return; }
-    if (sub === 'thinkLevel') { CFG.params.thinkLevel = ['low', 'medium', 'high'].includes(String(val)) ? String(val) : 'low'; saveCfg(); return; }
+    if (sub === 'thinkLevel') { CFG.params.thinkLevel = ['off', 'low', 'medium', 'high'].includes(String(val)) ? String(val) : 'low'; saveCfg(); return; }
     if ((sub === 'roomSheet' || sub === 'roomMemo') && rid) {
       NOTES.byRoom[rid] = { ...(NOTES.byRoom[rid] || { sheet: '', memo: '' }), [sub === 'roomSheet' ? 'sheet' : 'memo']: String(val ?? '') };
       saveNotes();
@@ -37497,41 +38230,108 @@ const CrStudioBridge = (() => {
   function openProvSheet(prov) {
     const meta = BUILTIN_PROVIDERS[prov];
     if (!meta) return;
+    const cu = prov === 'custom' ? customEndpointInfo() : null;
     MacUI.openSheet('bridgeProv', {
       prov,
       provName: meta.name,
-      canShare: prov !== 'openrouter',
+      canShare: true,
       placeholder: meta.placeholder,
       sampleModel: meta.sampleModel || '',
-      draft: { apiKey: '', modelId: '', label: '', test: '', testMsg: '' },
+      draft: {
+        apiKey: '',
+        baseUrl: cu ? cu.baseUrl : '',
+        noKey: cu ? cu.noKey : false,
+        modelId: prov === 'custom' && !apiModelsOf('custom').length ? (cu?.sharedModel || '') : '',
+        label: '',
+        test: '',
+        testMsg: '',
+      },
     });
+  }
+
+  function applyCompatPreset(arg) {
+    const [dlgId, pk] = String(arg || '').split('|');
+    const d = MacUI.ui.dlg(dlgId), hit = AI_COMPAT_PRESETS.find(x => x[0] === pk);
+    if (!d || !hit) return;
+    d.draft.baseUrl = hit[2];
+    if (!String(d.draft.modelId || '').trim() || AI_COMPAT_PRESETS.some(x => x[3] === d.draft.modelId)) {
+      d.draft.modelId = hit[3];
+      d.draft.label = `${hit[1].split('(')[0].trim()} · ${hit[3]}`;
+    }
+    d.draft.noKey = !!hit[4];
+    paintUI();
+    crNotify(`${hit[1]} 기본 주소를 채웠어요.`, 'info', 2200);
   }
 
   function saveProvSheet(dlgId) {
     const d = MacUI.ui.dlg(dlgId);
     if (!d) return;
     const prov = d.prov;
-    const typedKey = String(d.draft?.apiKey || '').trim();
+    const typedKey = CrAiConfig.cleanSecret(d.draft?.apiKey || '');
     const newModelId = String(d.draft?.modelId || '').trim();
-    const newLabel = String(d.draft?.label || '').trim() || newModelId;
+    const newLabel = String(d.draft?.label || '').trim() || (prov === 'custom' && newModelId ? `호환 API · ${newModelId}` : newModelId);
+    if (prov === 'custom') {
+      const cleanBase = CrAiConfig.assertCompatEndpoint(d.draft?.baseUrl || '', '기타 호환 API Base URL');
+      const prevHost = (() => { try { return CFG.customApi?.baseUrl ? new URL(CFG.customApi.baseUrl).host : ''; } catch (_) { return ''; } })();
+      const nextHost = (() => { try { return new URL(cleanBase).host; } catch (_) { return ''; } })();
+      if (prevHost && prevHost !== nextHost && !typedKey && CFG.keys.custom) {
+        CFG.keys.custom = '';
+      }
+      CFG.customApi = {
+        baseUrl: cleanBase,
+        noKey: !!d.draft?.noKey || CrAiConfig.isLocalCompatHost(cleanBase),
+      };
+      if (!newModelId && !apiModelsOf('custom').length) {
+        throw RLOG.tag(new Error('기타 OpenAI 호환 API에서 사용할 모델 ID를 하나 이상 입력하거나 [서버 모델 불러오기…]로 골라 주세요.'), 'AI_SETUP_INPUT');
+      }
+    }
     if (typedKey) {
       CFG.keys[prov] = typedKey;
-      try {
-        const curAi = CrAiConfig.read();
-        const fieldMap = { gemini: 'apiKey', claude: 'anthropicApiKey', deepseek: 'deepSeekApiKey', openai: 'openAiApiKey' };
-        const fk = fieldMap[prov];
-        if (fk && !String(curAi[fk] || '').trim()) {
-          CrAiConfig.write({ ...curAi, [fk]: typedKey });
-          MacUIRefreshSettings();
-        }
-      } catch (_) {}
     }
+    try {
+      const curAi = CrAiConfig.read();
+      const fieldMap = {
+        openrouter: 'openRouterApiKey',
+        gemini: 'apiKey',
+        claude: 'anthropicApiKey',
+        deepseek: 'deepSeekApiKey',
+        openai: 'openAiApiKey',
+        xai: 'xAiApiKey',
+        custom: 'customApiKey',
+      };
+      const fk = fieldMap[prov];
+      const aiPatch = {};
+      if (typedKey && fk && !String(curAi[fk] || '').trim()) aiPatch[fk] = typedKey;
+      if (prov === 'custom' && CFG.customApi?.baseUrl && !curAi.customBaseUrl) {
+        aiPatch.customBaseUrl = CFG.customApi.baseUrl;
+        aiPatch.customNoKey = !!CFG.customApi.noKey;
+        const mPick = newModelId || apiModelsOf('custom')[0]?.[0] || '';
+        if (mPick && !curAi.customModel) aiPatch.customModel = mPick;
+      }
+      if (Object.keys(aiPatch).length) {
+        CrAiConfig.write({ ...curAi, ...aiPatch });
+        MacUIRefreshSettings();
+      }
+    } catch (_) {}
     if (newModelId) {
       const list = (CFG.extraModels[prov] = Array.isArray(CFG.extraModels[prov]) ? CFG.extraModels[prov] : []);
       if (!BUILTIN_PROVIDERS[prov].presets.some(m => m[0] === newModelId) && !list.some(m => m[0] === newModelId)) {
         list.push([newModelId, newLabel]);
       }
-      if (keyInfo(prov).key) CFG.activeEngine = `${prov}:${newModelId}`;
+      if (keyInfo(prov).key) {
+        CFG.activeEngine = `${prov}:${newModelId}`;
+        CFG.params.lastApi = CFG.activeEngine;
+        CFG.params.lastSource = 'api';
+        pendingApiProv = '';
+      }
+    } else if (prov === 'custom' && keyInfo('custom').key) {
+      const firstMod = apiModelsOf('custom')[0]?.[0];
+      if (firstMod && (pendingApiProv === 'custom' || !String(CFG.activeEngine || '').startsWith('custom:'))) {
+        CFG.activeEngine = `custom:${firstMod}`;
+        CFG.params.lastApi = CFG.activeEngine;
+        CFG.params.lastSource = 'api';
+        pendingApiProv = '';
+      }
     }
     saveCfg();
     MacUI.closeSheet(d, true);
@@ -37542,14 +38342,34 @@ const CrStudioBridge = (() => {
     const d = MacUI.ui.dlg(dlgId);
     if (!d || d.draft?.test === 'busy') return;
     const prov = d.prov, meta = BUILTIN_PROVIDERS[prov];
-    const apiKey = String(d.draft?.apiKey || '').trim() || keyInfo(prov).key;
-    if (!apiKey) {
+    const ki = keyInfo(prov);
+    let baseUrl = meta.baseUrl || '';
+    let allowNoKey = false;
+    if (prov === 'custom') {
+      try {
+        baseUrl = CrAiConfig.assertCompatEndpoint(d.draft?.baseUrl || ki.baseUrl || '', '기타 호환 API Base URL');
+      } catch (e) {
+        d.draft.test = 'err';
+        d.draft.testMsg = String(e?.message || e);
+        paintUI();
+        return;
+      }
+      allowNoKey = !!d.draft?.noKey || CrAiConfig.isLocalCompatHost(baseUrl);
+    }
+    const apiKey = CrAiConfig.cleanSecret(d.draft?.apiKey || '') || (ki.rawKey !== undefined ? ki.rawKey : ki.key);
+    if (!apiKey && !allowNoKey) {
       d.draft.test = 'err';
-      d.draft.testMsg = '먼저 API 키를 입력해 주세요.';
+      d.draft.testMsg = '먼저 API 키를 입력해 주세요. (무인증 로컬 서버라면 위 스위치를 켜 주세요)';
       paintUI();
       return;
     }
-    const modelId = String(d.draft?.modelId || '').trim() || meta.presets[0]?.[0] || meta.sampleModel;
+    const modelId = String(d.draft?.modelId || '').trim() || apiModelsOf(prov)[0]?.[0] || meta.sampleModel;
+    if (!modelId) {
+      d.draft.test = 'err';
+      d.draft.testMsg = '확인할 모델 ID를 입력해 주세요.';
+      paintUI();
+      return;
+    }
     d.draft.test = 'busy';
     d.draft.testMsg = '';
     paintUI();
@@ -37558,8 +38378,9 @@ const CrStudioBridge = (() => {
         kind: prov === 'claude' ? 'claude' : prov === 'gemini' ? 'gemini' : 'openai-compat',
         provKey: prov,
         providerName: meta.name,
-        baseUrl: meta.baseUrl || '',
+        baseUrl,
         apiKey,
+        allowNoKey,
         model: modelId,
       };
       const reply = await callExternalLlm(
@@ -37607,8 +38428,18 @@ const CrStudioBridge = (() => {
     crNotify('추가한 모델을 목록에서 지웠어요.', 'info', 2200);
   }
 
-  function openOpenRouterSearch() {
-    const d = MacUI.openSheet('bridgeOrModels', { loading: true, error: '', models: [], draft: { query: '' } });
+  function setOrSearchCat(arg) {
+    const [dlgId, cat] = String(arg || '').split('|');
+    const d = MacUI.ui.dlg(dlgId);
+    if (!d) return;
+    d.draft.cat = cat || 'all';
+    paintUI();
+  }
+
+  function openOpenRouterSearch(opts = {}) {
+    const target = opts && opts.target === 'ai' ? 'ai' : 'bridge';
+    const aiDlgId = String(opts?.aiDlgId || '');
+    const d = MacUI.openSheet('bridgeOrModels', { loading: true, error: '', models: [], isCompat: false, target, aiDlgId, draft: { query: '', cat: 'all' } });
     const req = gmReqCompat({
       method: 'GET',
       url: 'https://openrouter.ai/api/v1/models',
@@ -37623,12 +38454,29 @@ const CrStudioBridge = (() => {
             ...BUILTIN_PROVIDERS.openrouter.presets.map(m => m[0]),
             ...((CFG.extraModels?.openrouter || []).map(m => m[0])),
           ]);
-          live.models = (j.data || []).map(m => ({
-            id: String(m.id || ''),
-            name: String(m.name || m.id || ''),
-            ctx: Number(m.context_length) || 0,
-            added: addedSet.has(String(m.id || '')),
-          })).filter(m => m.id);
+          const parsed = [];
+          for (const m of j.data || []) {
+            const id = String(m?.id || '').trim();
+            if (!id || /:batch$/i.test(id)) continue;
+            if (/embedding|tts|whisper|dall-e|moderation|audio|realtime|transcribe|guard|rerank|-image\b|nano-banana/i.test(id)) continue;
+            const p = m?.pricing || {};
+            const hasPrice = p.prompt !== undefined && p.completion !== undefined;
+            const inPerM = hasPrice ? Math.round(Math.max(0, (Number(p.prompt) || 0) * 1e6) * 1000) / 1000 : null;
+            const outPerM = hasPrice ? Math.round(Math.max(0, (Number(p.completion) || 0) * 1e6) * 1000) / 1000 : null;
+            const cacheReadPerM = p.input_cache_read !== undefined ? Math.round(Math.max(0, (Number(p.input_cache_read) || 0) * 1e6) * 1000) / 1000 : null;
+            parsed.push({
+              id,
+              name: String(m.name || id),
+              ctx: Number(m.context_length) || 0,
+              hasPrice,
+              inPerM,
+              outPerM,
+              cacheReadPerM,
+              added: addedSet.has(id),
+            });
+          }
+          live.models = parsed;
+          try { CrStudioUsage.saveOrCatalogRates?.(parsed); } catch (_) {}
         } catch (e) {
           live.error = '모델 목록을 읽지 못했어요: ' + String(e?.message || e);
         }
@@ -37649,18 +38497,134 @@ const CrStudioBridge = (() => {
     }
   }
 
+  function openCompatModelSearch(opts = {}) {
+    const isObj = opts && typeof opts === 'object';
+    const provDlg = typeof opts === 'string' && opts ? MacUI.ui.dlg(opts) : null;
+    const target = isObj && opts.target === 'ai' ? 'ai' : 'bridge';
+    const aiDlgId = isObj ? String(opts.aiDlgId || '') : '';
+    const provDlgId = provDlg ? provDlg.id : '';
+    const cu = customEndpointInfo();
+    const rawBase = isObj ? (opts.baseUrl || cu.baseUrl) : (provDlg?.draft?.baseUrl || cu.baseUrl);
+    let cleanBase = '';
+    try {
+      cleanBase = CrAiConfig.assertCompatEndpoint(rawBase, '호환 서버 Base URL');
+    } catch (e) {
+      crNotify(String(e?.message || e), 'warn', 4200);
+      return;
+    }
+    const ki = keyInfo('custom');
+    const apiKey = CrAiConfig.cleanSecret(isObj ? (opts.apiKey || '') : (provDlg?.draft?.apiKey || '')) || (ki.rawKey !== undefined ? ki.rawKey : '');
+    const d = MacUI.openSheet('bridgeOrModels', { loading: true, error: '', models: [], isCompat: true, target, aiDlgId, provDlgId, draft: { query: '', cat: 'all' } });
+    const headers = { Accept: 'application/json' };
+    if (apiKey) headers.Authorization = `Bearer ${apiKey}`;
+    const req = gmReqCompat({
+      method: 'GET',
+      url: `${cleanBase}/models`,
+      headers,
+      timeout: 15000,
+      onload(resp) {
+        const live = MacUI.ui.dlg(d.id);
+        if (!live) return;
+        live.loading = false;
+        if (resp.status < 200 || resp.status >= 300) {
+          live.error = `서버가 모델 목록을 돌려주지 않았어요 (HTTP ${resp.status}). 모델 ID를 직접 입력해 주세요.`;
+          paintUI();
+          return;
+        }
+        try {
+          const j = JSON.parse(resp.responseText || '{}');
+          const rawList = Array.isArray(j?.data) ? j.data : Array.isArray(j?.models) ? j.models : Array.isArray(j) ? j : [];
+          const addedSet = new Set(apiModelsOf('custom').map(m => m[0]));
+          live.models = rawList.map(m => {
+            const id = String(typeof m === 'string' ? m : (m?.id || m?.name || '')).trim();
+            return {
+              id,
+              name: String((typeof m === 'object' && (m?.display_name || m?.name)) || id),
+              ctx: Number(m?.context_length || m?.max_model_len) || 0,
+              hasPrice: false,
+              added: addedSet.has(id),
+            };
+          }).filter(m => m.id);
+          if (!live.models.length) live.error = '불러온 모델 목록이 비어 있어요. 모델 ID를 직접 입력해 주세요.';
+        } catch (e) {
+          live.error = '모델 목록 응답(JSON)을 읽지 못했어요: ' + String(e?.message || e);
+        }
+        paintUI();
+      },
+      onerror() {
+        const live = MacUI.ui.dlg(d.id);
+        if (live) { live.loading = false; live.error = '호환 서버에 연결하지 못했어요. 주소와 서버 실행 상태를 확인해 주세요.'; paintUI(); }
+      },
+      ontimeout() {
+        const live = MacUI.ui.dlg(d.id);
+        if (live) { live.loading = false; live.error = '서버 모델 목록 응답 시간이 지났어요.'; paintUI(); }
+      },
+    });
+    if (!req && typeof GM_xmlhttpRequest !== 'function' && !(typeof GM !== 'undefined' && typeof GM.xmlHttpRequest === 'function')) {
+      const live = MacUI.ui.dlg(d.id);
+      if (live) { live.loading = false; live.error = 'Tampermonkey 네트워크 권한을 사용할 수 없어요.'; paintUI(); }
+    }
+  }
+
   function pickOpenRouterModel(arg) {
-    const [dlgId, modelId] = String(arg || '').split('|');
+    const idx = String(arg || '').indexOf('|');
+    if (idx < 0) return;
+    const dlgId = String(arg).slice(0, idx), modelId = String(arg).slice(idx + 1);
     const d = MacUI.ui.dlg(dlgId);
     if (!modelId) return;
     const hit = d?.models?.find(m => m.id === modelId);
-    const label = hit?.name ? `OpenRouter · ${hit.name}` : `OpenRouter · ${modelId}`;
+    if (d?.target === 'ai') {
+      const aiDlg = d.aiDlgId ? MacUI.ui.dlg(d.aiDlgId) : null;
+      if (aiDlg?.draft) {
+        if (d.isCompat) {
+          aiDlg.draft.cuModel = modelId;
+        } else {
+          if (AI_OPENROUTER_MODELS.some(x => x.id === modelId)) {
+            aiDlg.draft.orModel = modelId;
+            aiDlg.draft.orCustom = '';
+          } else {
+            aiDlg.draft.orCustom = modelId;
+          }
+        }
+      }
+      if (d) MacUI.closeSheet(d, true);
+      paintUI();
+      crNotify(`요약 맡길 모델로 ‘${hit?.name || modelId}’을(를) 골랐어요. [저장]을 누르면 적용돼요.`, 'success', 2800);
+      return;
+    }
+    if (d?.isCompat) {
+      const provDlg = d.provDlgId ? MacUI.ui.dlg(d.provDlgId) : null;
+      if (provDlg?.draft) {
+        provDlg.draft.modelId = modelId;
+        if (!provDlg.draft.label) provDlg.draft.label = `호환 API · ${hit?.name || modelId}`;
+      }
+      const label = `호환 API · ${hit?.name || modelId}`;
+      const list = (CFG.extraModels.custom = Array.isArray(CFG.extraModels.custom) ? CFG.extraModels.custom : []);
+      if (!list.some(m => m[0] === modelId)) list.push([modelId, label]);
+      if (!provDlg && keyInfo('custom').key) {
+        CFG.activeEngine = `custom:${modelId}`;
+        CFG.params.lastApi = CFG.activeEngine;
+        CFG.params.lastSource = 'api';
+        crNotify(`‘${label}’ 모델을 고르고 저장했어요.`, 'success', 2600);
+      } else {
+        crNotify(`‘${modelId}’ 모델을 채웠어요.`, 'success', 2400);
+      }
+      saveCfg();
+      if (d) MacUI.closeSheet(d, true);
+      paintUI();
+      return;
+    }
+    const cleanHitName = hit?.name ? String(hit.name).replace(/^OpenRouter\s*·\s*/i, '') : modelId;
+    const label = `OpenRouter · ${cleanHitName}`;
     const list = (CFG.extraModels.openrouter = Array.isArray(CFG.extraModels.openrouter) ? CFG.extraModels.openrouter : []);
     if (!BUILTIN_PROVIDERS.openrouter.presets.some(m => m[0] === modelId) && !list.some(m => m[0] === modelId)) {
       list.push([modelId, label]);
     }
     if (keyInfo('openrouter').key) {
       CFG.activeEngine = `openrouter:${modelId}`;
+      CFG.params.lastApi = CFG.activeEngine;
+      CFG.params.lastSource = 'api';
+      pendingApiProv = '';
       crNotify(`‘${label}’ 모델을 고르고 저장했어요.`, 'success', 2600);
     } else {
       crNotify(`‘${label}’ 모델을 목록에 넣었어요. OpenRouter 키를 입력하면 바로 쓸 수 있어요.`, 'info', 4000);
@@ -37725,7 +38689,7 @@ const CrStudioBridge = (() => {
 
   function exportJson() {
     const safeCfg = structuredClone(CFG);
-    safeCfg.keys = { gemini: '', claude: '', openrouter: '', deepseek: '', openai: '' };
+    safeCfg.keys = { openrouter: '', gemini: '', claude: '', openai: '', deepseek: '', xai: '', custom: '' };
     const payload = {
       format: 'rph-studio-notes-v1',
       exportedAt: new Date().toISOString(),
@@ -37767,6 +38731,12 @@ const CrStudioBridge = (() => {
           if (inCfg.lang && typeof inCfg.lang === 'object') {
             CFG.lang = { ...CFG.lang, ...inCfg.lang, nativeForeignOut: false, englishPivotOut: 'off' };
           }
+          if (inCfg.customApi && typeof inCfg.customApi === 'object') {
+            CFG.customApi = {
+              baseUrl: CrAiConfig.sanitizeCompatEndpoint(inCfg.customApi.baseUrl, CFG.customApi?.baseUrl || ''),
+              noKey: inCfg.customApi.noKey == null ? !!CFG.customApi?.noKey : !!inCfg.customApi.noKey,
+            };
+          }
           if (inCfg.extraModels && typeof inCfg.extraModels === 'object') {
             for (const k of Object.keys(BUILTIN_PROVIDERS)) {
               if (Array.isArray(inCfg.extraModels[k])) {
@@ -37802,15 +38772,17 @@ const CrStudioBridge = (() => {
   function talkRoute() {
     try {
       const active = resolveActiveSpec(false);
-      if (active && (active.apiKey || active.kind === 'web')) {
+      if (active && (active.apiKey || active.allowNoKey || active.kind === 'web')) {
         return { kind: 'bridge', label: active.providerName, model: active.kind === 'web' ? '' : active.model, spec: active };
       }
     } catch (_) {}
     for (const [prov, meta] of Object.entries(BUILTIN_PROVIDERS)) {
       const ki = keyInfo(prov);
       if (!ki.key) continue;
-      const modelId = meta.presets[0]?.[0] || meta.sampleModel;
-      const title = String(meta.presets[0]?.[1] || modelId);
+      const models = apiModelsOf(prov);
+      const modelId = models[0]?.[0] || meta.sampleModel;
+      if (!modelId) continue;
+      const title = String(models[0]?.[1] || modelId);
       return {
         kind: 'bridge',
         label: title,
@@ -37819,8 +38791,9 @@ const CrStudioBridge = (() => {
           kind: prov === 'claude' ? 'claude' : prov === 'gemini' ? 'gemini' : 'openai-compat',
           provKey: prov,
           providerName: title,
-          baseUrl: meta.baseUrl || '',
-          apiKey: ki.key,
+          baseUrl: prov === 'custom' ? (ki.baseUrl || '') : (meta.baseUrl || ''),
+          apiKey: ki.rawKey !== undefined ? ki.rawKey : ki.key,
+          allowNoKey: !!ki.allowNoKey,
           model: modelId,
         },
       };
@@ -37949,6 +38922,9 @@ const CrStudioBridge = (() => {
     clearProvSheetKey,
     deleteExtraModel,
     openOpenRouterSearch,
+    openCompatModelSearch,
+    setOrSearchCat,
+    applyCompatPreset,
     pickOpenRouterModel,
     openTuningSheet,
     resetTuningSheet,
@@ -38029,6 +39005,9 @@ Object.assign(STUDIO_ADAPTER.act, {
  bridgeProvClear: id => CrStudioBridge.clearProvSheetKey(id),
  bridgeDelModel: arg => CrStudioBridge.deleteExtraModel(arg),
  bridgeOrSearch: () => CrStudioBridge.openOpenRouterSearch(),
+ bridgeCompatModels: arg => CrStudioBridge.openCompatModelSearch(arg),
+ bridgeOrCat: arg => CrStudioBridge.setOrSearchCat(arg),
+ bridgeCompatPreset: arg => CrStudioBridge.applyCompatPreset(arg),
  bridgeOrPick: arg => CrStudioBridge.pickOpenRouterModel(arg),
  bridgeTuningOpen: id => CrStudioBridge.openTuningSheet(id),
  bridgeTuningDefault: id => CrStudioBridge.resetTuningSheet(id),
@@ -38107,7 +39086,10 @@ Object.assign(STUDIO_ADAPTER.act,{
  logPick:()=>CrChronicle.openLogPickerSheet(state.currentRoom),lrApply:async id=>{const d=MacUI.ui.dlg(id),r=d.crsRoom;if((r.slots.find(s=>s.id==='logSummary')?.content||'')!==d.originalText)throw Error('편집 중 로그가 바뀌었습니다. 다시 열어 주세요.');for(const [field,key] of [['manualLogSelectedKeys','man'],['autoLogPinnedKeys','pin'],['autoLogExcludedKeys','ex']])r[field]=d.blocks.filter(b=>d.draft.lr[String(b.index)]?.[key]).map(b=>b.key);await CrVaultDb.persistRoom(r);StudioResolve(id,true);},
  logNorm:()=>CrActionDispatch.invoke('log-normalize'),dnApply:id=>StudioDateApply(MacUI.ui.dlg(id)),logDedupe:()=>CrActionDispatch.invoke('log-dedupe'),ddApply:id=>StudioDedupeApply(MacUI.ui.dlg(id)),
  presets:arg=>crOpenDefaultExtraPresetDialog(state.currentRoom,arg==='character'?'character':'extra'),psLoad:id=>{const d=MacUI.ui.dlg(id),ch=d.group==='character';if(d.draft.list.length&&!confirm(ch?'현재 방 캐릭터 항목으로 편집 중인 프리셋을 교체할까요?':'현재 방 기타 항목으로 편집 중인 프리셋을 교체할까요?'))return;const kept=new Set(); d.draft.list=state.currentRoom.slots.filter(s=>s.group===(ch?'character':'extra')).map(s=>({id:(p=>/^preset-[A-Za-z0-9_-]{8,100}$/.test(p)&&!kept.has(p)&&kept.add(p)?p:CrPresetVault.newPresetId())(String(s.defaultPresetId||'')),title:s.title,content:s.content,enabled:s.enabled,ret:String(s.retentionTurns),...(ch?{aliases:(s.aliases||[]).join(', ')}:{})}));},psSave:id=>StudioPresetsSave(MacUI.ui.dlg(id),false),psSaveApply:id=>StudioPresetsSave(MacUI.ui.dlg(id),true),
- aiSave:id=>{const d=MacUI.ui.dlg(id),cfg=CrAiConfig.buildFromSheet(d);const kept=()=>crNotify('저장하지 않았습니다. 입력한 내용은 창에 남아 있습니다.','info');if(cfg.provider==='manual'&&d.draft.selectProvider&&!CrAiConfig.hasCredentials({...cfg,provider:d.draft.selectProvider})){crNotify('함께 쓸 API로 고른 '+CrAiConfig.labelOf(d.draft.selectProvider)+'의 키가 비어 있어요. 키를 넣거나 ‘쓰지 않음’으로 바꿔 주세요.','info',4200);return;}if(!cfg.deepSeekApiKey&&CrAiConfig.read().deepSeekApiKey&&!confirm('DeepSeek 주소의 서버가 바뀌어 저장된 DeepSeek 키를 새 주소로 보내지 않습니다. 키 없이 저장할까요?\n취소하면 창이 그대로 남으니 키를 다시 입력해 주세요.'))return kept();const gem=CrAiConfig.cleanSecret(d.draft.key),ds=CrAiConfig.cleanSecret(d.draft.dsKey);if(gem&&((gem.match(/AIza/g)||[]).length>1||!gem.startsWith('AIza')||gem.length!==39)&&!confirm('Gemini 키는 보통 AIza로 시작하는 39자입니다. 입력한 키('+gem.length+'자)는 모양이 달라, 다른 키나 비밀번호 뒤에 이어 붙었을 수 있습니다. 그대로 저장할까요?'))return kept();if(ds&&ds.indexOf('sk-',1)>=0&&!confirm(((ds.match(/sk-/g)||[]).length>1?'DeepSeek 키 안에 sk-가 두 번 들어 있습니다':'DeepSeek 키 앞에 다른 글자가 붙어 있습니다')+'('+ds.length+'자). 다른 키나 비밀번호 뒤에 이어 붙었을 수 있습니다. 그대로 저장할까요?'))return kept();CrAiConfig.write(cfg);try{if(cfg.provider==='manual')localStorage.setItem('rph-select-provider',d.draft.selectProvider||'');}catch(_){}if(d.draft.provider==='chatgpt-web'){GptBridge.set(true);if(['chatgpt','gemini','claude'].includes(d.draft.gptSite))GptBridge.setSite(d.draft.gptSite);GptBridge.setEffort(d.draft.gptEffort);}else if(cfg.provider==='manual')GptBridge.set(false);MacUIRefreshSettings();d.committed=true;MacUI.closeSheet(d);crNotify('AI/API 설정을 저장했습니다.','success');const room=state.currentRoom,u=room?.unified,stop=String(u?.lastError||''),sv=d.saved||{},newAuth=[d.draft.key,d.draft.dsKey,d.draft.vx,d.draft.fbAppCheck,d.draft.anKey,d.draft.oaKey].some(v=>String(v||'').trim())||cfg.provider!==sv.provider||cfg.firebaseConfig!==sv.firebaseConfig;if(u&&CrAiConfig.hasCredentials(cfg)&&(stop==='요약 맡길 AI 연결 설정이 필요합니다.'||newAuth&&/(?:Gemini(?: Interactions)?|DeepSeek|Claude|OpenAI|Vertex AI|Vertex 인증|Firebase App Check) API 오류 (?:401|403)\b|API 오류 400:.*(?:API key|API_KEY)|Firebase AI Logic 호출 실패:.*\[(?:401|403)\b|Firebase AI Logic 호출 실패:.*\[400\b.*(?:API key|API_KEY)|Vertex 인증 API 오류 400\b/i.test(stop))){u.lastError='';u.failedKind='';u.retry=null;void CrVaultDb.persistRoom(room).then(()=>{if(state.currentRoom===room){AutoOrganizer.invalidate(room);AutoOrganizer.schedule(room);}}).catch(e=>console.warn('[RP 도우미] 키 저장 뒤 정리 재개 실패',e));}},aiTest:async id=>{const d=MacUI.ui.dlg(id);d.draft.test='busy';MacUI.paint();try{const cfg=CrAiConfig.buildFromSheet(d);if(cfg.provider==='manual')throw Error('직접 복사 · 붙여넣기은 연결 테스트가 필요 없습니다. 저장하면 바로 사용합니다.');if(!CrAiConfig.hasCredentials(cfg))throw Error('인증 정보를 입력해 주세요.');const result=await CrLlmGateway.requestCompletion(cfg,'연결 테스트입니다. 다른 설명 없이 OK 두 글자만 출력하십시오.','OK라고 답하십시오.',{taskKind:'test',maxOutputTokens:512,operationLabel:'AI 연결 테스트'});d.draft.test='ok';d.draft.testMsg=CrAiConfig.activeModelId(cfg)+' · '+crCleanAiGeneratedText(result.text).slice(0,50);}catch(e){d.draft.test='err';d.draft.testMsg=RLOG.inline("AI 연결 테스트",e);}},aiClear:id=>{const d=MacUI.ui.dlg(id),p=CrAiConfig.resolveProvider(d.draft.provider);if(p==='manual'){crNotify('직접 복사 · 붙여넣기은 저장된 인증 정보가 없습니다.','info');return;}if(!confirm(CrAiConfig.labelOf(p)+'의 저장된 인증 정보를 삭제할까요?'))return;const next={...CrAiConfig.read()};next[p==='deepseek'?'deepSeekApiKey':p==='firebase'?'firebaseConfig':p==='vertex'?'vertexServiceAccount':p==='anthropic'?'anthropicApiKey':p==='openai'?'openAiApiKey':'apiKey']='';if(p==='firebase')next.firebaseAppCheckDebugToken='';CrAiConfig.write(next);MacUIRefreshSettings();d.committed=true;MacUI.closeSheet(d);},
+ aiCompatPreset:arg=>{const [id,pk]=String(arg||'').split('|'),d=MacUI.ui.dlg(id),hit=AI_COMPAT_PRESETS.find(x=>x[0]===pk);if(!d||!hit)return;d.draft.cuBase=hit[2];if(!String(d.draft.cuModel||'').trim()||AI_COMPAT_PRESETS.some(x=>x[3]===d.draft.cuModel))d.draft.cuModel=hit[3];d.draft.cuNoKey=!!hit[4];MacUI.paint();crNotify(`${hit[1]} 기본 주소를 채웠어요.`,'info',2200);},
+ aiOrSearch:id=>CrStudioBridge.openOpenRouterSearch({target:'ai',aiDlgId:id}),
+ aiCompatModels:id=>{const d=MacUI.ui.dlg(id);if(!d)return;CrStudioBridge.openCompatModelSearch({target:'ai',aiDlgId:id,baseUrl:d.draft.cuBase,apiKey:d.draft.cuKey||d.saved?.customApiKey||''});},
+ aiSave:id=>{const d=MacUI.ui.dlg(id),cfg=CrAiConfig.buildFromSheet(d);const kept=()=>crNotify('저장하지 않았습니다. 입력한 내용은 창에 남아 있습니다.','info');if(cfg.provider==='manual'&&d.draft.selectProvider&&!CrAiConfig.hasCredentials({...cfg,provider:d.draft.selectProvider})){crNotify('함께 쓸 API로 고른 '+CrAiConfig.labelOf(d.draft.selectProvider)+'의 연결 정보가 비어 있어요. 키를 넣거나 ‘쓰지 않음’으로 바꿔 주세요.','info',4200);return;}if(!cfg.deepSeekApiKey&&CrAiConfig.read().deepSeekApiKey&&!confirm('DeepSeek 주소의 서버가 바뀌어 저장된 DeepSeek 키를 새 주소로 보내지 않습니다. 키 없이 저장할까요?\n취소하면 창이 그대로 남으니 키를 다시 입력해 주세요.'))return kept();if(cfg.provider==='custom'&&!cfg.customApiKey&&!cfg.customNoKey&&CrAiConfig.read().customApiKey&&!confirm('기타 호환 API 주소가 바뀌어 저장된 키를 새 주소로 보내지 않습니다. 키 없이 저장할까요?\n취소하면 창이 그대로 남으니 키를 다시 입력해 주세요.'))return kept();const gem=CrAiConfig.cleanSecret(d.draft.key),ds=CrAiConfig.cleanSecret(d.draft.dsKey);if(gem&&((gem.match(/AIza/g)||[]).length>1||!gem.startsWith('AIza')||gem.length!==39)&&!confirm('Gemini 키는 보통 AIza로 시작하는 39자입니다. 입력한 키('+gem.length+'자)는 모양이 달라, 다른 키나 비밀번호 뒤에 이어 붙었을 수 있습니다. 그대로 저장할까요?'))return kept();if(ds&&ds.indexOf('sk-',1)>=0&&!confirm(((ds.match(/sk-/g)||[]).length>1?'DeepSeek 키 안에 sk-가 두 번 들어 있습니다':'DeepSeek 키 앞에 다른 글자가 붙어 있습니다')+'('+ds.length+'자). 다른 키나 비밀번호 뒤에 이어 붙었을 수 있습니다. 그대로 저장할까요?'))return kept();CrAiConfig.write(cfg);try{if(cfg.provider==='manual')localStorage.setItem('rph-select-provider',d.draft.selectProvider||'');}catch(_){}if(d.draft.provider==='chatgpt-web'){GptBridge.set(true);if(['chatgpt','gemini','claude'].includes(d.draft.gptSite))GptBridge.setSite(d.draft.gptSite);GptBridge.setEffort(d.draft.gptEffort);}else if(cfg.provider==='manual')GptBridge.set(false);MacUIRefreshSettings();d.committed=true;MacUI.closeSheet(d);crNotify('AI/API 설정을 저장했습니다.','success');const room=state.currentRoom,u=room?.unified,stop=String(u?.lastError||''),sv=d.saved||{},newAuth=[d.draft.key,d.draft.dsKey,d.draft.vx,d.draft.fbAppCheck,d.draft.anKey,d.draft.oaKey,d.draft.orKey,d.draft.xaiKey,d.draft.cuKey].some(v=>String(v||'').trim())||cfg.provider!==sv.provider||cfg.firebaseConfig!==sv.firebaseConfig||cfg.customBaseUrl!==sv.customBaseUrl;if(u&&CrAiConfig.hasCredentials(cfg)&&(stop==='요약 맡길 AI 연결 설정이 필요합니다.'||newAuth&&/(?:Gemini(?: Interactions)?|OpenRouter|xAI|기타 호환 API|DeepSeek|Claude|OpenAI|Vertex AI|Vertex 인증|Firebase App Check) (?:API )?(?:오류|인증 오류) (?:401|403)|\bHTTP (?:401|402|403)\b|API 오류 400:.*(?:API key|API_KEY)|Firebase AI Logic 호출 실패:.*\[(?:401|403)\b|Firebase AI Logic 호출 실패:.*\[400\b.*(?:API key|API_KEY)|Vertex 인증 API 오류 400\b/i.test(stop))){u.lastError='';u.failedKind='';u.retry=null;void CrVaultDb.persistRoom(room).then(()=>{if(state.currentRoom===room){AutoOrganizer.invalidate(room);AutoOrganizer.schedule(room);}}).catch(e=>console.warn('[RP 도우미] 키 저장 뒤 정리 재개 실패',e));}},aiTest:async id=>{const d=MacUI.ui.dlg(id);d.draft.test='busy';MacUI.paint();try{const cfg=CrAiConfig.buildFromSheet(d);if(cfg.provider==='manual')throw Error('직접 복사 · 붙여넣기은 연결 테스트가 필요 없습니다. 저장하면 바로 사용합니다.');if(!CrAiConfig.hasCredentials(cfg))throw Error('인증 정보(API 키 또는 로컬 서버 주소·모델 ID)를 입력해 주세요.');const result=await CrLlmGateway.requestCompletion(cfg,'연결 테스트입니다. 다른 설명 없이 OK 두 글자만 출력하십시오.','OK라고 답하십시오.',{taskKind:'test',maxOutputTokens:512,operationLabel:'AI 연결 테스트'});d.draft.test='ok';d.draft.testMsg=CrAiConfig.activeModelId(cfg)+' · '+crCleanAiGeneratedText(result.text).slice(0,50);}catch(e){d.draft.test='err';d.draft.testMsg=RLOG.inline("AI 연결 테스트",e);}},aiClear:id=>{const d=MacUI.ui.dlg(id),p=CrAiConfig.resolveProvider(d.draft.provider);if(p==='manual'){crNotify('직접 복사 · 붙여넣기은 저장된 인증 정보가 없습니다.','info');return;}if(!confirm(CrAiConfig.labelOf(p)+'의 저장된 인증 정보를 삭제할까요?'))return;const next={...CrAiConfig.read()};next[p==='openrouter'?'openRouterApiKey':p==='xai'?'xAiApiKey':p==='custom'?'customApiKey':p==='deepseek'?'deepSeekApiKey':p==='firebase'?'firebaseConfig':p==='vertex'?'vertexServiceAccount':p==='anthropic'?'anthropicApiKey':p==='openai'?'openAiApiKey':'apiKey']='';if(p==='firebase')next.firebaseAppCheckDebugToken='';if(p==='custom')next.customNoKey=false;CrAiConfig.write(next);MacUIRefreshSettings();d.committed=true;MacUI.closeSheet(d);},
 
  safeRestore:()=>CrSafeCopy.restore(),safeDiscard:()=>CrSafeCopy.discard(),safeNow:async()=>{await CrSafeCopy.pass(true);MacUI.paint();}, rosterFill:()=>CrStudioRoster.open(),rosterSend:id=>CrStudioRoster.send(id),rosterCopy:id=>CrStudioRoster.copy(id),rosterDownload:id=>CrStudioRoster.download(id),rosterPaste:id=>CrStudioRoster.paste(id),rosterApply:id=>CrStudioRoster.apply(id),localRooms:()=>CrStudioLocalRooms.open(),localRoomPick:arg=>{const [id,mode]=arg.split('|');CrStudioLocalRooms.pick(id,mode);},localRoomRemove:id=>CrStudioLocalRooms.remove(id),
 
@@ -38190,7 +39172,7 @@ STUDIO_ADAPTER.bind.talk=(v,sub)=>CrStudioTalk.bind(sub,v);
 STUDIO_ADAPTER.bind['budget.main']=v=>{const n=crApplyBudgetChange('main',Number(v));crNotify('메인 분량 상한을 '+n.toLocaleString()+'자로 맞췄어요.','success',2200);};
 STUDIO_ADAPTER.bind['budget.sub']=v=>{const n=crApplyBudgetChange('sub',Number(v));crNotify('서브 분량 상한을 '+n.toLocaleString()+'자로 맞췄어요.','success',2200);};
 STUDIO_ADAPTER.bind['overflow.on']=v=>{crSetOverflowCarrier(!!v);const r=state.currentRoom;if(r?.pending){r.pending.recallNeedsRefresh=true;void crSyncPendingCarrier(r,'overflow-toggle').catch(e=>console.warn('[RP 도우미] 서브 설정 반영 보류',e));}crNotify(v?'서브에도 넣기를 켰어요.':'서브에도 넣기를 껐어요 · 메인에만 보내요.','info',2200);};
-STUDIO_ADAPTER.bind['zh.engine']=v=>{CrStudioEnPack.setConfig({engine:['gemini','deepseek','gpt','chrome'].includes(v)?v:'gemini'});MacUI.paint();};
+STUDIO_ADAPTER.bind['zh.engine']=v=>{CrStudioEnPack.setConfig({engine:['openrouter','gemini','deepseek','compat','gpt','chrome'].includes(v)?v:'openrouter'});MacUI.paint();};
 STUDIO_ADAPTER.bind['relationships.on']=v=>CrStudioRelationships.mutate(state.currentRoom,r=>{r.relationshipConfig={enabled:!!v};});
 for(const [path,key] of Object.entries({'state.inject':'slot-enable','logs.inject':'slot-enable','char.enabled':'slot-enable','extra.enabled':'slot-enable','pack.active':'lore-pack-active','fact.mode':'cog-injection-mode','speech.on':'speech-enabled'}))STUDIO_ADAPTER.bind[path]=async(v,id)=>{const arg=path==='state.inject'?'currentState':path==='logs.inject'?'logSummary':id||'';if(path==='pack.active'&&v===true){const pack=(state.csLorePacks||[]).find(p=>String(p.scopeId)===String(id));if(pack?.ownerChatId&&String(pack.ownerChatId)!==String(state.currentRoom?.chatId||''))throw Error('다른 방 소유 자료집은 직접 공유하지 않습니다. 자료 관리 → 다른 방 자료 복사하기에서 독립 사본으로 가져와 주세요.');}const selector='[data-cs-'+key+(arg?'="'+arg+'"':'')+']';return CrActionDispatch.invoke(key,arg,{[selector]:v});};
 STUDIO_ADAPTER.bind['roster.on']=async v=>{CrStudioRoster.setOn(!!v);const r=state.currentRoom;if(r?.pending){CrStudioRoster.replace(r);await StudioSyncMemoryEdit(r);}MacUIRefreshSettings();}; 
